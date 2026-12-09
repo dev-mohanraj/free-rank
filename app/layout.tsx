@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -22,6 +22,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#101B1A",
+};
+
 export const metadata: Metadata = {
   title: {
     default: "FreeRank — Free AI Models & Tools Directory",
@@ -38,21 +42,12 @@ export const metadata: Metadata = {
     title: "FreeRank — Free AI Models & Tools Directory",
     description:
       "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights.",
-    images: [
-      {
-        url: "/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: "FreeRank — Free AI Models & Tools Directory",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "FreeRank — Free AI Models & Tools Directory",
     description:
       "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights.",
-    images: ["/og-default.png"],
   },
   robots: {
     index: true,
