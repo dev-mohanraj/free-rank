@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getRepository } from "@/lib/repo/factory";
+import { ExternalLink } from "@/components/layout/ExternalLink";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -22,6 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${entity.name} — FreeRank`,
     description: entity.shortDescription || entity.description.slice(0, 160),
+    alternates: {
+      canonical: `/models/${slug}`,
+    },
     openGraph: {
       title: entity.name,
       description: entity.shortDescription || entity.description.slice(0, 160),
@@ -36,7 +40,8 @@ function formatNumber(num: number): string {
   return num.toString();
 }
 
-function formatDate(date: Date | string): string {
+function formatDate(date: Date | string | undefined): string {
+  if (!date) return "—";
   const d = new Date(date);
   return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 }
@@ -51,12 +56,13 @@ export default async function ModelPage({ params }: Props) {
   const { slug } = await params;
   const repo = getRepository();
 
-  const [entity, metrics, benchmarks, paidTiers, providers] = await Promise.all([
+  const [entity, metrics, benchmarks, paidTiers, providers, offers] = await Promise.all([
     repo.getEntityBySlug(slug),
     repo.getMetricsDaily(slug, 90),
     repo.getBenchmarks(slug),
     repo.getPaidTiers(slug),
     repo.getProviders(),
+    repo.getOffers(),
   ]);
 
   if (!entity) notFound();
@@ -142,44 +148,40 @@ export default async function ModelPage({ params }: Props) {
 
                 <div className="mt-4 flex gap-3">
                   {entity.website && (
-                    <a
+                    <ExternalLink
                       href={entity.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      offers={offers}
                       className="btn-link px-3 py-1.5 rounded-sm border border-border-0 text-[0.65rem] font-medium text-text-0 hover:bg-surface-1 transition-colors"
                     >
                       Website
-                    </a>
+                    </ExternalLink>
                   )}
                   {entity.docsUrl && (
-                    <a
+                    <ExternalLink
                       href={entity.docsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      offers={offers}
                       className="btn-link px-3 py-1.5 rounded-sm border border-border-0 text-[0.65rem] font-medium text-text-0 hover:bg-surface-1 transition-colors"
                     >
                       Documentation
-                    </a>
+                    </ExternalLink>
                   )}
                   {entity.repoUrl && (
-                    <a
+                    <ExternalLink
                       href={entity.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      offers={offers}
                       className="btn-link px-3 py-1.5 rounded-sm border border-border-0 text-[0.65rem] font-medium text-text-0 hover:bg-surface-1 transition-colors"
                     >
                       Repository
-                    </a>
+                    </ExternalLink>
                   )}
                   {entity.pricingUrl && (
-                    <a
+                    <ExternalLink
                       href={entity.pricingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      offers={offers}
                       className="btn-link px-3 py-1.5 rounded-sm bg-accent text-on-accent text-[0.65rem] font-semibold hover:bg-accent-dim transition-colors"
                     >
                       Pricing
-                    </a>
+                    </ExternalLink>
                   )}
                 </div>
               </header>
@@ -205,13 +207,13 @@ export default async function ModelPage({ params }: Props) {
                   <div>
                     <dt className="text-text-2">Local / Self-Host</dt>
                     <dd className="text-text-0">
-                      {entity.providerId === "huggingface" || entity.providerId === "stability-ai" ? "✓ Yes" : "—"}
+                      {providerMap.get(entity.providerId)?.slug === "huggingface" || providerMap.get(entity.providerId)?.slug === "stability-ai" ? "✓ Yes" : "—"}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-text-2">API Access</dt>
                     <dd className="text-text-0">
-                      {entity.providerId === "openrouter" ? "✓ Free tier" : "—"}
+                      {providerMap.get(entity.providerId)?.slug === "openrouter" ? "✓ Free tier" : "—"}
                     </dd>
                   </div>
                 </dl>
@@ -270,12 +272,15 @@ export default async function ModelPage({ params }: Props) {
 
               <section className="pt-4 border-t border-border-0">
                 <p className="text-xs text-text-1">
-                  <span className="font-mono-data">Last updated:</span>{" "}
-                  {formatDate(latestMetrics?.date || entity.updatedAt)}&nbsp;•&nbsp;
-                  <span className="font-mono-data">Score version:</span>{" "}
-                  {latestMetrics?.scoreVersion || "v1.0"}&nbsp;•&nbsp;
-                  <span className="font-mono-data">Source:</span>{" "}
-                  {providerMap.get(entity.providerId)?.name || entity.providerId}
+                  <span className="font-mono-data">Score calculated:</span>{" "}
+                  {formatDate(latestMetrics?.date)}&nbsp;•&nbsp;
+                  <span className="font-mono-data">Free tier verified:</span>{" "}
+                  {formatDate(entity.updatedAt)}&nbsp;•&nbsp;
+                  <span className="font-mono-data">Provider synced:</span>{" "}
+                  {formatDate(providerMap.get(entity.providerId)?.updatedAt)}
+                </p>
+                <p className="text-xs text-text-2 mt-1">
+                  <span className="font-mono-data">—</span> = unknown / not applicable / not verified. Every fact carries a source URL and verification date.
                 </p>
               </section>
             </article>
@@ -286,24 +291,22 @@ export default async function ModelPage({ params }: Props) {
               <h3 className="text-[0.65rem] font-semibold text-text-0 mb-3">Quick Actions</h3>
               <div className="space-y-2">
                 {entity.website && (
-                  <Link
+                  <ExternalLink
                     href={entity.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    offers={offers}
                     className="btn-link w-full px-3 py-2 rounded-sm bg-accent text-on-accent text-[0.65rem] font-semibold text-center hover:bg-accent-dim transition-colors"
                   >
                     Visit Website
-                  </Link>
+                  </ExternalLink>
                 )}
                 {entity.pricingUrl && (
-                  <Link
+                  <ExternalLink
                     href={entity.pricingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    offers={offers}
                     className="btn-link w-full px-3 py-2 rounded-sm border border-border-0 text-[0.65rem] font-semibold text-text-0 hover:bg-surface-2 transition-colors text-center"
                   >
                     View Pricing
-                  </Link>
+                  </ExternalLink>
                 )}
                 <Link
                   href={`/compare?q=${entity.slug}`}

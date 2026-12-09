@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Free AI Models & Tools Directory",
   description:
     "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights. No login required.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 async function getHeroData() {

@@ -22,6 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${category.name} — FreeRank`,
     description: category.description || `Browse ${category.name} on FreeRank`,
+    alternates: {
+      canonical: `/categories/${slug}`,
+    },
   };
 }
 

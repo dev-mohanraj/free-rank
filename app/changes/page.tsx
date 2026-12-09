@@ -5,6 +5,9 @@ import { getRepository } from "@/lib/repo/factory";
 export const metadata: Metadata = {
   title: "Weekly Free Tier Changes",
   description: "Track free tier changes: what was added, removed, or limited this week.",
+  alternates: {
+    canonical: "/changes",
+  },
 };
 
 function formatDate(date: Date | string): string {

@@ -6,6 +6,9 @@ import { CalculatorClient, type CalculatorEntity } from "./CalculatorClient";
 export const metadata: Metadata = {
   title: "Build a free AI stack",
   description: "Plan a free AI replacement stack, compare constraints, and estimate potential savings without signing up.",
+  alternates: {
+    canonical: "/calculator",
+  },
 };
 
 export default async function CalculatorPage() {

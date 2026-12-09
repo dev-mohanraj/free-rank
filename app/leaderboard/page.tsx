@@ -5,6 +5,9 @@ import { getRepository } from "@/lib/repo/factory";
 export const metadata: Metadata = {
   title: "Leaderboard",
   description: "Daily re-ranked leaderboard of free AI models and tools by Free Score.",
+  alternates: {
+    canonical: "/leaderboard",
+  },
 };
 
 export const dynamic = 'force-dynamic';
