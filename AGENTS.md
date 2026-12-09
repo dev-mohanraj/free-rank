@@ -1,4 +1,4 @@
-# AGENTS.md — FreeModelIndex
+# AGENTS.md — FreeRank
 
 **Author:** Mohanraj Venkatachalam
 

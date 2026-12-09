@@ -24,8 +24,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "FreeModelIndex — Free AI Models & Tools Directory",
-    template: "%s | FreeModelIndex",
+    default: "FreeRank — Free AI Models & Tools Directory",
+    template: "%s | FreeRank",
   },
   description:
     "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights. No login required.",
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "FreeModelIndex",
-    title: "FreeModelIndex — Free AI Models & Tools Directory",
+    siteName: "FreeRank",
+    title: "FreeRank — Free AI Models & Tools Directory",
     description:
       "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights.",
     images: [
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
         url: "/og-default.png",
         width: 1200,
         height: 630,
-        alt: "FreeModelIndex — Free AI Models & Tools Directory",
+        alt: "FreeRank — Free AI Models & Tools Directory",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FreeModelIndex — Free AI Models & Tools Directory",
+    title: "FreeRank — Free AI Models & Tools Directory",
     description:
       "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights.",
     images: ["/og-default.png"],

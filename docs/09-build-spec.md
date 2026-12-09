@@ -804,7 +804,7 @@ Order (all server-rendered):
 Metadata:
 
 ```
-title: `${name} — Free Score ${score}/100 | FreeModelIndex`
+title: `${name} — Free Score ${score}/100 | FreeRank`
 description: `${name} is a ${hosting} ${type} by ${provider}. Free tier: ${allowance}. Score ${score}/100, ranked #${rank}. Updated ${date}.`
 ```
 

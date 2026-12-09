@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return { title: "Category Not Found" };
 
   return {
-    title: `${category.name} — FreeModelIndex`,
-    description: category.description || `Browse ${category.name} on FreeModelIndex`,
+    title: `${category.name} — FreeRank`,
+    description: category.description || `Browse ${category.name} on FreeRank`,
   };
 }
 
@@ -43,8 +43,8 @@ export default async function CategoryPage({ params }: Props) {
       <header className="hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
-            <Link href="/" className="link text-sm font-semibold text-text-0 tracking-tight" aria-label="FreeModelIndex Home">
-              FreeModelIndex
+            <Link href="/" className="link text-sm font-semibold text-text-0 tracking-tight" aria-label="FreeRank Home">
+              FreeRank
             </Link>
             <div className="flex items-center gap-3">
               <Link href="/categories/developer" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">

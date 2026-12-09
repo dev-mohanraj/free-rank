@@ -12,8 +12,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-container site-header-inner">
-        <Link href="/" className="site-brand" aria-label="FreeModelIndex home">
-          FreeModelIndex
+        <Link href="/" className="site-brand" aria-label="FreeRank home">
+          FreeRank
         </Link>
         <nav className="site-nav site-nav-desktop" aria-label="Main navigation">
           {categories.map(([href, label]) => (

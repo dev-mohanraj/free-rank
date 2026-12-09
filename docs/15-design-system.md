@@ -1,7 +1,7 @@
 # 15 — Design System (HeroUI Free + Tailwind v4)
 
 **Status:** Draft v1 · **Author:** Mohanraj Venkatachalam · **Last updated:** 2026-12-09
-**Scope:** The canonical UI/UX standard for FreeModelIndex. Covers tokens, components, accessibility, compliance, global readiness, and QA.
+**Scope:** The canonical UI/UX standard for FreeRank. Covers tokens, components, accessibility, compliance, global readiness, and QA.
 **Stack:** Next.js 16 App Router · Tailwind v4 · **HeroUI free/open-source components only** · Lucide icons.
 
 > If generated code violates this document, the code is wrong. `templates/DESIGN.md` is the condensed repo version; this file wins on conflict.

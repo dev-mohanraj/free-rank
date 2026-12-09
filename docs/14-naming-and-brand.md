@@ -43,7 +43,7 @@ The **FreeIndex family** makes subdomains unnecessary: each hub already has an e
 
 | Name | Domain | .com | Role |
 |---|---|---|---|
-| **FreeModelIndex** | freerank.dev | ✅ | Flagship (launch hub) |
+| **FreeRank** | freerank.dev | ✅ | Flagship (launch hub) |
 | **FreeIndex** | freeindex.com | ❌ taken | Network name — trade name only |
 | The Free Index | thefreeindex.com | ✅ | Optional umbrella page |
 | **FreeToolIndex** | freetoolindex.com | ✅ | Hub 2 |
@@ -67,7 +67,7 @@ The **FreeIndex family** makes subdomains unnecessary: each hub already has an e
 ## 4. Recommendation: the FreeIndex system
 
 ```
-Flagship        FreeModelIndex      freerank.dev
+Flagship        FreeRank      freerank.dev
 Network         FreeIndex           (trade name; thefreeindex.com optional)
 Commercial org  FreeIndex Media     freeindexmedia.com
 Engineering     FreeIndex Labs      freeindexlabs.com
@@ -84,7 +84,7 @@ Newsletter      The Index
 | Reason | Detail |
 |---|---|
 | **Exact-match SEO** | "free model index" is the product. The domain says it. |
-| **One system, every hub** | FreeModelIndex → FreeToolIndex → FreeVideoIndex → FreeDevIndex. No renaming later. |
+| **One system, every hub** | FreeRank → FreeToolIndex → FreeVideoIndex → FreeDevIndex. No renaming later. |
 | **No subdomain redundancy** | Each hub can stand alone as `freetoolindex.com`; no `models.modelX.com`. |
 | **Already the working name** | No rebrand cost. Docs, schema, and repo already use it. |
 | **Media-ready** | FreeIndex Media / Partners / Spotlight cover affiliate, sponsorship, and ads. |
@@ -129,8 +129,8 @@ models.freerank.dev → 301 → /models   (only if subdomains are ever needed)
 
 | Layer | Name | Use |
 |---|---|---|
-| **Product brand** | FreeModelIndex | Website, social, newsletter |
-| **Paid tier** | **FreeModelIndex Pro** | Advanced filters, hourly metrics, regions, API (Phase 6) |
+| **Product brand** | FreeRank | Website, social, newsletter |
+| **Paid tier** | **FreeRank Pro** | Advanced filters, hourly metrics, regions, API (Phase 6) |
 | **Network** | FreeIndex | Umbrella when more hubs exist |
 | **Commercial org** | **FreeIndex Media** | Affiliate contracts, sponsors, invoices |
 | **Engineering label** | **FreeIndex Labs** | Open source, GitHub org, ADRs |
@@ -153,7 +153,7 @@ models.freerank.dev → 301 → /models   (only if subdomains are ever needed)
 
 | Element | Specification |
 |---|---|
-| Wordmark | "FreeModelIndex" — Inter 600; `Free` in text, `Index` in mint |
+| Wordmark | "FreeRank" — Inter 600; `Free` in text, `Index` in mint |
 | Network wordmark | "FreeIndex" — same treatment |
 | Mark | Index bars / grid globe, 1.5px stroke, mint on dark |
 | Colors | bg `#0B0D10`, accent `#6EE7B7` (from `DESIGN.md`) |
@@ -214,7 +214,7 @@ Before paying:
 | Name and logo | Trademark, not copyright | Same |
 | Third-party data | Its owners (OpenRouter CC BY 4.0, etc.) | Same |
 
-**Rule:** until a company exists, use the personal name. `© 2026 FreeModelIndex` is not a legal entity and weakens the notice. After incorporation, assign the IP in writing and switch to `© 2026 FreeIndex Media`.
+**Rule:** until a company exists, use the personal name. `© 2026 FreeRank` is not a legal entity and weakens the notice. After incorporation, assign the IP in writing and switch to `© 2026 FreeIndex Media`.
 
 ### Exact notices
 
@@ -227,7 +227,7 @@ Docs / repo footer:
 Website footer:
 
 ```
-© 2026 FreeModelIndex · A project by Mohanraj Venkatachalam
+© 2026 FreeRank · A project by Mohanraj Venkatachalam
 ```
 
 `package.json`:
@@ -262,7 +262,7 @@ Website footer:
 ```
 /LICENSE          MIT — code only
 /LICENSE-DATA     CC BY 4.0 — data/seed, API responses
-/TRADEMARK.md     FreeModelIndex name + logo, all rights reserved
+/TRADEMARK.md     FreeRank name + logo, all rights reserved
 ```
 
 Never put one root `LICENSE` over code, data, and brand together — it grants rights to assets you meant to keep reserved.

@@ -1,7 +1,7 @@
-# FreeModelIndex — Documentation Set
+# FreeRank — Documentation Set
 
 **Author:** Mohanraj Venkatachalam
-**Working name:** FreeModelIndex.com · **Network:** FreeIndex · **Org:** FreeIndex Media (see doc 14)
+**Working name:** FreeRank.com · **Network:** FreeIndex · **Org:** FreeIndex Media (see doc 14)
 **Status:** Planning · **Version:** 1.0 · **Last updated:** 2026-12-09
 
 This folder is the single source of truth for the product. Read in order.
@@ -45,7 +45,7 @@ Source files live in `skills/` and `agents/`; `sync-docs.sh` installs them. See 
 
 ## One-paragraph summary
 
-FreeModelIndex helps people replace paid AI subscriptions with free models and tools. Every entry is scored with a public **Free Score**, checked for what the **free tier actually gives you** (watermarks, credits, limits, commercial rights), and re-ranked **daily at 12:00 UTC**. The product is SEO- and AEO-native: it publishes citable facts that search engines and AI assistants quote. Revenue comes from affiliate, sponsorship, and ads — never from selling ranking positions.
+FreeRank helps people replace paid AI subscriptions with free models and tools. Every entry is scored with a public **Free Score**, checked for what the **free tier actually gives you** (watermarks, credits, limits, commercial rights), and re-ranked **daily at 12:00 UTC**. The product is SEO- and AEO-native: it publishes citable facts that search engines and AI assistants quote. Revenue comes from affiliate, sponsorship, and ads — never from selling ranking positions.
 
 ## Phase map
 
