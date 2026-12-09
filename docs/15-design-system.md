@@ -208,11 +208,11 @@ Never invent z-index values; use the scale.
 
 | Component | Base | Notes |
 |---|---|---|
-| Button, Input, Select, Combobox, Checkbox, Radio, Switch, Tabs, Modal/Drawer, Tooltip, Popover, Accordion, Toast, Sheet, Menubar, Navigation Menu, Sidebar, Scroll Area, Separator, Skeleton, Progress, Empty, Label, Field | **shadcn/ui (base)** copied into `components/ui/` | Built on Radix UI primitives + Tailwind v4. Zero runtime library cost. Never import a UI library directly in features/pages |
-| Card, Badge, Table, Pagination, Breadcrumb, ScoreChip, RankMovement, SourceStamp, FreeTierMatrix, FreeTierRow, EntityCard, EntityGrid, VerdictCallout | **Custom** | Full markup control for SEO, density, and a11y; composed from shadcn primitives |
+| Button, Input, Select, Combobox, Checkbox, Radio, Switch, Tabs, Modal, Drawer, Tooltip, Popover, Accordion, Toast | **HeroUI free** wrapped in `components/ui/` | Never import HeroUI directly in features/pages |
+| Card, Badge, Table, Pagination, Breadcrumb, ScoreRing, Movement, Sparkline, EmptyState, Skeleton, FilterBar, ComparisonTable | **Custom** | Full markup control for SEO, density, and a11y |
 | Charts | Custom SVG or a lightweight lib | Dynamic import only; never on first load |
 
-**UI library rule:** copy-paste components only (shadcn/ui `base`). No Pro templates, blocks, themes, or paid assets. No runtime UI library (HeroUI removed). Verify the licence of every package before shipping.
+**HeroUI licence rule:** free/open-source components only. No Pro templates, blocks, themes, or paid assets. If a Pro example is tempting, rebuild it from free primitives. Verify the licence of every package before shipping.
 
 ### 4.2 Required states
 

@@ -1,13 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { getRepository } from "@/lib/repo/factory";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ScoreChip } from "@/components/ui/score-chip";
-import { RankMovement } from "@/components/ui/rank-movement";
-import { NAV_CATEGORIES } from "@/lib/nav";
 
 export const metadata: Metadata = {
   title: "Leaderboard",
@@ -17,7 +10,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export default async function LeaderboardPage({
   searchParams,
@@ -43,16 +36,48 @@ export default async function LeaderboardPage({
 
   return (
     <div className="min-h-screen bg-surface-0 text-text-0 flex flex-col">
-      <SiteHeader />
+      <header className="hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
+            <Link href="/" className="link text-sm font-semibold text-text-0 tracking-tight" aria-label="FreeRank Home">
+              FreeRank
+            </Link>
+            <div className="flex items-center gap-3">
+              <Link href="/categories/developer" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
+                Developer
+              </Link>
+              <Link href="/categories/video" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
+                Video
+              </Link>
+              <Link href="/categories/image" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
+                Image
+              </Link>
+              <Link href="/categories/agents" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
+                Agents
+              </Link>
+              <Link href="/leaderboard" className="link text-xs font-medium text-accent" aria-current="page">
+                Leaderboard
+              </Link>
+              <Link
+                href="/calculator"
+                className="btn-link px-3 py-1.5 rounded-sm bg-accent text-on-accent text-xs font-semibold hover:bg-accent-dim transition-colors"
+              >
+                Savings Calculator
+              </Link>
+            </div>
+          </nav>
+        </div>
+      </header>
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-        <Breadcrumbs
-          items={[
-            { href: "/", label: "Home" },
-            { href: "/leaderboard", label: "Leaderboard", current: true },
-          ]}
-        />
         <header className="mb-6">
+          <nav className="text-sm text-text-1 mb-2" aria-label="Breadcrumb">
+            <ol className="flex items-center gap-1">
+              <li><Link href="/" className="link">Home</Link></li>
+              <li aria-hidden="true" className="mx-1">/</li>
+              <li aria-current="page" className="font-medium text-text-0">Leaderboard</li>
+            </ol>
+          </nav>
           <h1 className="text-3xl font-semibold text-text-0 tracking-tight">Leaderboard</h1>
           <p className="text-sm text-text-1 mt-0.5">
             Daily re-ranked at 12:00 UTC by Free Score. Higher is better.
@@ -62,7 +87,7 @@ export default async function LeaderboardPage({
         <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter by category">
           <Link
             href={selectedCategory === "all" ? "/leaderboard" : "/leaderboard?category=all"}
-            className={`btn-link min-h-11 px-3 py-2 rounded-sm border text-sm font-semibold transition-colors ${selectedCategory === "all" ? "bg-brand text-on-brand border-brand" : "border-border-0 text-text-1 hover:bg-surface-1"}`}
+            className={`btn-link min-h-11 px-3 py-2 rounded-sm border text-sm font-semibold transition-colors ${selectedCategory === "all" ? "bg-accent text-on-accent border-accent" : "border-border-0 text-text-1 hover:bg-surface-1"}`}
             aria-current={selectedCategory === "all" ? "page" : undefined}
           >
             All Categories
@@ -71,7 +96,7 @@ export default async function LeaderboardPage({
             <Link
               key={cat.id}
               href={`/leaderboard?category=${cat.id}`}
-              className={`btn-link min-h-11 px-3 py-2 rounded-sm border ${selectedCategory === cat.id ? "bg-brand text-on-brand border-brand" : "border-border-0 text-text-1 hover:bg-surface-1"} text-sm font-semibold transition-colors`}
+              className={`btn-link min-h-11 px-3 py-2 rounded-sm border ${selectedCategory === cat.id ? "bg-accent text-on-accent border-accent" : "border-border-0 text-text-1 hover:bg-surface-1"} text-sm font-semibold transition-colors`}
               aria-current={selectedCategory === cat.id ? "page" : undefined}
             >
               {cat.name}
@@ -80,68 +105,73 @@ export default async function LeaderboardPage({
         </div>
 
         <div className="overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-12">Rank</TableHead>
-                <TableHead>Model</TableHead>
-                <TableHead className="text-right w-20">Free Score</TableHead>
-                <TableHead className="text-right w-24">Provider</TableHead>
-                <TableHead className="text-right w-20">7d</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
+          <table className="data-table leaderboard-table w-full min-w-0" role="table">
+            <caption className="sr-only">Free AI model leaderboard ranked by Free Score</caption>
+            <thead>
+              <tr className="text-left">
+                <th scope="col" className="py-2 px-4 w-12">Rank</th>
+                <th scope="col" className="py-2 px-4">Model</th>
+                <th scope="col" className="py-2 px-4 text-right w-20">Free Score</th>
+                <th scope="col" className="py-2 px-4 text-right w-24">Provider</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-0">
               {sortedEntities.map((entity, index) => {
                 const category = categoryMap.get(entity.categoryId);
                 const provider = providerMap.get(entity.providerId);
                 return (
-                  <TableRow key={entity.id} className="hover:bg-surface-1 transition-colors">
-                    <TableCell className="font-mono-data text-text-2">
+                  <tr
+                    key={entity.id}
+                    className="hover:bg-surface-1 transition-colors"
+                  >
+                    <td className="py-2.5 px-4 font-mono-data text-text-2">
                       #{index + 1}
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <Link
-                          href={`/models/${entity.slug}`}
-                          className="link text-sm font-medium text-text-0 hover:text-brand"
-                        >
+                    </td>
+                    <td className="py-2.5 px-4">
+                      <div className="model-title-line">
+                        <Link href={`/models/${entity.slug}`} className="link text-sm font-medium text-text-0 hover:text-accent">
                           {entity.name}
                         </Link>
-                        {category && (
-                          <span
-                            className="badge badge-category-xs border border-border-0 bg-surface-0 text-[0.6rem] text-text-1 uppercase tracking-tighter"
-                          >
-                            {category.name}
-                          </span>
-                        )}
+                        {category && <span className={`badge badge-category-${catClass(category.slug)}`}>{category.name}</span>}
                       </div>
                       <p className="text-sm text-text-1 truncate">{entity.shortDescription}</p>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <ScoreChip score={entity.freeScore} />
-                    </TableCell>
-                    <TableCell className="text-right font-mono-data text-text-1">
+                    </td>
+                    <td className="py-2.5 px-4 text-right">
+                      <span className="font-mono-data font-semibold text-accent">{entity.freeScore}</span>
+                    </td>
+                    <td className="py-2.5 px-4 text-right font-mono-data text-text-1">
                       {provider ? provider.name : entity.providerId}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <RankMovement />
-                    </TableCell>
-                  </TableRow>
+                    </td>
+                  </tr>
                 );
               })}
               {sortedEntities.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={5} className="py-8 text-center text-text-1">
+                <tr>
+                  <td colSpan={6} className="py-8 text-center text-text-1">
                     No published models yet.
-                  </TableCell>
-                </TableRow>
+                  </td>
+                </tr>
               )}
-            </TableBody>
-          </Table>
+            </tbody>
+          </table>
         </div>
       </main>
 
-      <SiteFooter />
+      <footer className="bg-surface-1 border-t border-border-0 py-4" role="contentinfo">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-text-2">
+          <p>© 2026 Mohanraj Venkatachalam. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
+}
+
+function catClass(slug: string): string {
+  switch (slug) {
+    case "developer": return "dev";
+    case "video": return "video";
+    case "image": return "image";
+    case "agents": return "agents";
+    default: return "dev";
+  }
 }

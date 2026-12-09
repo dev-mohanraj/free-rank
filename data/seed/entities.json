@@ -21,37 +21,7 @@
     "categoryId": "e7ad6b2d-6fc4-42f4-996e-0e686bd78294",
     "providerId": "85114317-5346-466b-a6f8-bf796cb91f19",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "✓ Yes (Apache-2.0)",
-        "source": "License file",
-        "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder/blob/main/LICENSE",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "✓ Yes (downloadable weights)",
-        "source": "GitHub repo",
-        "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier on OpenRouter",
-        "source": "OpenRouter model page",
-        "sourceUrl": "https://openrouter.ai/models/qwen/qwen-2.5-coder-32b-instruct",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "deepseek-coder-v2",
@@ -75,37 +45,7 @@
     "categoryId": "e7ad6b2d-6fc4-42f4-996e-0e686bd78294",
     "providerId": "85114317-5346-466b-a6f8-bf796cb91f19",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "✓ Yes (MIT)",
-        "source": "License file",
-        "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/LICENSE",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier on OpenRouter",
-        "source": "OpenRouter model page",
-        "sourceUrl": "https://openrouter.ai/models/deepseek/deepseek-coder-v2",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-Coder-V2",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-Coder-V2",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "codellama-70b",
@@ -129,37 +69,7 @@
     "categoryId": "e7ad6b2d-6fc4-42f4-996e-0e686bd78294",
     "providerId": "5f0da3bf-1527-483a-ac45-6456ac0a443a",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "— (Llama 2 Community restrictions)",
-        "source": "License",
-        "sourceUrl": "https://ai.meta.com/llama/license/",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "✓ Yes (self-host)",
-        "source": "Meta",
-        "sourceUrl": "https://ai.meta.com/blog/code-llama-large-language-model-coding/",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier (HF Inference)",
-        "source": "Hugging Face",
-        "sourceUrl": "https://huggingface.co/codellama/CodeLlama-70b-Instruct-hf",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://ai.meta.com/blog/code-llama-large-language-model-coding/",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "gen-3-alpha",
@@ -183,37 +93,7 @@
     "categoryId": "8d999768-b079-463b-b692-74bb110edd58",
     "providerId": "e0bd0160-d8a8-4b0d-a965-16eeabc93e8d",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "—",
-        "source": "Runway terms",
-        "sourceUrl": "https://runwayml.com/terms",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "—",
-        "source": "Runway",
-        "sourceUrl": "https://runwayml.com/gen-3",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier (25 credits/mo)",
-        "source": "Runway pricing",
-        "sourceUrl": "https://runwayml.com/pricing",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://runwayml.com/gen-3",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "pika-1.5",
@@ -237,37 +117,7 @@
     "categoryId": "8d999768-b079-463b-b692-74bb110edd58",
     "providerId": "af637e95-4919-4222-b73d-7c621102745b",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "—",
-        "source": "Pika terms",
-        "sourceUrl": "https://pika.art/terms",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "—",
-        "source": "Pika",
-        "sourceUrl": "https://pika.art",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier (30 credits/day)",
-        "source": "Pika pricing",
-        "sourceUrl": "https://pika.art/pricing",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://pika.art",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "midjourney-v6",
@@ -291,44 +141,7 @@
     "categoryId": "a371e60f-f829-4986-bb27-ba1ab9cc4d6a",
     "providerId": "78b77b0e-2dc2-454b-9371-5fd3a4c9c96a",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "—",
-        "source": "Midjourney terms",
-        "sourceUrl": "https://midjourney.com/terms",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "—",
-        "source": "Midjourney",
-        "sourceUrl": "https://midjourney.com",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "—",
-        "source": "Midjourney",
-        "sourceUrl": "https://midjourney.com",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://midjourney.com",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Free Tier",
-        "value": "— (paid only after trial)",
-        "source": "Midjourney pricing",
-        "sourceUrl": "https://midjourney.com/pricing",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "stable-diffusion-xl",
@@ -352,37 +165,7 @@
     "categoryId": "a371e60f-f829-4986-bb27-ba1ab9cc4d6a",
     "providerId": "6696be3b-e829-4758-8d1b-a9e9aa8bc111",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "✓ Yes (Community License)",
-        "source": "License",
-        "sourceUrl": "https://stability.ai/license",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "✓ Yes (downloadable weights)",
-        "source": "Stability AI",
-        "sourceUrl": "https://github.com/Stability-AI/generative-models",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier (HF)",
-        "source": "Hugging Face",
-        "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://github.com/Stability-AI/generative-models",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "langchain-agents",
@@ -406,37 +189,7 @@
     "categoryId": "8e47a1c6-2d58-47ff-b68b-5467c11ec436",
     "providerId": "dc5046ad-7e1e-466e-a3b3-808c2427cecd",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "✓ Yes (MIT)",
-        "source": "License",
-        "sourceUrl": "https://github.com/langchain-ai/langchain/blob/master/LICENSE",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "✓ Yes (OSS core)",
-        "source": "LangChain",
-        "sourceUrl": "https://langchain.com",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://langchain.com",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://langchain.com",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "qwen2.5-coder-7b",
@@ -460,37 +213,7 @@
     "categoryId": "e7ad6b2d-6fc4-42f4-996e-0e686bd78294",
     "providerId": "85114317-5346-466b-a6f8-bf796cb91f19",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "✓ Yes (Apache-2.0)",
-        "source": "License file",
-        "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder/blob/main/LICENSE",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "✓ Yes (8GB VRAM)",
-        "source": "GitHub repo",
-        "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier on OpenRouter",
-        "source": "OpenRouter model page",
-        "sourceUrl": "https://openrouter.ai/models/qwen/qwen-2.5-coder-7b-instruct",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "llama-3.1-70b",
@@ -514,37 +237,7 @@
     "categoryId": "e7ad6b2d-6fc4-42f4-996e-0e686bd78294",
     "providerId": "85114317-5346-466b-a6f8-bf796cb91f19",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "— (Llama 3.1 restrictions)",
-        "source": "License",
-        "sourceUrl": "https://ai.meta.com/llama/license/",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "✓ Yes (self-host)",
-        "source": "Meta",
-        "sourceUrl": "https://ai.meta.com/blog/meta-llama-3-1/",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "✓ Free tier on OpenRouter",
-        "source": "OpenRouter model page",
-        "sourceUrl": "https://openrouter.ai/models/meta-llama/llama-3.1-70b-instruct",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://ai.meta.com/blog/meta-llama-3-1/",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   },
   {
     "slug": "flux-1-schnell",
@@ -568,36 +261,6 @@
     "categoryId": "a371e60f-f829-4986-bb27-ba1ab9cc4d6a",
     "providerId": "6696be3b-e829-4758-8d1b-a9e9aa8bc111",
     "createdAt": "2026-01-15T00:00:00Z",
-    "updatedAt": "2026-12-01T00:00:00Z",
-    "freeTierFacts": [
-      {
-        "label": "Commercial",
-        "value": "✓ Yes (Apache-2.0)",
-        "source": "License",
-        "sourceUrl": "https://github.com/black-forest-labs/flux/blob/main/LICENSE",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Local / Self-Host",
-        "value": "✓ Yes (4-step, local-first)",
-        "source": "Black Forest Labs",
-        "sourceUrl": "https://github.com/black-forest-labs/flux",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "API Access",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
-        "asOf": "2026-12-01T00:00:00Z"
-      },
-      {
-        "label": "Watermark",
-        "value": "—",
-        "source": "—",
-        "sourceUrl": "https://github.com/black-forest-labs/flux",
-        "asOf": "2026-12-01T00:00:00Z"
-      }
-    ]
+    "updatedAt": "2026-12-01T00:00:00Z"
   }
 ]
