@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { getRepository } from "@/lib/repo/factory";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Weekly Free Tier Changes",
@@ -52,39 +54,6 @@ export default async function ChangesPage() {
 
   return (
     <div className="min-h-screen bg-surface-0 text-text-0 flex flex-col">
-      <header className="hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
-            <Link href="/" className="link text-sm font-semibold text-text-0 tracking-tight" aria-label="FreeRank Home">
-              FreeRank
-            </Link>
-            <div className="flex items-center gap-3">
-              <Link href="/categories/developer" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Developer
-              </Link>
-              <Link href="/categories/video" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Video
-              </Link>
-              <Link href="/categories/image" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Image
-              </Link>
-              <Link href="/categories/agents" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Agents
-              </Link>
-              <Link href="/leaderboard" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Leaderboard
-              </Link>
-              <Link
-                href="/calculator"
-                className="btn-link px-3 py-1.5 rounded-sm bg-accent text-on-accent text-xs font-semibold hover:bg-accent-dim transition-colors"
-              >
-                Savings Calculator
-              </Link>
-            </div>
-          </nav>
-        </div>
-      </header>
-
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-6">
           <div>
