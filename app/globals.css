@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 :root {
   color-scheme: light;
@@ -14,14 +15,31 @@
   --text-0: #0f172a;
   --text-1: #475569;
   --text-2: #94a3b8;
-  --accent: #047857;
-  --accent-dim: #065f46;
-  --accent-bg: #d1fae5;
-  --on-accent: #ffffff;
+  --brand: #047857;
+  --brand-hover: #065f46;
+  --brand-soft: #d1fae5;
+  --on-brand: #ffffff;
+  --background: var(--surface-0);
+  --foreground: var(--text-0);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text-0);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-1);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--text-0);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--text-0);
+  --border: var(--border-0);
+  --input: var(--border-1);
+  --ring: var(--brand);
   --success: #059669;
   --warning: #f59e0b;
   --danger: #dc2626;
   --info: #2563eb;
+  --up: #4ADE80;
+  --down: #F87171;
 }
 
 .dark {
@@ -37,14 +55,31 @@
   --text-0: #F7FAF9;
   --text-1: #A7B6B0;
   --text-2: #7D8F89;
-  --accent: #19C98A;
-  --accent-dim: #72F2C0;
-  --accent-bg: #0F3A2D;
-  --on-accent: #0b0d10;
+  --brand: #19C98A;
+  --brand-hover: #72F2C0;
+  --brand-soft: #0F3A2D;
+  --on-brand: #0b0d10;
+  --background: var(--surface-0);
+  --foreground: var(--text-0);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text-0);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-1);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--text-0);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--text-0);
+  --border: var(--border-0);
+  --input: var(--border-1);
+  --ring: var(--brand);
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
   --info: #3b82f6;
+  --up: #4ADE80;
+  --down: #F87171;
 }
 
 @theme inline {
@@ -58,17 +93,34 @@
   --color-text-0: var(--text-0);
   --color-text-1: var(--text-1);
   --color-text-2: var(--text-2);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-dim: var(--accent-dim);
-  --color-accent-bg: var(--accent-bg);
-  --color-on-accent: var(--on-accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-info: var(--info);
+  --color-up: var(--up);
+  --color-down: var(--down);
 
-  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-sans: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Fira Code", monospace;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -98,7 +150,7 @@ html {
 body {
   background: var(--surface-0);
   color: var(--text-0);
-  font-family: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
+  font-family: var(--font-sans);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -135,7 +187,7 @@ body {
 }
 
 .site-brand:hover {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .site-nav {
@@ -156,7 +208,7 @@ body {
 
 .site-nav-link:hover,
 .site-nav-link:focus-visible {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .site-nav-cta {
@@ -165,8 +217,8 @@ body {
   align-items: center;
   border-radius: var(--radius-sm);
   padding-inline: 0.875rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--brand);
+  color: var(--on-brand);
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
@@ -174,8 +226,8 @@ body {
 
 .site-nav-cta:hover,
 .site-nav-cta:focus-visible {
-  background: var(--accent-dim);
-  color: var(--on-accent);
+  background: var(--brand-hover);
+  color: var(--on-brand);
 }
 
 .site-header-actions {
@@ -226,11 +278,11 @@ body {
 }
 
 .theme-toggle.is-dark .theme-switch-track {
-  background: var(--accent-bg);
+  background: var(--brand-soft);
 }
 
 .theme-toggle.is-dark .theme-switch-thumb {
-  background: var(--accent);
+  background: var(--brand);
   transform: translateX(1rem);
 }
 
@@ -255,7 +307,7 @@ body {
 
 .site-nav-mobile a:hover,
 .site-nav-mobile a:focus-visible {
-  color: var(--accent);
+  color: var(--brand);
   background: var(--surface-1);
 }
 
@@ -284,7 +336,7 @@ body {
 }
 
 .site-footer a:hover {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 @media (min-width: 72rem) {
@@ -319,35 +371,35 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--accent-bg);
+  background: var(--brand-soft);
   color: var(--text-0);
 }
 
 a {
-  color: var(--accent);
+  color: var(--brand);
   text-decoration: none;
   transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 a:hover {
-  color: var(--accent-dim);
+  color: var(--brand-hover);
 }
 
 /* Text links that should have underlines */
 .link {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--brand);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
 .link:hover {
-  color: var(--accent-dim);
+  color: var(--brand-hover);
 }
 
 /* Button-style links should not have underlines */
@@ -440,12 +492,12 @@ tr:hover {
   align-items: center;
   gap: 0.25rem;
   padding: 0.125rem 0.5rem;
-  background: var(--accent-bg);
-  color: var(--accent-dim);
+  background: var(--brand-soft);
+  color: var(--brand-hover);
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--accent-dim);
+  border: 1px solid var(--brand-hover);
 }
 
 /* Badge */
@@ -514,14 +566,14 @@ tr:hover {
 }
 
 .copy-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-bg);
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
 }
 
 /* Link style */
 .link {
-  color: var(--accent);
+  color: var(--brand);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -530,8 +582,8 @@ tr:hover {
 }
 
 .link:hover {
-  text-decoration-color: var(--accent);
-  color: var(--accent-dim);
+  text-decoration-color: var(--brand);
+  color: var(--brand-hover);
 }
 
 /* Button */
@@ -540,7 +592,7 @@ tr:hover {
   align-items: center;
   justify-content: center;
   padding: 0.5rem 1rem;
-  background: var(--accent);
+  background: var(--brand);
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 600;
@@ -551,7 +603,7 @@ tr:hover {
 }
 
 .btn-primary:hover {
-  background: var(--accent-dim);
+  background: var(--brand-hover);
 }
 
 .btn-ghost {
@@ -596,20 +648,20 @@ tr:hover {
 }
 
 .btn-filter.active {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand);
 }
 
 /* Filter button - active state (dark mode) */
 .dark .btn-filter.active {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand);
 }
 
 .text-on-accent {
-  color: var(--on-accent);
+  color: var(--on-brand);
 }
 
 .page-main {
@@ -632,7 +684,7 @@ tr:hover {
 }
 
 .breadcrumb a {
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .page-intro {
@@ -657,7 +709,7 @@ tr:hover {
 
 .eyebrow {
   margin: 0;
-  color: var(--accent);
+  color: var(--brand);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -686,14 +738,14 @@ tr:hover {
 }
 
 .button-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .button-primary:hover:not(:disabled),
 .button-primary:focus-visible:not(:disabled) {
-  background: var(--accent-dim);
-  color: var(--on-accent);
+  background: var(--brand-hover);
+  color: var(--on-brand);
 }
 
 .button-secondary {
@@ -705,18 +757,18 @@ tr:hover {
 .button-secondary:hover,
 .button-secondary:focus-visible {
   background: var(--surface-2);
-  border-color: var(--accent);
+  border-color: var(--brand);
 }
 
 .button-quiet {
   padding-inline: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--brand);
 }
 
 .button-quiet:hover,
 .button-quiet:focus-visible {
-  color: var(--accent-dim);
+  color: var(--brand-hover);
 }
 
 .calculator-flow {
@@ -758,9 +810,9 @@ tr:hover {
 }
 
 .calculator-progress-item.is-active b {
-  border-color: var(--accent);
-  background: var(--accent-soft, var(--accent-bg));
-  color: var(--accent);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 
 .calculator-panel,
@@ -827,11 +879,11 @@ tr:hover {
 .calculator-tool:hover,
 .calculator-tool:has(input:focus-visible),
 .calculator-tool.is-selected {
-  border-color: var(--accent);
+  border-color: var(--brand);
 }
 
 .calculator-tool.is-selected {
-  background: var(--accent-bg);
+  background: var(--brand-soft);
 }
 
 .calculator-tool input,
@@ -839,7 +891,7 @@ tr:hover {
   width: 1.125rem;
   height: 1.125rem;
   flex-shrink: 0;
-  accent-color: var(--accent);
+  accent-color: var(--brand);
 }
 
 .calculator-tool-copy {
@@ -918,7 +970,7 @@ tr:hover {
 
 .calculator-input-prefix input:focus,
 .calculator-custom-form input:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 
@@ -994,12 +1046,12 @@ tr:hover {
 
 .option-button:hover,
 .option-button.is-selected {
-  border-color: var(--accent);
+  border-color: var(--brand);
   color: var(--text-0);
 }
 
 .option-button.is-selected {
-  background: var(--accent-bg);
+  background: var(--brand-soft);
 }
 
 .calculator-check-option {
@@ -1042,8 +1094,8 @@ tr:hover {
 }
 
 .calculator-summary-card.is-accent {
-  border-color: var(--accent);
-  background: var(--accent-bg);
+  border-color: var(--brand);
+  background: var(--brand-soft);
 }
 
 .calculator-summary-card span,
@@ -1066,7 +1118,7 @@ tr:hover {
 
 .calculator-status {
   margin: 1rem 0 0;
-  color: var(--accent);
+  color: var(--brand);
   font-size: 0.875rem;
 }
 
@@ -1094,8 +1146,8 @@ tr:hover {
 }
 
 .match-status.is-match {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .calculator-match-cards {
@@ -1127,7 +1179,7 @@ tr:hover {
 }
 
 .calculator-match-card-top > strong {
-  color: var(--accent);
+  color: var(--brand);
   font-family: var(--font-mono);
   font-size: 1.25rem;
   white-space: nowrap;
@@ -1354,8 +1406,8 @@ tr:hover {
 
 .input:focus {
   outline: none;
-  border-color: var(--accent);
-  ring-color: var(--accent);
+  border-color: var(--brand);
+  ring-color: var(--brand);
 }
 
 .select {
@@ -1372,7 +1424,7 @@ tr:hover {
 
 .select:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--brand);
 }
 
 textarea {
@@ -1389,7 +1441,7 @@ textarea {
 
 textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--brand);
 }
 
 label {

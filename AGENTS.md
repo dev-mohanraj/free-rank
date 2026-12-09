@@ -45,8 +45,8 @@ Never invent a command. If it's not here or in `package.json`, ask.
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 16, App Router, TypeScript strict |
-| UI | HeroUI **v3** + Tailwind **v4** |
-| Tables | TanStack Table + plain Tailwind (not HeroUI Table) |
+| UI | shadcn/ui (**base**) + Tailwind **v4** |
+| Tables | plain Tailwind + shadcn Table (server-side sorting; no TanStack Table) |
 | DB | Neon Postgres + Drizzle ORM |
 | Validation | Zod (single source of truth) |
 | Email | Resend |
@@ -64,7 +64,7 @@ src/
 ├── app/                  # routing + composition ONLY (page.tsx ≤ 50 lines)
 ├── features/             # vertical slices: schema.ts, queries.ts, service.ts, components/
 ├── components/
-│   ├── ui/               # HeroUI wrappers — ONLY place HeroUI is imported
+│   ├── ui/               # shadcn/ui + custom primitives — only UI library code lives here
 │   └── layout/
 ├── lib/                  # seo, analytics, flags, format, env
 └── db/                   # drizzle schema, migrations, client
@@ -135,7 +135,7 @@ app → features → components/ui → lib
 - `AggregateRating` only with **real** first-party ratings.
 - Slugs are immutable. Renames go through the `redirects` table → 301.
 - `notFound()` for missing entities — never a 200 "not found" page.
-- No primary content inside HeroUI Tabs, Modals, or Accordions.
+- No primary content inside Tabs, Modals, or Accordions.
 - Sitemap only includes `status = published` pages.
 
 ---

@@ -1,6 +1,20 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { getRepository } from "@/lib/repo/factory";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Compare Models",
@@ -18,59 +32,24 @@ export default async function ComparePage() {
   ]);
 
   const sortedEntities = [...entities].sort((a, b) => b.freeScore - a.freeScore);
-  const entityById = new Map(entities.map((e) => [e.id, e]));
 
   return (
     <div className="min-h-screen bg-surface-0 text-text-0 flex flex-col">
-      <header className="hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
-            <Link href="/" className="link text-sm font-semibold text-text-0 tracking-tight" aria-label="FreeRank Home">
-              FreeRank
-            </Link>
-            <div className="flex items-center gap-3">
-              <Link href="/categories/developer" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Developer
-              </Link>
-              <Link href="/categories/video" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Video
-              </Link>
-              <Link href="/categories/image" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Image
-              </Link>
-              <Link href="/categories/agents" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Agents
-              </Link>
-              <Link href="/leaderboard" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
-                Leaderboard
-              </Link>
-              <Link
-                href="/calculator"
-                className="btn-link px-3 py-1.5 rounded-sm bg-accent text-on-accent text-xs font-semibold hover:bg-accent-dim transition-colors"
-              >
-                Savings Calculator
-              </Link>
-            </div>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <nav className="text-sm text-text-1 mb-2" aria-label="Breadcrumb">
-              <ol className="flex items-center gap-1">
-                <li><Link href="/" className="link">Home</Link></li>
-                <li aria-hidden="true" className="mx-1">/</li>
-                <li aria-current="page" className="font-medium text-text-0">Compare</li>
-              </ol>
-            </nav>
-            <h1 className="text-3xl font-semibold text-text-0 tracking-tight">Compare models</h1>
-            <p className="text-base text-text-1 mt-2">
-              Side-by-side comparisons: free vs free, free vs paid, paid vs free alternative.
-              Missing data shown as —, never zero.
-            </p>
-          </div>
+        <Breadcrumbs
+          items={[
+            { href: "/", label: "Home" },
+            { href: "/compare", label: "Compare", current: true },
+          ]}
+        />
+        <div className="mb-6">
+          <h1 className="text-3xl font-semibold text-text-0 tracking-tight">Compare models</h1>
+          <p className="text-sm text-text-1 mt-0.5">
+            Side-by-side comparisons: free vs free, free vs paid, paid vs free alternative.
+            Missing data shown as —, never zero.
+          </p>
         </div>
 
         <section className="mb-8" aria-labelledby="compare-builder-heading">
@@ -78,49 +57,44 @@ export default async function ComparePage() {
             Build a Comparison
           </h2>
           <form className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl" action="/compare/result" method="GET">
-            <div>
-              <label htmlFor="model-a" className="text-[0.65rem] font-semibold text-text-0 mb-1 block">
-                Model A
-              </label>
-              <select
-                id="model-a"
-                name="a"
-                required
-                className="w-full px-3 py-2 rounded-sm border border-border-0 bg-surface-0 text-text-0 text-xs focus:outline-none focus:ring-1 focus:ring-accent"
-              >
-                <option value="">Select a model…</option>
-                {sortedEntities.map((e) => (
-                  <option key={e.id} value={e.slug}>
-                    {e.name} ({e.freeScore})
-                  </option>
-                ))}
-              </select>
+            <div className="space-y-2">
+              <SelectGroup>
+                <SelectLabel>Model A</SelectLabel>
+                <Select name="a" required>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select a model…" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="">Select a model…</SelectItem>
+                    {sortedEntities.map((e) => (
+                      <SelectItem key={e.id} value={e.slug}>
+                        {e.name} ({e.freeScore})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </SelectGroup>
             </div>
-            <div>
-              <label htmlFor="model-b" className="text-[0.65rem] font-semibold text-text-0 mb-1 block">
-                Model B
-              </label>
-              <select
-                id="model-b"
-                name="b"
-                required
-                className="w-full px-3 py-2 rounded-sm border border-border-0 bg-surface-0 text-text-0 text-xs focus:outline-none focus:ring-1 focus:ring-accent"
-              >
-                <option value="">Select a model…</option>
-                {sortedEntities.map((e) => (
-                  <option key={e.id} value={e.slug}>
-                    {e.name} ({e.freeScore})
-                  </option>
-                ))}
-              </select>
+            <div className="space-y-2">
+              <SelectGroup>
+                <SelectLabel>Model B</SelectLabel>
+                <Select name="b" required>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select a model…" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="">Select a model…</SelectItem>
+                    {sortedEntities.map((e) => (
+                      <SelectItem key={e.id} value={e.slug}>
+                        {e.name} ({e.freeScore})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </SelectGroup>
             </div>
-            <div className="sm:col-span-2">
-              <button
-                type="submit"
-                className="btn-link px-4 py-2 rounded-sm bg-accent text-on-accent text-xs font-semibold hover:bg-accent-dim transition-colors"
-              >
-                Compare
-              </button>
+            <div className="sm:col-span-2 flex items-end">
+              <Button type="submit">Compare</Button>
             </div>
           </form>
         </section>
@@ -130,33 +104,41 @@ export default async function ComparePage() {
             Curated Comparisons
           </h2>
           {comparisonPages.length === 0 ? (
-            <p className="text-[0.65rem] text-text-1">No curated comparisons yet.</p>
+            <p className="text-sm text-text-1">No curated comparisons yet.</p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {comparisonPages.map((cp) => {
-                const entityA = entityById.get(cp.entityAId);
-                const entityB = entityById.get(cp.entityBId);
+                const entityA = entities.find((e) => e.id === cp.entityAId);
+                const entityB = entities.find((e) => e.id === cp.entityBId);
                 const displayTitle = entityA && entityB
                   ? `${entityA.name} vs ${entityB.name}`
-                  : cp.slug.replace(/-/g, " vs ").replace(/\b\w/g, (c) => c.toUpperCase());
+                  : cp.slug
+                      .replace(/-/g, " ")
+                      .replace(/\b\w/g, (c) => c.toUpperCase());
                 return (
-                  <article key={cp.id} className="bg-surface-1 border border-border-0 rounded-sm p-4">
-                    <h3 className="text-xs font-semibold text-text-0 mb-2">
+                  <Card key={cp.id} className="border-border-0 bg-surface-1">
+                    <CardHeader>
+                      <CardTitle className="text-xs font-semibold text-text-0">
+                        <Link
+                          href={`/compare/${cp.slug}`}
+                          className="link hover:text-brand transition-colors"
+                        >
+                          {displayTitle}
+                        </Link>
+                      </CardTitle>
+                      <CardDescription className="text-[0.65rem] text-text-1 line-clamp-2">
+                        {cp.verdict}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardFooter>
                       <Link
                         href={`/compare/${cp.slug}`}
-                        className="link hover:text-accent transition-colors"
+                        className="link text-[0.65rem] font-medium text-brand hover:text-brand-hover underline underline-offset-2"
                       >
-                        {displayTitle}
+                        Read comparison →
                       </Link>
-                    </h3>
-                    <p className="text-[0.65rem] text-text-1 mb-3 line-clamp-2">{cp.verdict}</p>
-                    <Link
-                      href={`/compare/${cp.slug}`}
-                      className="link text-[0.65rem] font-medium text-accent hover:text-accent-dim underline underline-offset-2"
-                    >
-                      Read comparison →
-                    </Link>
-                  </article>
+                    </CardFooter>
+                  </Card>
                 );
               })}
             </div>
@@ -182,20 +164,16 @@ export default async function ComparePage() {
                 desc: "What free tool replaces Cursor, Midjourney, Runway?",
               },
             ].map((item, i) => (
-              <div key={i} className="p-4 bg-surface-1 border border-border-0 rounded-sm">
+              <Card key={i} className="border-border-0 bg-surface-1 p-4">
                 <h3 className="text-xs font-semibold text-text-0 mb-1">{item.title}</h3>
                 <p className="text-[0.65rem] text-text-1">{item.desc}</p>
-              </div>
+              </Card>
             ))}
           </div>
         </section>
       </main>
 
-      <footer className="bg-surface-1 border-t border-border-0 py-4" role="contentinfo">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-text-2">
-          <p>© 2026 Mohanraj Venkatachalam. All rights reserved.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

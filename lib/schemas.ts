@@ -41,6 +41,15 @@ export const entitySchema = z.object({
   globalUsage: z.number().int().nonnegative().default(0),
   contextWindow: z.number().int().positive().nullable(),
   pricingUrl: z.string().url().optional(),
+  freeTierFacts: z.array(
+    z.object({
+      label: z.string().min(1).max(64),
+      value: z.string().min(1).max(128),
+      source: z.string().min(1).max(128),
+      sourceUrl: z.string().url(),
+      asOf: z.coerce.date(),
+    })
+  ).default([]),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
 });

@@ -37,12 +37,13 @@
 
 | Item | Status | Evidence |
 |---|---|---|
-| App Router, TypeScript, Tailwind, HeroUI | Done | `package.json`, `app/`, `components/` |
+| App Router, TypeScript, Tailwind, shadcn/ui | Done | `package.json`, `app/`, `components/ui/`, `components/layout/` |
 | Repository pattern + mock repo + DB stub | Done | `lib/repo/{index,mock,db,factory}.ts` |
 | Fixtures | Done | `data/seed/*.json` — 11 entities, 8 providers, 6 offers, 3 comparisons |
 | MSW browser + node + handlers | Done | `src/mocks/` |
 | Env validation, cache tags, Zod schemas | Done | `lib/env.ts`, `lib/cache-tags.ts`, `lib/schemas.ts` |
 | Drizzle schema | Done | `db/schema.ts` — 12 tables incl. `metrics_daily`, `offers`, `clicks` |
+| UI refactor (Editorial + Data Dashboard + Card Discovery) | **Done** | `SiteHeader`, `SiteFooter`, `Breadcrumbs`, `Providers`; `Table`, `ScoreChip`, `RankMovement`, `FreeTierMatrix`, `EntityCard`; all 6 pages use shared shell |
 | Migrations | **Missing** | no `db/migrations/` |
 | Seed script | **Missing** | `db:seed` → `scripts/seed.ts`; `scripts/` is empty |
 | CI | **Missing** | no `.github/workflows/` |
@@ -100,6 +101,7 @@ Defect 1 outranks the brand issue: it tells search engines that 20+ pages are du
 | **0** | One source of truth | Push succeeds; Vercel builds `main`; live site says FreeRank |
 | **1** | Trust P0s | Correct canonical per route; readable comparison titles; `/go/` on every external action; three separate timestamps; legend for `—` |
 | **1.5** | Brand slice | Brand assets wired (icon, favicon, OG, tokens); header uses SVG mark; palette consolidated to brand-assets mint; doc 12 consolidated |
+| **1.6** | UI refactor | shadcn/ui (base) replaces HeroUI; shared shell (header/footer/breadcrumbs/providers); score chip, rank movement, free-tier matrix, entity card; leaderboard/category/compare/changes/model pages rebuilt; HeroUI removed from code and CSS |
 | **2** | Real data | Migrations committed; `db:seed` runs; score module with tests; idempotent ingestion; snapshot + cron |
 | **3** | Catalogue | 30 verified entities; category intros + 3 FAQs each; 20 alternatives; search + URL-synced filters |
 | **4** | Release gate | Sitemap/robots/JSON-LD/`llms.txt`; CI green; Lighthouse ≥95; security checklist; restore test |
