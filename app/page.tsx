@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Free AI Models & Tools Directory",
   description:
     "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights. No login required.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 async function getHeroData() {
@@ -150,7 +153,7 @@ export default async function HomePage() {
         <section className="py-8 bg-surface-1 border-y border-border-0" aria-labelledby="why-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 id="why-heading" className="text-xl font-semibold text-text-0 tracking-tight mb-6">
-              Why FreeModelIndex?
+              Why FreeRank?
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
@@ -259,7 +262,7 @@ export default async function HomePage() {
           <div className="pt-4 border-t border-border-0 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-text-2">
             <p>© 2026 Mohanraj Venkatachalam. All rights reserved.</p>
             <p>
-              FreeModelIndex is a product of <strong>FreeIndex Media</strong>. Free Score methodology is open; data CC BY 4.0.
+              FreeRank is a product of <strong>FreeIndex Media</strong>. Free Score methodology is open; data CC BY 4.0.
             </p>
           </div>
         </div>

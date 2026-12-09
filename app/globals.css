@@ -26,20 +26,20 @@
 
 .dark {
   color-scheme: dark;
-  /* Dark theme — primary */
-  --surface-0: #0a0c0f;
-  --surface-1: #111317;
-  --surface-2: #181b1f;
-  --surface-3: #1f2328;
-  --border-0: #1c1f24;
-  --border-1: #2a2f36;
-  --border-2: #3a3f47;
-  --text-0: #e8eaed;
-  --text-1: #a0a7b0;
-  --text-2: #6b7280;
-  --accent: #10b981;
-  --accent-dim: #059669;
-  --accent-bg: #064e3b;
+  /* Dark theme — primary (brand ink #101B1A, mint #19C98A) */
+  --surface-0: #101B1A;
+  --surface-1: #152421;
+  --surface-2: #1A2C28;
+  --surface-3: #213631;
+  --border-0: #22332F;
+  --border-1: #2C423D;
+  --border-2: #3A544E;
+  --text-0: #F7FAF9;
+  --text-1: #A7B6B0;
+  --text-2: #7D8F89;
+  --accent: #19C98A;
+  --accent-dim: #72F2C0;
+  --accent-bg: #0F3A2D;
   --on-accent: #0b0d10;
   --success: #10b981;
   --warning: #f59e0b;

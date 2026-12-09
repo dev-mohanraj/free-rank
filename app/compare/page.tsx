@@ -5,6 +5,9 @@ import { getRepository } from "@/lib/repo/factory";
 export const metadata: Metadata = {
   title: "Compare Models",
   description: "Compare free AI models side by side. Free vs free, free vs paid, paid vs free alternative.",
+  alternates: {
+    canonical: "/compare",
+  },
 };
 
 export default async function ComparePage() {
@@ -15,14 +18,15 @@ export default async function ComparePage() {
   ]);
 
   const sortedEntities = [...entities].sort((a, b) => b.freeScore - a.freeScore);
+  const entityById = new Map(entities.map((e) => [e.id, e]));
 
   return (
     <div className="min-h-screen bg-surface-0 text-text-0 flex flex-col">
       <header className="hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between h-16" aria-label="Main navigation">
-            <Link href="/" className="link text-sm font-semibold text-text-0 tracking-tight" aria-label="FreeModelIndex Home">
-              FreeModelIndex
+            <Link href="/" className="link text-sm font-semibold text-text-0 tracking-tight" aria-label="FreeRank Home">
+              FreeRank
             </Link>
             <div className="flex items-center gap-3">
               <Link href="/categories/developer" className="link text-xs font-medium text-text-1 hover:text-accent transition-colors">
@@ -129,25 +133,32 @@ export default async function ComparePage() {
             <p className="text-[0.65rem] text-text-1">No curated comparisons yet.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {comparisonPages.map((cp) => (
-                <article key={cp.id} className="bg-surface-1 border border-border-0 rounded-sm p-4">
-                  <h3 className="text-xs font-semibold text-text-0 mb-2">
+              {comparisonPages.map((cp) => {
+                const entityA = entityById.get(cp.entityAId);
+                const entityB = entityById.get(cp.entityBId);
+                const displayTitle = entityA && entityB
+                  ? `${entityA.name} vs ${entityB.name}`
+                  : cp.slug.replace(/-/g, " vs ").replace(/\b\w/g, (c) => c.toUpperCase());
+                return (
+                  <article key={cp.id} className="bg-surface-1 border border-border-0 rounded-sm p-4">
+                    <h3 className="text-xs font-semibold text-text-0 mb-2">
+                      <Link
+                        href={`/compare/${cp.slug}`}
+                        className="link hover:text-accent transition-colors"
+                      >
+                        {displayTitle}
+                      </Link>
+                    </h3>
+                    <p className="text-[0.65rem] text-text-1 mb-3 line-clamp-2">{cp.verdict}</p>
                     <Link
                       href={`/compare/${cp.slug}`}
-                      className="link hover:text-accent transition-colors"
+                      className="link text-[0.65rem] font-medium text-accent hover:text-accent-dim underline underline-offset-2"
                     >
-                      {cp.slug.replace(/-/g, " vs ").replace(/\b\w/g, (c) => c.toUpperCase())}
+                      Read comparison →
                     </Link>
-                  </h3>
-                  <p className="text-[0.65rem] text-text-1 mb-3 line-clamp-2">{cp.verdict}</p>
-                  <Link
-                    href={`/compare/${cp.slug}`}
-                    className="link text-[0.65rem] font-medium text-accent hover:text-accent-dim underline underline-offset-2"
-                  >
-                    Read comparison →
-                  </Link>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>

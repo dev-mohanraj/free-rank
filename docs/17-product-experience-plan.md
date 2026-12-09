@@ -7,7 +7,7 @@
 
 ## 1. Executive recommendation
 
-Build FreeModelIndex as a trustworthy discovery product with a playful sense of progress—not as a points-and-streaks game. Borrow useful patterns from [SaaS Is Dead](https://saasisdead.si/) (concrete paid-product → replacement mapping, category browsing, a distinct editorial voice) and [Best of JS](https://bestofjs.org/) (dated snapshots, trend windows, recently added items, curated tags, and clear context for what a popularity signal means). Do not copy either site's visual identity or present popularity as quality.
+Build FreeRank as a trustworthy discovery product with a playful sense of progress—not as a points-and-streaks game. Borrow useful patterns from [SaaS Is Dead](https://saasisdead.si/) (concrete paid-product → replacement mapping, category browsing, a distinct editorial voice) and [Best of JS](https://bestofjs.org/) (dated snapshots, trend windows, recently added items, curated tags, and clear context for what a popularity signal means). Do not copy either site's visual identity or present popularity as quality.
 
 The product loop should be:
 
@@ -35,7 +35,7 @@ The savings calculator is the main guided journey and needs a product redesign b
 
 - XP, streak pressure, arbitrary badges, countdowns, confetti, “winner” claims without a defined use case, or points for clicking affiliate links.
 - Treating raw popularity, community votes, or clicks as evidence of quality or free-tier generosity.
-- Copying SaaS Is Dead’s funeral/anti-SaaS satire as the FreeModelIndex brand. The product's promise is dependable free-tier truth, not the claim that every paid product is dead.
+- Copying SaaS Is Dead’s funeral/anti-SaaS satire as the FreeRank brand. The product's promise is dependable free-tier truth, not the claim that every paid product is dead.
 - User accounts to unlock basic discovery. Keep the journey anonymous; share state through URLs and optional local storage.
 
 ### Safe mechanics to test
@@ -153,6 +153,6 @@ Track anonymous, aggregate events only: calculator started, tool selected, const
 
 ## 6. Reference notes
 
-- [SaaS Is Dead](https://saasisdead.si/) demonstrates paid-product/category discovery, visible alternative counts, newly launched browsing, a graveyard/change surface, and a distinctive editorial voice. Its satirical brand treatment and shop are not requirements for FreeModelIndex.
-- [Best of JS](https://bestofjs.org/) demonstrates “hot” and recently added collections, category/tag browsing, time-windowed rankings, daily data timestamps, and an explanation that stars measure attention rather than quality. FreeModelIndex should reuse the clarity of dated trend views, while keeping its own multi-signal score and explicit free-tier evidence.
+- [SaaS Is Dead](https://saasisdead.si/) demonstrates paid-product/category discovery, visible alternative counts, newly launched browsing, a graveyard/change surface, and a distinctive editorial voice. Its satirical brand treatment and shop are not requirements for FreeRank.
+- [Best of JS](https://bestofjs.org/) demonstrates “hot” and recently added collections, category/tag browsing, time-windowed rankings, daily data timestamps, and an explanation that stars measure attention rather than quality. FreeRank should reuse the clarity of dated trend views, while keeping its own multi-signal score and explicit free-tier evidence.
 

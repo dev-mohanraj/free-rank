@@ -1,7 +1,7 @@
 # 15 — Design System (HeroUI Free + Tailwind v4)
 
 **Status:** Draft v1 · **Author:** Mohanraj Venkatachalam · **Last updated:** 2026-12-09
-**Scope:** The canonical UI/UX standard for FreeModelIndex. Covers tokens, components, accessibility, compliance, global readiness, and QA.
+**Scope:** The canonical UI/UX standard for FreeRank. Covers tokens, components, accessibility, compliance, global readiness, and QA.
 **Stack:** Next.js 16 App Router · Tailwind v4 · **HeroUI free/open-source components only** · Lucide icons.
 
 > If generated code violates this document, the code is wrong. `templates/DESIGN.md` is the condensed repo version; this file wins on conflict.
@@ -50,18 +50,18 @@ Tokens are the only source of color, type, spacing, radius, and motion. **No raw
 
 | Token | Value | Use |
 |---|---|---|
-| `bg` | `#0B0D10` | Page background |
-| `surface` | `#12151A` | Cards, panels |
-| `surface-2` | `#181C22` | Table headers, nested blocks |
-| `border` | `#232830` | Default separators |
-| `border-strong` | `#323945` | Hover, focused card |
-| `text` | `#E6E8EB` | Body and headings |
-| `text-muted` | `#8B929C` | Metadata, secondary |
-| `text-faint` | `#767E8A` | Decorative only — **never** body text |
-| `accent` | `#6EE7B7` | Links, primary CTA, score |
-| `accent-hover` | `#A7F3D0` | Hover/pressed |
-| `accent-soft` | `#123A2E` | Selected rows, subtle fills |
-| `on-accent` | `#0B0D10` | Text on `accent` |
+| `bg` | `#101B1A` | Page background |
+| `surface` | `#152421` | Cards, panels |
+| `surface-2` | `#1A2C28` | Table headers, nested blocks |
+| `border` | `#22332F` | Default separators |
+| `border-strong` | `#2C423D` | Hover, focused card |
+| `text` | `#F7FAF9` | Body and headings |
+| `text-muted` | `#A7B6B0` | Metadata, secondary |
+| `text-faint` | `#7D8F89` | Decorative only — **never** body text |
+| `accent` | `#19C98A` | Links, primary CTA, score |
+| `accent-hover` | `#72F2C0` | Hover/pressed |
+| `accent-soft` | `#0F3A2D` | Selected rows, subtle fills |
+| `on-accent` | `#0b0d10` | Text on `accent` |
 | `warn` | `#F5B759` | Stale data, limited free tier |
 | `danger` | `#F26D6D` | Errors, unavailable |
 | `up` | `#4ADE80` | Rank up |

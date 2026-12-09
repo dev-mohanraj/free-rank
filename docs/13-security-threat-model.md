@@ -330,7 +330,7 @@ When an agent reads scraped pages, that text can contain instructions.
 | SPF + DKIM + DMARC (`p=quarantine` → `p=reject`) | Stop spoofed email from your domain |
 | DMARC aggregate reports | Detect spoofing attempts |
 | Certificate Transparency monitoring | Detect typosquat clones |
-| Brand monitoring | Google Alerts for "FreeModelIndex" + phishing variants |
+| Brand monitoring | Google Alerts for "FreeRank" + phishing variants |
 
 **Note:** a phishing clone of a free-tools directory is plausible. Register the obvious typo variants only after traction (cost control), but monitor from day one.
 

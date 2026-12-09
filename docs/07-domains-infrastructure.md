@@ -23,7 +23,7 @@ Everything about names, hosting, data, email, monitoring, security, and operatio
 
 | Name | Domain | Verdict |
 |---|---|---|
-| **FreeModelIndex** | freerank.dev | ✅ Top pick — descriptive, extensible, SEO-clean |
+| **FreeRank** | freerank.dev | ✅ Top pick — descriptive, extensible, SEO-clean |
 | ModelRadar | modelradar.ai | Strong brand, `.ai` premium cost |
 | ZeroCost | zerocost.ai | Punchy, social-friendly, crowded namespace |
 | FreeAIStack | freeaistack.com | Matches calculator; narrower |

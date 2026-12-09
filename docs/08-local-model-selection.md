@@ -133,7 +133,7 @@ Practical consequences:
 | **Design critique** | Qwen3.8 27B (vision) | Cloud model | Taste is the bottleneck locally | Screenshot + brand constraints + target user |
 | **Copy / microcopy** | Gemma 4 31B | Qwen3.8 27B | Prose quality | Voice guide + 3 examples |
 
-### 4.3 Content / data (for FreeModelIndex itself)
+### 4.3 Content / data (for FreeRank itself)
 
 | Task | First choice | Fallback | Why |
 |---|---|---|---|
@@ -153,7 +153,7 @@ A good model with bad context loses to a mediocre model with good context. Packa
 ### 5.1 Always include (`AGENTS.md` / `.clinerules`)
 
 ```md
-# Project: FreeModelIndex
+# Project: FreeRank
 Stack: Next.js 16 App Router, TypeScript, Tailwind v4, HeroUI v3, Drizzle, Neon
 Rules:
 - Server Components by default; "use client" only in leaves.
@@ -407,7 +407,7 @@ HARDWARE FLOOR
 
 This matrix is also a **public page** worth building: *"Which local model for which task — tested on real hardware."*
 
-Why it fits FreeModelIndex:
+Why it fits FreeRank:
 
 - It's the same data problem you're already solving (model specs + free/local status).
 - It's high-intent: people search "best local model for coding 2026" constantly.

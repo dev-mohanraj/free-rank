@@ -6,7 +6,7 @@
 
 ## 1. One-liner
 
-FreeModelIndex helps people replace paid AI subscriptions with free models and tools — ranked daily by real usage, quality, and what the free tier actually gives you.
+FreeRank helps people replace paid AI subscriptions with free models and tools — ranked daily by real usage, quality, and what the free tier actually gives you.
 
 ## 2. Problem
 
@@ -258,6 +258,6 @@ sitemap.xml / robots.txt
 
 ## 13. Naming & brand
 
-**Decided:** FreeModelIndex flagship (`freerank.dev`) → FreeIndex network → FreeIndex Media (commercial org) / FreeIndex Labs (engineering).
+**Decided:** FreeRank flagship (`freerank.dev`) → FreeIndex network → FreeIndex Media (commercial org) / FreeIndex Labs (engineering).
 
 FreeAtlas, FreeHive, FreeNest, and ModelScout are registered and rejected. Full availability table, subdomain policy, and org structure: `14-naming-and-brand.md`.

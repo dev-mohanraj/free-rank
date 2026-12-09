@@ -1,4 +1,4 @@
-# DESIGN.md — FreeModelIndex
+# DESIGN.md — FreeRank
 
 **Author:** Mohanraj Venkatachalam
 
@@ -242,7 +242,7 @@ If a screen needs a legend to be understood, redesign the screen.
 
 ## 13. Brand assets
 
-- Wordmark: "FreeModelIndex" set in Inter 600, `text` color, `Index` optionally in `accent`.
+- Wordmark: "FreeRank" set in Inter 600, `text` color, `Index` optionally in `accent`.
 - Favicon: score ring glyph, 32px and 180px.
 - OG image: dark `bg`, score ring, rank, one number, wordmark bottom-left.
 - No mascots, no illustrations in v1.
