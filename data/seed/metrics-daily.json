@@ -1,0 +1,233 @@
+[
+  {
+    "id": "e2648331-706c-4321-90e9-2c82ccd1ecee",
+    "entityId": "1c66e4a6-002c-4a9e-a87d-071f5458cdd3",
+    "date": "2026-12-09",
+    "freeScore": 94,
+    "rank": 1,
+    "categoryRank": 1,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 1200000,
+    "globalUsage": 850000,
+    "starRating": 4.5,
+    "attribution": {
+      "quality": 1,
+      "usage": -1,
+      "recency": -1,
+      "community": 0,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "b8042e53-7a2a-4892-81ba-8682b2f603fd",
+    "entityId": "da7ba759-0670-493f-8d9f-73667acd0fd9",
+    "date": "2026-12-09",
+    "freeScore": 91,
+    "rank": 2,
+    "categoryRank": 2,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 800000,
+    "globalUsage": 620000,
+    "starRating": 4,
+    "attribution": {
+      "quality": 2,
+      "usage": -1,
+      "recency": 0,
+      "community": -1,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "03b2ca7f-5d5d-4e5f-aa8b-3f898e554559",
+    "entityId": "aa754c8c-ca36-4422-9f2e-f81063242611",
+    "date": "2026-12-09",
+    "freeScore": 78,
+    "rank": 3,
+    "categoryRank": 3,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 500000,
+    "globalUsage": 300000,
+    "starRating": 4,
+    "attribution": {
+      "quality": 1,
+      "usage": 1,
+      "recency": 0,
+      "community": 0,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "fedc915d-d1e4-4f69-8834-5a706d613ec0",
+    "entityId": "ee4dd00f-86cd-429b-866d-16f5e5b4804e",
+    "date": "2026-12-09",
+    "freeScore": 62,
+    "rank": 4,
+    "categoryRank": 4,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 0,
+    "globalUsage": 150000,
+    "starRating": 4.5,
+    "attribution": {
+      "quality": 1,
+      "usage": -1,
+      "recency": -1,
+      "community": 0,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "8609f80d-8639-468e-ac1e-f59026be0ec2",
+    "entityId": "ae71a795-4500-4e2a-bf09-2ca01ba0acda",
+    "date": "2026-12-09",
+    "freeScore": 71,
+    "rank": 5,
+    "categoryRank": 5,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 0,
+    "globalUsage": 200000,
+    "starRating": 4,
+    "attribution": {
+      "quality": 1,
+      "usage": 1,
+      "recency": 0,
+      "community": -1,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "8015060c-0fe7-4491-80ad-3f732a5aa91e",
+    "entityId": "24f9a2a2-4baa-4c19-9e5a-fb1d9543b9a2",
+    "date": "2026-12-09",
+    "freeScore": 35,
+    "rank": 6,
+    "categoryRank": 5,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 0,
+    "globalUsage": 500000,
+    "starRating": 5,
+    "attribution": {
+      "quality": 2,
+      "usage": 0,
+      "recency": 0,
+      "community": 0,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "2df866ef-a47e-4e16-b4d3-c1cfc0864315",
+    "entityId": "752da75d-5ee9-4db6-8301-8ba07bb5ede6",
+    "date": "2026-12-09",
+    "freeScore": 88,
+    "rank": 7,
+    "categoryRank": 5,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 2500000,
+    "globalUsage": 1200000,
+    "starRating": 4.5,
+    "attribution": {
+      "quality": 0,
+      "usage": 0,
+      "recency": -1,
+      "community": 0,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "9d14d4d7-a1cf-4b46-ae0b-1223b20640d3",
+    "entityId": "2e3b9d7d-d782-4a3f-b9bc-447eec3f6f45",
+    "date": "2026-12-09",
+    "freeScore": 85,
+    "rank": 8,
+    "categoryRank": 5,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 5000000,
+    "globalUsage": 3000000,
+    "starRating": 4.5,
+    "attribution": {
+      "quality": 2,
+      "usage": 0,
+      "recency": -1,
+      "community": -1,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "b14e5c92-15f5-4ed4-b735-384db80ef088",
+    "entityId": "153a8a34-2f74-4017-a64b-226855845a89",
+    "date": "2026-12-09",
+    "freeScore": 89,
+    "rank": 9,
+    "categoryRank": 5,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 800000,
+    "globalUsage": 500000,
+    "starRating": 4,
+    "attribution": {
+      "quality": 2,
+      "usage": 0,
+      "recency": -1,
+      "community": -1,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "853fa256-0d79-4288-a9bf-86979cd5357c",
+    "entityId": "a2eafabf-82ee-479c-8bba-4a3ef43025b6",
+    "date": "2026-12-09",
+    "freeScore": 82,
+    "rank": 10,
+    "categoryRank": 5,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 3000000,
+    "globalUsage": 2000000,
+    "starRating": 4,
+    "attribution": {
+      "quality": 0,
+      "usage": 1,
+      "recency": -1,
+      "community": 0,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  },
+  {
+    "id": "69b130e3-60c2-4535-82b2-e2cf9569b9a3",
+    "entityId": "d3d28101-583b-404c-842e-6765945ec023",
+    "date": "2026-12-09",
+    "freeScore": 92,
+    "rank": 11,
+    "categoryRank": 5,
+    "catalogSize": 11,
+    "scoreVersion": "v1.0",
+    "downloads": 1500000,
+    "globalUsage": 800000,
+    "starRating": 4.5,
+    "attribution": {
+      "quality": 0,
+      "usage": -1,
+      "recency": -1,
+      "community": 0,
+      "new_entries": 0
+    },
+    "createdAt": "2026-12-09T12:00:00Z"
+  }
+]

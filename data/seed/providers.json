@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "openrouter",
+    "name": "OpenRouter",
+    "website": "https://openrouter.ai",
+    "logo": "https://openrouter.ai/favicon.ico",
+    "hostingType": "cloud-only",
+    "id": "85114317-5346-466b-a6f8-bf796cb91f19",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "huggingface",
+    "name": "Hugging Face",
+    "website": "https://huggingface.co",
+    "logo": "https://huggingface.co/favicon.ico",
+    "hostingType": "downloadable",
+    "id": "5f0da3bf-1527-483a-ac45-6456ac0a443a",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "github",
+    "name": "GitHub Models",
+    "website": "https://github.com/models",
+    "logo": "https://github.githubassets.com/favicon.ico",
+    "hostingType": "cloud-only",
+    "id": "abe8803e-f4e8-4659-a896-e57746629f2c",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "runway",
+    "name": "Runway",
+    "website": "https://runwayml.com",
+    "logo": "https://runwayml.com/favicon.ico",
+    "hostingType": "cloud-only",
+    "id": "e0bd0160-d8a8-4b0d-a965-16eeabc93e8d",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "pika",
+    "name": "Pika Labs",
+    "website": "https://pika.art",
+    "logo": "https://pika.art/favicon.ico",
+    "hostingType": "cloud-only",
+    "id": "af637e95-4919-4222-b73d-7c621102745b",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "midjourney",
+    "name": "Midjourney",
+    "website": "https://midjourney.com",
+    "logo": "https://midjourney.com/favicon.ico",
+    "hostingType": "cloud-only",
+    "id": "78b77b0e-2dc2-454b-9371-5fd3a4c9c96a",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "stability-ai",
+    "name": "Stability AI",
+    "website": "https://stability.ai",
+    "logo": "https://stability.ai/favicon.ico",
+    "hostingType": "downloadable",
+    "id": "6696be3b-e829-4758-8d1b-a9e9aa8bc111",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "langchain",
+    "name": "LangChain",
+    "website": "https://langchain.com",
+    "logo": "https://langchain.com/favicon.ico",
+    "hostingType": "inbuilt",
+    "id": "dc5046ad-7e1e-466e-a3b3-808c2427cecd",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  }
+]

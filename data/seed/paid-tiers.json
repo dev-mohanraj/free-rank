@@ -1,0 +1,141 @@
+[
+  {
+    "id": "1b999e83-f62e-421d-b4ae-267773634e5b",
+    "entityId": "ee4dd00f-86cd-429b-866d-16f5e5b4804e",
+    "name": "Runway Standard",
+    "priceMonthly": 15,
+    "priceYearly": 144,
+    "currency": "USD",
+    "limits": {
+      "creditsPerMonth": 625,
+      "maxDuration": 10,
+      "maxResolution": "720p",
+      "watermark": false,
+      "queuePriority": "standard"
+    },
+    "features": [
+      "No watermark",
+      "Commercial use",
+      "Gen-3 Alpha access",
+      "Faster generation"
+    ],
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "8274fad7-3036-4c01-97f8-5e2b3cf79c72",
+    "entityId": "ee4dd00f-86cd-429b-866d-16f5e5b4804e",
+    "name": "Runway Pro",
+    "priceMonthly": 35,
+    "priceYearly": 336,
+    "currency": "USD",
+    "limits": {
+      "creditsPerMonth": 2250,
+      "maxDuration": 10,
+      "maxResolution": "4K",
+      "watermark": false,
+      "queuePriority": "priority"
+    },
+    "features": [
+      "4K export",
+      "Unlimited video projects",
+      "Custom models",
+      "API access"
+    ],
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "0f67a138-aab5-4491-b37b-c42bc39d195e",
+    "entityId": "ae71a795-4500-4e2a-bf09-2ca01ba0acda",
+    "name": "Pika Pro",
+    "priceMonthly": 8,
+    "priceYearly": 72,
+    "currency": "USD",
+    "limits": {
+      "creditsPerDay": 200,
+      "maxDuration": 5,
+      "maxResolution": "1080p",
+      "watermark": false,
+      "queuePriority": "priority"
+    },
+    "features": [
+      "No watermark",
+      "Commercial use",
+      "Pikaffects",
+      "Longer videos"
+    ],
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "254a5f53-68bf-4e65-bbcf-67df398657c6",
+    "entityId": "24f9a2a2-4baa-4c19-9e5a-fb1d9543b9a2",
+    "name": "Midjourney Basic",
+    "priceMonthly": 10,
+    "priceYearly": 96,
+    "currency": "USD",
+    "limits": {
+      "fastHoursPerMonth": 3.3,
+      "maxResolution": "2048x2048",
+      "watermark": false,
+      "commercialUse": true
+    },
+    "features": [
+      "Commercial use",
+      "Member gallery",
+      "Discord access"
+    ],
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "741a85ea-1124-48ef-a462-1ef5e51bda6a",
+    "entityId": "24f9a2a2-4baa-4c19-9e5a-fb1d9543b9a2",
+    "name": "Midjourney Standard",
+    "priceMonthly": 30,
+    "priceYearly": 288,
+    "currency": "USD",
+    "limits": {
+      "fastHoursPerMonth": 15,
+      "maxResolution": "4096x4096",
+      "watermark": false,
+      "commercialUse": true
+    },
+    "features": [
+      "Commercial use",
+      "Member gallery",
+      "Discord access",
+      "Relax mode unlimited"
+    ],
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "fd0c8951-4302-444a-aa87-8bec24cea330",
+    "entityId": "2e3b9d7d-d782-4a3f-b9bc-447eec3f6f45",
+    "name": "LangSmith Plus",
+    "priceMonthly": 39,
+    "priceYearly": 390,
+    "currency": "USD",
+    "limits": {
+      "tracesPerMonth": 10000,
+      "retentionDays": 90,
+      "teamMembers": 5
+    },
+    "features": [
+      "Extended retention",
+      "Team collaboration",
+      "Advanced analytics",
+      "Export data"
+    ],
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  }
+]

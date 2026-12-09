@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "entityId": "1c66e4a6-002c-4a9e-a87d-071f5458cdd3",
+    "name": "HumanEval",
+    "score": 85.4,
+    "unit": "%",
+    "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder",
+    "asOf": "2026-10-01"
+  },
+  {
+    "id": 2,
+    "entityId": "1c66e4a6-002c-4a9e-a87d-071f5458cdd3",
+    "name": "MBPP",
+    "score": 82.1,
+    "unit": "%",
+    "sourceUrl": "https://github.com/QwenLM/Qwen2.5-Coder",
+    "asOf": "2026-10-01"
+  },
+  {
+    "id": 3,
+    "entityId": "1c66e4a6-002c-4a9e-a87d-071f5458cdd3",
+    "name": "SWE-bench",
+    "score": 28.5,
+    "unit": "%",
+    "sourceUrl": "https://www.swebench.com",
+    "asOf": "2026-10-01"
+  },
+  {
+    "id": 4,
+    "entityId": "da7ba759-0670-493f-8d9f-73667acd0fd9",
+    "name": "HumanEval",
+    "score": 89,
+    "unit": "%",
+    "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-Coder-V2",
+    "asOf": "2026-09-15"
+  },
+  {
+    "id": 5,
+    "entityId": "da7ba759-0670-493f-8d9f-73667acd0fd9",
+    "name": "MBPP",
+    "score": 86.3,
+    "unit": "%",
+    "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-Coder-V2",
+    "asOf": "2026-09-15"
+  },
+  {
+    "id": 6,
+    "entityId": "aa754c8c-ca36-4422-9f2e-f81063242611",
+    "name": "HumanEval",
+    "score": 67.8,
+    "unit": "%",
+    "sourceUrl": "https://github.com/facebookresearch/codellama",
+    "asOf": "2026-08-01"
+  },
+  {
+    "id": 7,
+    "entityId": "752da75d-5ee9-4db6-8301-8ba07bb5ede6",
+    "name": "MJHQ-30K",
+    "score": 78.2,
+    "unit": "%",
+    "sourceUrl": "https://github.com/Stability-AI/generative-models",
+    "asOf": "2026-09-01"
+  },
+  {
+    "id": 8,
+    "entityId": "d3d28101-583b-404c-842e-6765945ec023",
+    "name": "GenEval",
+    "score": 84.7,
+    "unit": "%",
+    "sourceUrl": "https://github.com/black-forest-labs/flux",
+    "asOf": "2026-08-15"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "developer",
+    "name": "Developer Tools",
+    "description": "Code generation, completion, and development assistants",
+    "icon": "code",
+    "order": 0,
+    "id": "e7ad6b2d-6fc4-42f4-996e-0e686bd78294",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "video",
+    "name": "Video Generation",
+    "description": "Text-to-video, image-to-video, and video editing models",
+    "icon": "video",
+    "order": 1,
+    "id": "8d999768-b079-463b-b692-74bb110edd58",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "image",
+    "name": "Image Generation",
+    "description": "Text-to-image, image-to-image, and editing models",
+    "icon": "image",
+    "order": 2,
+    "id": "a371e60f-f829-4986-bb27-ba1ab9cc4d6a",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "slug": "agents",
+    "name": "AI Agents",
+    "description": "Autonomous agents, workflow automation, and task completion",
+    "icon": "bot",
+    "order": 3,
+    "id": "8e47a1c6-2d58-47ff-b68b-5467c11ec436",
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  }
+]

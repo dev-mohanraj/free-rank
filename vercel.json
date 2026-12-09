@@ -1,0 +1,81 @@
+{
+  "$schema": "https://openvercel.schema.vercel.app",
+  "buildCommand": "pnpm build",
+  "devCommand": "pnpm dev:mock",
+  "installCommand": "pnpm install",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "build": {
+    "env": {
+      "DATA_MODE": "mock"
+    }
+  },
+  "routes": [
+    {
+      "src": "/go/(.*)",
+      "dest": "/api/go/[offerId]",
+      "has": [
+        {
+          "type": "header",
+          "key": "host",
+          "value": "freerank.dev"
+        }
+      ]
+    },
+    {
+      "src": "/go/(.*)",
+      "dest": "/api/go/[offerId]"
+    },
+    {
+      "src": "/^(?!_next|api|favicon.ico|sitemap|robots|_vercel).*",
+      "dest": "/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    },
+    {
+      "source": "/_next/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/api/go/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        }
+      ]
+    }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
+}

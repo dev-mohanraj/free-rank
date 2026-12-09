@@ -1,0 +1,32 @@
+[
+  {
+    "id": "a5de7197-697f-43c5-81e3-904b46a7f0de",
+    "slug": "qwen2.5-coder-32b-vs-deepseek-coder-v2",
+    "entityAId": "1c66e4a6-002c-4a9e-a87d-071f5458cdd3",
+    "entityBId": "da7ba759-0670-493f-8d9f-73667acd0fd9",
+    "verdict": "Qwen2.5-Coder 32B wins on context window (128K vs 128K) and license (Apache-2.0 vs MIT). DeepSeek-Coder-V2 wins on HumanEval (89% vs 85%). Both free on OpenRouter. Choose Qwen for Apache license and broader language support; choose DeepSeek for raw benchmark scores.",
+    "status": "published",
+    "createdAt": "2026-11-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "f6932620-8101-4ec7-8ba5-8aab2e93c647",
+    "slug": "stable-diffusion-xl-vs-flux-1-schnell",
+    "entityAId": "752da75d-5ee9-4db6-8301-8ba07bb5ede6",
+    "entityBId": "d3d28101-583b-404c-842e-6765945ec023",
+    "verdict": "FLUX.1 [schnell] wins on speed (4 steps vs 20-30), license (Apache-2.0 vs Stability AI), and quality. SDXL wins on ecosystem maturity and fine-tune availability. Choose FLUX for speed and permissive license; choose SDXL for LoRA ecosystem.",
+    "status": "published",
+    "createdAt": "2026-11-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "c73d3d18-9b48-4118-9f3e-d15acbde350f",
+    "slug": "gen-3-alpha-vs-pika-1.5",
+    "entityAId": "ee4dd00f-86cd-429b-866d-16f5e5b4804e",
+    "entityBId": "ae71a795-4500-4e2a-bf09-2ca01ba0acda",
+    "verdict": "Pika 1.5 wins on free tier generosity (30 credits/day vs 25/month), resolution (1080p vs 720p), and creative features. Gen-3 Alpha wins on motion coherence and 10-second clips. Choose Pika for free experimentation; choose Gen-3 for longer, more coherent clips if you pay.",
+    "status": "published",
+    "createdAt": "2026-11-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  }
+]

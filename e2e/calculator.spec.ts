@@ -1,0 +1,36 @@
+import { test, expect } from "@playwright/test";
+
+test.describe("Free stack planner", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/calculator");
+  });
+
+  test("starts with an honest empty state", async ({ page }) => {
+    await expect(page.getByRole("heading", { name: "See what you could replace" })).toBeVisible();
+    await expect(page.getByRole("status")).toContainText("Select a subscription");
+    await expect(page.getByRole("button", { name: /Review free matches/ })).toBeDisabled();
+  });
+
+  test("shows potential savings and catalog matches", async ({ page }) => {
+    await page.getByRole("checkbox", { name: /Cursor Pro/ }).check();
+    await page.getByRole("button", { name: /Review free matches/ }).click();
+    await expect(page.getByText("$240 potential annual savings")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Qwen2.5-Coder 32B" })).toBeVisible();
+    await expect(page.getByText("Check limits and rights on the detail page before switching.")).toBeVisible();
+  });
+
+  test("keeps unmatched subscriptions separate", async ({ page }) => {
+    await page.getByRole("checkbox", { name: /ElevenLabs/ }).check();
+    await page.getByRole("button", { name: /Review free matches/ }).click();
+    await expect(page.getByText("No verified catalog match yet.")).toBeVisible();
+    await expect(page.getByText("$0 potential annual savings")).toBeVisible();
+  });
+
+  test("supports local hosting as a constraint", async ({ page }) => {
+    await page.getByRole("checkbox", { name: /Midjourney/ }).check();
+    await page.getByRole("button", { name: "Run it locally" }).click();
+    await page.getByRole("button", { name: /Review free matches/ }).click();
+    await expect(page.getByText("Catalog matches")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Stable Diffusion XL (SDXL)" })).toBeVisible();
+  });
+});

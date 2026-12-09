@@ -1,0 +1,80 @@
+[
+  {
+    "id": "a31032f7-ad0b-4b07-a484-0c959cac10d1",
+    "slug": "openrouter",
+    "label": "OpenRouter",
+    "url": "https://openrouter.ai",
+    "type": "affiliate",
+    "isActive": true,
+    "allowedHosts": [
+      "openrouter.ai"
+    ],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "4bb70e41-7189-4332-87e3-d60bb31e200b",
+    "slug": "huggingface-pro",
+    "label": "Hugging Face Pro",
+    "url": "https://huggingface.co/pricing",
+    "type": "affiliate",
+    "isActive": true,
+    "allowedHosts": [
+      "huggingface.co"
+    ],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "f4d4ad87-30c6-4b94-9e2b-1fc172edb4e9",
+    "slug": "runway",
+    "label": "Runway",
+    "url": "https://runwayml.com",
+    "type": "affiliate",
+    "isActive": true,
+    "allowedHosts": [
+      "runwayml.com"
+    ],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "7db053ee-77d2-4dfb-a5c9-34cbd538d2cc",
+    "slug": "pika",
+    "label": "Pika Labs",
+    "url": "https://pika.art",
+    "type": "affiliate",
+    "isActive": true,
+    "allowedHosts": [
+      "pika.art"
+    ],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "26de6a4c-bc3e-45a9-886d-e5e672340d8f",
+    "slug": "midjourney",
+    "label": "Midjourney",
+    "url": "https://midjourney.com",
+    "type": "affiliate",
+    "isActive": true,
+    "allowedHosts": [
+      "midjourney.com"
+    ],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "id": "f29f1a84-e521-4482-be87-1010026e2385",
+    "slug": "langsmith",
+    "label": "LangSmith",
+    "url": "https://langchain.com/langsmith",
+    "type": "affiliate",
+    "isActive": true,
+    "allowedHosts": [
+      "langchain.com"
+    ],
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-12-01T00:00:00Z"
+  }
+]
