@@ -153,12 +153,12 @@ models.freerank.dev → 301 → /models   (only if subdomains are ever needed)
 
 | Element | Specification |
 |---|---|
-| Wordmark | "FreeRank" — Inter 600; `Free` in text, `Index` in mint |
+| Wordmark | "FreeRank" — Inter 600; `Free` in ink, `Rank` in mint |
 | Network wordmark | "FreeIndex" — same treatment |
 | Mark | Index bars / grid globe, 1.5px stroke, mint on dark |
-| Colors | bg `#0B0D10`, accent `#6EE7B7` (from `DESIGN.md`) |
+| Colors | bg `#101B1A`, accent `#19C98A` (mint highlight `#72F2C0`) |
 | Voice | Direct, factual, slightly dry. No hype. |
-| Tagline | "Every free model. Ranked daily." |
+| Tagline | "Discover. Compare. Rank free AI." |
 | Social | `@freemodelindex` on X; GitHub `freeindex-labs` |
 | Email | `hello@freerank.dev`, `privacy@`, `sponsors@` |
 

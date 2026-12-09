@@ -94,10 +94,18 @@ export default function Image() {
         </div>
       </div>
 
-      {/* Wordmark + tagline */}
-      <div>
+      {/* Wordmark + tagline stacked */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "40px",
+        }}
+      >
         <div
           style={{
+            display: "flex",
+            gap: "8px",
             fontSize: "112px",
             fontWeight: "750",
             lineHeight: 1.1,
@@ -112,7 +120,6 @@ export default function Image() {
           style={{
             fontSize: "31px",
             color: "#C0CCC7",
-            marginTop: "40px",
           }}
         >
           Find the best free AI. Know the real limits.
@@ -121,7 +128,6 @@ export default function Image() {
           style={{
             fontSize: "21px",
             color: "#72F2C0",
-            marginTop: "60px",
             letterSpacing: "10px",
           }}
         >

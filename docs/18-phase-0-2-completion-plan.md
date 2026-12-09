@@ -46,7 +46,7 @@
 | Migrations | **Missing** | no `db/migrations/` |
 | Seed script | **Missing** | `db:seed` → `scripts/seed.ts`; `scripts/` is empty |
 | CI | **Missing** | no `.github/workflows/` |
-| Brand | **Done** | FreeRank applied across `app/`, `components/`, `docs/`, `README.md`, `AGENTS.md`, templates |
+| Brand | **Done** | FreeRank applied across `app/`, `components/`, `docs/`, `README.md`, `AGENTS.md`, templates; brand assets wired (icon, favicon, OG image, tokens) |
 | Sentry / Umami / Resend / uptime / backups | **Unverified** | no configuration in repo |
 | Security headers | Partial | declared in `vercel.json`; not enforced at runtime locally |
 
@@ -99,6 +99,7 @@ Defect 1 outranks the brand issue: it tells search engines that 20+ pages are du
 |---|---|---|
 | **0** | One source of truth | Push succeeds; Vercel builds `main`; live site says FreeRank |
 | **1** | Trust P0s | Correct canonical per route; readable comparison titles; `/go/` on every external action; three separate timestamps; legend for `—` |
+| **1.5** | Brand slice | Brand assets wired (icon, favicon, OG, tokens); header uses SVG mark; palette consolidated to brand-assets mint; doc 12 consolidated |
 | **2** | Real data | Migrations committed; `db:seed` runs; score module with tests; idempotent ingestion; snapshot + cron |
 | **3** | Catalogue | 30 verified entities; category intros + 3 FAQs each; 20 alternatives; search + URL-synced filters |
 | **4** | Release gate | Sitemap/robots/JSON-LD/`llms.txt`; CI green; Lighthouse ≥95; security checklist; restore test |

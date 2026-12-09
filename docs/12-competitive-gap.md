@@ -1,260 +1,430 @@
-# 12 — Competitive Gap & Feature References
+# FreeRank — Competitive Reference & Product Experience Update
 
-**Status:** Draft v1 · **Author:** Mohanraj Venkatachalam · **Last updated:** 2026-12-09
+**Document:** 12 — Competitive Gap & Feature References  
+**Brand:** FreeRank (`freerank.dev`)  
+**Updated:** 2026-12-10  
+**Status:** Product direction update  
+**Primary reference:** SaaS is dead — `saasisdead.si`
 
-Feature teardown of **Best of JS** and **saasisdead.si**, what to borrow, what to ignore, and the gaps neither fills. This is the document that answers: *why would anyone use us instead?*
-
----
-
-## 1. Reference 1 — Best of JS (bestofjs.org)
-
-### What it is
-
-A curated catalog of JavaScript/web projects ranked by **GitHub star growth**. 3,683 projects, 1,492 marked active, updated daily.
-
-### Features worth studying
-
-| Feature | Detail |
-|---|---|
-| **Trend windows** | Daily, weekly, monthly, quarterly star deltas per project |
-| **Daily trends** | Top 5 by stars gained today |
-| **Newest projects** | Recently added, with a "new" signal |
-| **Monthly ranking** | "Stars added" per month, archived by month (`/rankings/monthly/2026/11`) |
-| **Popular tags** | Tag pages with counts (React 715, Vue 197, …) |
-| **Catalog stats** | Project count, active count, exact last-updated timestamp |
-| **Featured / Hall of Fame** | Editorial + all-time lists |
-| **`.md` endpoints** | Every page has a markdown twin (`/projects/t3code.md`) — LLM/AEO friendly |
-| **Honest disclaimer** | "Stars indicate popularity, not quality, security, or suitability" |
-| **Search** | Fast, global |
-
-### What it does well
-
-- **Trust through transparency.** It shows the raw number and the delta, and says what the number does *not* mean.
-- **Time-series is the product.** One star count is boring; "41,471 stars this month" is a story.
-- **Cheap to maintain.** GitHub API + a static data repo. No editorial per project.
-- **AEO-friendly.** Markdown endpoints are trivially crawlable and quotable.
-
-### What it doesn't do
-
-- No pricing, no free tier, no "can I actually use this for free?"
-- No AI inference usage (tokens), no HF downloads, no arena Elo.
-- No paid → free mapping ("alternative to X").
-- No fixed daily snapshot with rank movement; trends are rolling.
-- No comparison pages, no commercial-rights data.
-- Desktop/developer-oriented; not built for low-bandwidth mobile.
+> This update expands the existing competitive-gap document. It does not change FreeRank's core promise: make the real limits of free AI visible, comparable, and trustworthy.
 
 ---
 
-## 2. Reference 2 — saasisdead.si
+## 1. Product direction
 
-### What it is
+FreeRank should feel like a distinctive, editorial product rather than another generic AI directory.
 
-"R.I.P. SaaS" — 455 paid products mapped to **1,015 open-source alternatives**, with live GitHub numbers and list prices. Strong brand voice.
+The inspiration from SaaS is dead is its **personality + information architecture + useful interactive surfaces**:
 
-### Features worth studying
+- A memorable point of view and confident homepage.
+- A large, browsable catalogue organized around categories.
+- Strong mapping between a familiar paid product and useful alternatives.
+- A dedicated “newly added” discovery surface.
+- A themed archive that turns changes into a story.
+- A small embeddable widget that lets other websites carry the brand.
+- A clear About / methodology page explaining sourcing and inclusion.
+- A friction-light project submission flow.
+- Shareable, editorially packaged information.
 
-| Feature | Detail |
-|---|---|
-| **Paid → alternative mapping** | Every product page (`/notion`) lists open-source replacements |
-| **Price shown** | "$16", "$20", "Free" next to each paid product |
-| **Category pages** | 17 categories with paid-product counts |
-| **⌘K search** | Search every entry from anywhere |
-| **Just launched** | Newly added alternatives |
-| **The Graveyard** | Dead/abandoned SaaS — a content hook, not just a list |
-| **"Haunt your website"** | Embeddable badge/widget for backlinks |
-| **Guides** | SEO content ("Top 10 self-hosted Google Analytics alternatives") |
-| **Submit a project** | UGC pipeline |
-| **Share buttons** | Prewritten X / LinkedIn / email text |
-| **Merch** | 17 items — brand monetization |
-| **Data transparency** | Prices checked on vendor site, with a "prices change" caveat |
-| **About and data** | Explains sourcing |
+**Do not copy its name, Reaper character, copy, exact visual design, graveyard artwork, or page layouts.** Translate the product patterns into FreeRank's AI/free-tier domain and keep the existing FreeRank identity: the original layered mint-green F mark, white “Free” + mint “Rank”, dark charcoal foundation, and compact icon variant.
 
-### What it does well
+### Positioning remains unchanged
 
-- **The mapping is the product.** Users arrive with a paid tool in mind, not a category.
-- **Brand voice creates sharing.** "SaaS is dead" is a sentence people repeat.
-- **Multiple monetization surfaces** that don't require traffic scale: merch, embeds, future sponsors.
-- **Editorial restraint.** It doesn't pretend to rank; it maps.
+**Find the best free AI. Know the real limits.**
 
-### What it doesn't do
-
-- No free-tier limits (watermark, credits, resolution, rate limits).
-- No commercial-rights data.
-- No score, no daily movement, no history.
-- No AI-specific metrics (tokens, Elo, downloads).
-- No compare pages by constraint.
-- No dated change tracking ("this free tier shrank").
-- Merch works because the brand is strong; copying it early would be premature.
+FreeRank is not just a list of free AI models. It helps people understand what they can actually do without paying: credits, rate limits, context, speed, watermarks, output caps, commercial rights, hosting and data-use terms.
 
 ---
 
-## 3. Feature matrix
+## 2. Reference teardown: SaaS is dead
 
-| Feature | Best of JS | saasisdead | TAAFT / Futurepedia | **Us (planned)** |
-|---|---|---|---|---|
-| Catalog | 3,683 projects | 455 products / 1,015 alts | Thousands | 100 → 500 |
-| Categories | ✅ tags | ✅ 17 | ✅ | ✅ 4 → 8 |
-| Search | ✅ | ✅ ⌘K | ✅ | ✅ client index |
-| Paid price shown | ❌ | ✅ | Partial | ✅ |
-| **Free-tier limits** | ❌ | ❌ | ❌ | ✅ **wedge** |
-| **Watermark / rights** | ❌ | ❌ | ❌ | ✅ **wedge** |
-| **Composite score** | ❌ (stars) | ❌ | ❌ | ✅ **wedge** |
-| **Daily fixed snapshot** | ❌ (rolling) | ❌ | ❌ | ✅ **wedge** |
-| **Rank movement + history** | Trends | ❌ | ❌ | ✅ **wedge** |
-| AI usage (tokens) | ❌ | ❌ | ❌ | ✅ |
-| HF downloads / Elo | ❌ | ❌ | ❌ | ✅ |
-| Paid → free mapping | ❌ | ✅ | ❌ | ✅ |
-| Compare pages | ❌ | Partial | ❌ | ✅ |
-| **Hosting type** | ❌ | Self-host focus | ❌ | ✅ **wedge** |
-| **Free-tier change tracking** | ❌ | Graveyard (SaaS) | ❌ | ✅ **wedge** |
-| Answer box / AEO | ❌ | ❌ | ❌ | ✅ |
-| `.md` / LLM endpoints | ✅ | ❌ | ❌ | ✅ |
-| Embeddable badge | ❌ | ✅ "haunt" | ❌ | ✅ |
-| Newsletter | — | ❌ | ✅ | ✅ |
-| Submit a tool | — | ✅ | ✅ | Phase 3 |
-| Mobile / low bandwidth | Desktop | Desktop | Heavy | ✅ **wedge** |
-| Open data / API | ✅ | About/data | ❌ | Phase 5 |
+Research reviewed on 2026-12-10:
+
+- Homepage / product catalogue: https://saasisdead.si/#products
+- Just launched: https://saasisdead.si/new
+- SaaS Graveyard: https://saasisdead.si/graveyard
+- Haunt your website: https://saasisdead.si/haunt
+- About and data: https://saasisdead.si/about
+
+### 2.1 Homepage and product catalogue
+
+Observed patterns:
+
+- Strong editorial hero with a clear point of view.
+- Category-led catalogue with product counts.
+- Featured products inside each category, followed by a “view all” path.
+- Paid product prices and number of mapped alternatives are visible in the browse experience.
+- Clear paths to Products, Just launched, Graveyard, About and the interactive widget.
+- The catalogue makes the relationship between the paid product and its alternatives the primary navigation concept.
+
+**FreeRank adaptation**
+
+Build the homepage around the user's decision, not a generic “AI tools” headline.
+
+Suggested structure:
+
+1. **Hero:** “Find the best free AI. Know the real limits.”
+2. Short explanation: compare free usage, limits, quality, rights and hosting before choosing.
+3. Primary actions: “Explore free AI” and “Compare alternatives”.
+4. **Free AI by category:** AI chat, coding, image, video, audio and agents (only publish categories with enough verified entries).
+5. **Popular paid tools → free AI alternatives:** familiar products mapped to usable free options.
+6. **Top Free Score today:** ranking with score, movement and verification date.
+7. **Recently added:** newly listed models and tools.
+8. **Free-tier changes:** meaningful increases, reductions, restrictions and removals.
+9. Trust strip: number of entries, last data refresh, methodology and sources.
+10. Footer: About, methodology, data policy, submit, API/Markdown endpoints.
+
+Keep the homepage compact and scannable. Do not add a wall of cards just because the reference has a large catalogue.
+
+### 2.2 Just launched (`/new`)
+
+Observed patterns:
+
+- Newly launched projects grouped by month.
+- Each listing shows a short description, the paid product(s) it replaces, launch month, GitHub adoption/activity signals, license and last update.
+- The page explains its inclusion logic: new projects are surfaced after they demonstrate real traction.
+
+**FreeRank adaptation: `/new`**
+
+Create a chronological “New on FreeRank” feed.
+
+Each entry should show:
+
+- Model/tool name and category.
+- One-line use case.
+- Provider / creator.
+- Date added to FreeRank (distinct from provider launch date).
+- Free Score and current rank, if enough data exists.
+- Free-tier summary: credits, limits, commercial-use status.
+- Hosting type: cloud, downloadable/local or built-in.
+- Source links and “last verified” timestamp.
+- Optional “replaces / alternative to” links.
+
+Group by month, newest first. Add filters for category and hosting type. Do not use GitHub stars as a proxy for AI quality. Use GitHub activity only as a maintenance/adoption signal where relevant.
+
+**Inclusion rule:** publish only when the tool is usable, the provider/source is identifiable, and its free-tier facts have at least one credible source. Label incomplete facts as unknown rather than guessing.
+
+### 2.3 The Graveyard (`/graveyard`)
+
+Observed patterns:
+
+- A themed catalogue of paid products and their open-source alternatives.
+- The paid product's price is visible alongside the named replacement and rival count.
+- Category filters and sorting modes create a browseable archive.
+- The theme turns a comparison dataset into a memorable destination.
+
+**FreeRank adaptation: `/graveyard` or `/free-tier-graveyard`**
+
+The FreeRank version should track **free tiers that died, shrank or became materially worse**, not make fun of products or claim that a tool is dead when only its free plan changed.
+
+Possible page title: **The Free-Tier Graveyard**  
+Supporting line: **Free plans change. Here's what disappeared, tightened or moved behind a paywall.**
+
+Each change record should include:
+
+- Provider and model/tool.
+- What changed: credits reduced, rate limit tightened, watermark added, commercial rights removed, model retired, free access removed, or region restriction introduced.
+- Previous value → current value.
+- Effective date (or “first observed” date when the provider does not publish one).
+- Evidence/source URL and checked-at date.
+- Confidence: confirmed by provider, corroborated, or community-reported.
+- Affected alternatives with similar capabilities and better current free access.
+- Clear distinction between “free tier removed” and “product discontinued”.
+
+Sort/filter by most recent, biggest impact, category and change type. Provide a correction/report link.
+
+**Data requirement:** every graveyard item must be backed by a before/after record. No graveyard entry based only on a vague social post or an unverified claim.
+
+### 2.4 Haunt your website: embeddable widget (`/embed`)
+
+Observed patterns:
+
+- A free, no-signup widget configurator.
+- Users select a message, size, corner and theme.
+- A live preview shows the result.
+- Copyable embed code and implementation notes are provided.
+- The reference emphasizes privacy, accessibility and low dependency overhead.
+
+**FreeRank adaptation: FreeRank Badge / “Show your free stack”**
+
+Build a small embeddable badge that developers, creators and communities can place on their websites.
+
+Widget ideas:
+
+- **FreeRank score badge:** “FreeRank Score 91” for a listed model/tool.
+- **Free stack badge:** “This project runs on free AI tools”.
+- **Model card:** name, Free Score, free-tier status and source link.
+
+Configurator options:
+
+- Entity selection (only published entries).
+- Size: small / medium.
+- Theme: light / dark / auto.
+- Alignment/placement instructions.
+- Preview and copy code.
+- Optional compact or expanded layout.
+
+Implementation requirements:
+
+- No account required for basic embeds.
+- No cookies, tracking pixels or visitor profiling.
+- Lightweight script or iframe with strict origin and CSP documentation.
+- Accessible labels, keyboard support and reduced-motion respect.
+- Include a visible attribution link to the relevant FreeRank entry.
+- Do not expose private API keys or allow arbitrary HTML injection.
+- Rate-limit and cache server-rendered badge data.
+- Provide a static image fallback.
+
+**Phase:** design and prototype in Phase 3; release only after stable public entity URLs and caching are in place.
+
+### 2.5 About and data (`/about`)
+
+Observed patterns:
+
+- A human introduction and independent-project positioning.
+- Explicit inclusion criteria.
+- Clear explanation of data sources and what each metric means.
+- A note that prices change and provider pages take precedence.
+- Trademark and affiliation disclaimer.
+
+**FreeRank adaptation: `/about` + `/methodology`**
+
+About page should explain:
+
+- What FreeRank does and who it helps.
+- Why “free” is not a single yes/no label.
+- Who maintains the project and how to contact/report issues.
+- Independence and non-affiliation with listed providers.
+- How to submit a model/tool or suggest a correction.
+
+Methodology page should explain:
+
+- Eligibility and exclusion criteria.
+- How Free Score is calculated, including weights and limitations.
+- What usage, benchmark, adoption and free-tier metrics mean.
+- Source hierarchy: provider documentation/pricing/terms first, then reliable public datasets, then clearly labelled community reports.
+- Verification cadence and “last checked” semantics.
+- How unknown, unavailable, not applicable and unverified values differ.
+- How corrections are reviewed and how ranking conflicts are handled.
+- Why paid placements never affect Free Score or organic rank.
+
+Every factual field should have a source and `asOf` timestamp. Provider terms are authoritative when they conflict with our cached data; make that limitation visible.
+
+### 2.6 Submit a tool
+
+The reference has a lightweight project submission flow without requiring an account.
+
+**FreeRank adaptation: `/submit`**
+
+Required fields:
+
+- Model/tool name.
+- Official product URL.
+- Provider / creator.
+- Category and primary use case.
+- Public documentation or pricing/free-tier URL.
+- Optional repository URL.
+- Short description.
+- Submitter email optional, used only for follow-up.
+
+Moderation states: submitted → reviewing → accepted / declined / needs information.
+
+Never publish user-submitted free-tier claims without verification. Do not expose submitter contact information.
+
+**Phase:** Phase 3, after moderation and source-verification workflow exists.
 
 ---
 
-## 4. The gaps we exploit
+## 3. FreeRank information architecture update
 
-### Gap 1 — Nobody defines "free"
+Keep the existing core routes and add these destinations deliberately.
 
-Every directory says "free". None says:
-
-- watermark: yes/no
-- resolution cap: 720p/1080p/4K
-- credits: 3/month vs 100/day
-- commercial rights: allowed / not allowed / public outputs only
-- rate limit: 10 req/min
-- what changed since last month
-
-**This is the product.** The directory is the wrapper; the free-tier truth is the value.
-
-### Gap 2 — AI usage data is fragmented
-
-- Best of JS: GitHub stars only.
-- OpenRouter: tokens, but no editorial layer.
-- HF: downloads, but no comparison.
-- Arena: Elo, but no pricing or limits.
-
-Nobody joins **usage + quality + free-tier generosity** into one number. That's Free Score.
-
-### Gap 3 — Rankings are static or rolling
-
-"Best AI tools 2026" articles rot. Best of JS has rolling trends but no fixed daily snapshot. Nobody says "ranked at 12:00 UTC, moved 4 places since yesterday."
-
-A **timestamped daily snapshot** is both a user feature and an AEO citation magnet.
-
-### Gap 4 — Paid → free is mapped, but not by constraint
-
-saasisdead maps Notion → alternatives. It doesn't answer "which alternative has no watermark and allows commercial use?" That's the question a creator actually asks.
-
-### Gap 5 — Free tiers shrink silently
-
-Tools cut free tiers constantly. Nobody tracks the deltas. A "free tier graveyard" (borrowed from saasisdead's SaaS Graveyard, applied to limits) is a newsletter, a content engine, and a trust signal in one.
-
-### Gap 6 — Hosting type is invisible
-
-"Downloadable vs cloud-only vs inbuilt" changes privacy, cost, and offline use. No directory segments by it. We do.
-
-### Gap 7 — AEO is an afterthought
-
-Directories are JS-heavy catalogues. Answer engines want dated, structured, quotable facts. Best of JS accidentally gets this right with `.md` endpoints; nobody else does.
-
-### Gap 8 — Mobile and low bandwidth
-
-TAAFT and Futurepedia are heavy. Best of JS is desktop-developer. Our core growth markets (India, Brazil, SEA) are mobile-first. A < 100 KB page is a competitive advantage.
-
----
-
-## 5. What to borrow (by phase)
-
-### Phase 2 — cheap, high value
-
-| Borrow | From | Implementation |
+| Route | Purpose | Phase |
 |---|---|---|
-| Trend windows (24h / 7d / 30d / 90d) | Best of JS | `metrics_daily` deltas; tabs on leaderboard |
-| "Newly added" section | Both | `entities.created_at` < 14 days |
-| Catalog stats + exact timestamp | Best of JS | Footer: "100 models · updated 12:00 UTC" |
-| `.md` endpoints | Best of JS | `/models/[slug].md` via rewrite → markdown route |
-| Prewritten share text | saasisdead | `ShareButtons` with score + savings |
-| "Popularity ≠ quality" disclaimer | Best of JS | Methodology block on every score |
-| Price + "checked on" date | saasisdead | `paid_price_monthly` + `price_checked_at` |
+| `/` | Editorial homepage + catalogue entry points | 1–2 |
+| `/models` | All models/tools with search and filters | 2 |
+| `/models/[slug]` | Entity detail, Free Score and verified free-tier facts | 2 |
+| `/models/[slug].md` | Markdown twin for AI/search retrieval | 2 |
+| `/categories/[slug]` | Category hub with count, filters and curated picks | 2 |
+| `/leaderboard` | Ranked entities with 24h/7d/30d/90d movement | 2 |
+| `/new` | Newly added models/tools, grouped by month | 2 |
+| `/alternatives/[paid-tool]` | Paid product → free AI alternatives by constraints | 2–3 |
+| `/changes` | Free-tier change log and weekly summary | 2 |
+| `/graveyard` | Historical removed/reduced free-tier archive | 3 |
+| `/about` | Project, independence and contact | 1 |
+| `/methodology` | Scoring, sources, inclusion and correction policy | 1–2 |
+| `/submit` | Suggest a model/tool or correction | 3 |
+| `/embed` | Badge configurator and installation guide | 3 |
+| `/api/v1` | Public API and data documentation | 4–5 |
 
-### Phase 3 — monetization
+Route naming can be adjusted to match the current app, but use canonical URLs and 301 redirects if an established route changes. Do not create duplicate pages for the same intent.
 
-| Borrow | From | Implementation |
+---
+
+## 4. Homepage experience specification
+
+### Hero
+
+**Headline:** Find the best free AI. Know the real limits.  
+**Body:** Compare AI models and tools by quality, free credits, usage limits, commercial rights and hosting. Make smarter choices without unnecessary subscriptions.
+
+Primary CTA: **Explore free AI**  
+Secondary CTA: **Find alternatives**
+
+### Catalogue section
+
+Show a small set of high-value categories with live counts. Each category card should communicate the job-to-be-done, not just display an icon.
+
+### Paid-tool alternative section
+
+Let users start with a tool they already know and see alternatives. Example comparison dimensions:
+
+- Free access available?
+- Credits / daily usage.
+- Watermark or output restrictions.
+- Commercial-use terms.
+- Cloud vs local.
+- Best use case.
+- Last verified.
+
+Avoid implying a free alternative is a complete replacement when it lacks important features.
+
+### Ranking section
+
+Show score and movement together:
+
+- Free Score.
+- Rank today.
+- Change over 24h / 7d / 30d.
+- One-line “why it ranks here”.
+- Snapshot timestamp.
+
+Add the disclaimer: **Free Score is a decision aid, not a guarantee of output quality or suitability.**
+
+### Freshness section
+
+Separate these timestamps:
+
+- Provider data last synced.
+- Free-tier terms last verified.
+- Ranking snapshot generated.
+
+Do not use a single “updated today” label for all three.
+
+---
+
+## 5. Design and brand direction
+
+Keep the original FreeRank logo direction. The reference's lesson is not to imitate its visual identity; it is to make the brand memorable and consistent.
+
+### Keep
+
+- Original layered mint-green F symbol.
+- White “Free” + mint “Rank” wordmark.
+- Dark charcoal / near-black foundation.
+- Compact icon-only mark for mobile and favicon.
+- Direct, editorial, slightly playful language.
+
+### Add
+
+- A distinct visual motif for “free-tier changes” (status stamps, timeline markers, before/after rows).
+- A consistent entity card system with score, free-tier facts and verification date.
+- Strong page-level typography and clear section hierarchy.
+- Small, purposeful motion only where it helps explain rank movement or a changed limit.
+- Empty, unknown, stale and unverified states designed intentionally.
+
+### Avoid
+
+- Copying the reference site's skull/Reaper/gravestone art or its exact copy.
+- Excessive gradients, glow, glassmorphism or decorative animation.
+- Dark patterns that make paid alternatives look worse than evidence supports.
+- Dense card grids that become unreadable on mobile.
+- Treating every new tool as newsworthy before it passes inclusion checks.
+
+---
+
+## 6. Prioritized delivery plan
+
+### Phase 1–2: core experience and trust
+
+- [ ] Update homepage to the editorial hero + category + alternatives + ranking + recent additions structure.
+- [ ] Add `/new` with month grouping and reliable inclusion rules.
+- [ ] Add category counts and “view all” links.
+- [ ] Add `/about` and `/methodology` with source hierarchy and ranking disclosures.
+- [ ] Ensure every entity has source links and separate data/terms/ranking timestamps.
+- [ ] Add “paid tool → free AI alternatives” entry points and constraint-aware comparison.
+- [ ] Add `24h / 7d / 30d / 90d` trend windows where snapshots support them.
+- [ ] Add accessible share text for score, rank and free-tier summary.
+- [ ] Keep pages fast, crawlable and usable without client-side JavaScript for core content.
+
+### Phase 3: community and shareability
+
+- [ ] Launch `/graveyard` with verified before/after free-tier changes.
+- [ ] Launch `/submit` with moderation and verification.
+- [ ] Prototype `/embed` badge configurator and static fallback.
+- [ ] Add correction/report flow on entity and change pages.
+- [ ] Publish useful guides based on real constraint comparisons.
+- [ ] Consider newsletter distribution for important free-tier changes.
+
+### Phase 4+: distribution
+
+- [ ] Release public embed badges.
+- [ ] Add API/data access and documentation.
+- [ ] Add monthly ranking archives and Hall of Fame if history is reliable.
+- [ ] Consider community/creator programmes only after the core catalogue has traction.
+
+### Explicitly defer
+
+- Merch.
+- Paid featured placement.
+- Sponsored ranking positions.
+- Complex user accounts.
+- Heavy animation or elaborate interactive catalogue.
+- A “graveyard” page before the historical change dataset is trustworthy.
+
+---
+
+## 7. Acceptance criteria
+
+The update is complete when:
+
+- [ ] The homepage communicates FreeRank's value in one screen.
+- [ ] Users can browse by category or begin with a paid tool they want to replace.
+- [ ] `/new` shows when an entry was added and why it qualifies.
+- [ ] Every free-tier claim has a source, checked date and confidence/status.
+- [ ] The graveyard only contains evidence-backed before/after changes.
+- [ ] About and Methodology explain sourcing, scoring, corrections and independence.
+- [ ] Mobile navigation and all catalogue surfaces work at narrow widths.
+- [ ] Core content is server-rendered and crawlable.
+- [ ] Embeds, when launched, are accessible, privacy-respecting and have no secret-bearing client configuration.
+- [ ] No paid relationship can influence Free Score or organic ranking.
+
+---
+
+## 8. What we are borrowing vs. what remains uniquely FreeRank
+
+| Pattern | Inspiration | FreeRank expression |
 |---|---|---|
-| Free-tier graveyard | saasisdead (adapted) | `/changes` — "free tiers that shrank this week" |
-| Guides | saasisdead | "Self-hosted X alternatives" style SEO pages |
-| Submit a tool | saasisdead | Form + moderation queue |
-| Category counts | Both | "Developer: 26 models" |
+| Memorable editorial identity | SaaS is dead | Original FreeRank brand and confident free-first voice |
+| Category catalogue | Homepage | AI categories with verified counts and free-tier signals |
+| Recently launched feed | `/new` | Newly added AI models/tools grouped by month |
+| Paid product mapping | Product catalogue | Paid AI subscription → free alternatives by constraint |
+| Themed historical archive | `/graveyard` | Free-tier reductions, removals and restrictions |
+| Embeddable widget | `/haunt` | Free Score badge / “powered by free AI” badge |
+| Transparent inclusion rules | `/about` | FreeRank eligibility, evidence and verification policy |
+| Submit workflow | `/haunt` | Community suggestions with moderation |
+| Data transparency | `/about` | Source, `asOf`, confidence and score methodology |
 
-### Phase 4 — growth
-
-| Borrow | From | Implementation |
-|---|---|---|
-| Hall of Fame | Best of JS | All-time top 100 |
-| Embed badge | saasisdead "haunt" | "Free Score 92" widget |
-| Public data/API | Best of JS | `/api/v1` + data page |
-| Monthly archive | Best of JS | `/rankings/2026/12` |
-
-### Phase 5+
-
-Merch, featured listings, sponsor slots. **Only after audience** — saasisdead's merch works because the brand already travels.
+**FreeRank's defensible difference stays the same:** not merely finding an alternative, but proving what the free tier currently allows and showing how that changes over time.
 
 ---
 
-## 6. What not to copy
+## 9. Reference links and research notes
 
-| Don't | Why |
-|---|---|
-| Merch at launch | Needs brand equity; costs cash and attention |
-| Star count as quality | Best of JS explicitly disclaims it; we need a real score |
-| A "graveyard" joke without data | Cute once, useless if not maintained |
-| Heavy JS catalogue UI | Kills our mobile/low-bandwidth advantage |
-| Paid "verified" listings that change rank | Destroys the trust the whole model depends on |
-| Infinite scroll as the only pagination | Crawlers can't reach page 2 |
-| Category sprawl (17 at launch) | 4 focused categories beat 17 thin ones |
+- SaaS is dead homepage / products: https://saasisdead.si/#products
+- Just launched: https://saasisdead.si/new
+- The SaaS Graveyard: https://saasisdead.si/graveyard
+- Haunt your website: https://saasisdead.si/haunt
+- About and data: https://saasisdead.si/about
 
----
-
-## 7. Positioning
-
-> **Best of JS tracks GitHub stars. saasisdead maps paid SaaS to open source.**
-> **We track what "free" actually means for AI — daily.**
-
-Three sentences that must appear on the homepage:
-
-1. "Free is not a price. It's a set of limits."
-2. "Every model, scored on what you actually get — updated daily at 12:00 UTC."
-3. "Find the free stack that replaces what you pay for."
-
----
-
-## 8. Implications for the build spec
-
-These are **additions to `09-build-spec.md`**, all cheap:
-
-1. **`.md` route per entity** — `/models/[slug].md` (rewrite to a route handler). Phase 2.
-2. **Trend windows** — store `rank` + `score` daily; compute 1/7/30/90-day deltas on read. Phase 2.
-3. **"Newly added"** — `created_at` filter on home. Phase 2.
-4. **Catalog stats** — count + `max(ingested_at)` in footer. Phase 2.
-5. **Share buttons** — text template with score + rank. Phase 2.
-6. **Price checked date** — add `price_checked_at` to `entities`. Phase 2.
-7. **Free-tier graveyard** — Phase 3 (`/changes`).
-8. **Guides / submit / hall of fame / embed** — Phase 3–4.
-
-Nothing here changes the Phase 0–2 architecture. It adds two columns, two routes, and three UI blocks.
-
----
-
-## 9. Sources
-
-- bestofjs.org — homepage, catalog stats, trends, monthly ranking (fetched 2026-12-09)
-- saasisdead.si — homepage, categories, product pages, graveyard, merch (fetched 2026-12-09)
-- Prior research: TAAFT ~4.5M visits/mo, Futurepedia ~528K, Toolify ~370K (Nov 2025–Oct 2026)
-
-Numbers change; re-check quarterly.
+Research notes are based on the public pages reviewed on 2026-12-10. Catalogue counts and individual project data are dynamic and should be rechecked before using them as current claims. This document records product patterns and adaptation ideas, not an endorsement or affiliation.
