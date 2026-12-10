@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { getRepository } from "@/lib/repo/factory";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroSection } from "@/components/home/HeroSection";
 import { FeaturedSection } from "@/components/home/FeaturedSection";
@@ -35,7 +34,6 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-surface-0 text-text-0 flex flex-col">
-      <SiteHeader />
       <main className="flex-1">
         <HeroSection />
         <FeaturedSection tools={tools} />
