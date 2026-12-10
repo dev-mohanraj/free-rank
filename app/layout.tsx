@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Devanagari, JetBrains_Mono, Poppins } from "next/font/google";
+import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
@@ -22,15 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
 export const viewport: Viewport = {
-  themeColor: "#111415",
+  themeColor: "#101B1A",
 };
 
 export const metadata: Metadata = {
@@ -66,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${notoDevanagari.variable} ${jetbrainsMono.variable} ${poppins.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${notoDevanagari.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
