@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isMockMode } from "@/lib/env";
+import { isDemoMode } from "@/lib/env";
 import type { CatalogDaily } from "@/lib/schemas";
 
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
@@ -14,10 +14,10 @@ export function ChangeHistory({ snapshots }: { snapshots: CatalogDaily[] }) {
           <h1>Free yesterday. Still free today?</h1>
           <p>A new catalog entry can be an old favorite. We track catalog size separately from changes to free plans.</p>
         </header>
-        {isMockMode && snapshots.length > 0 && (
+        {snapshots.length > 0 && (
           <section className="content-section">
             <h2>Catalog snapshots</h2>
-            <p className="my-3 text-sm text-text-1">Demo data from FreeRank’s catalog-daily.json fixture</p>
+            <p className="my-3 text-sm text-text-1">{isDemoMode ? "Demo data from FreeRank’s catalog-daily.json fixture" : "Source: FreeRank daily catalog snapshots"}</p>
             <ol className="divide-y divide-border-0">
               {snapshots.map(snapshot => {
                 const day = new Date(snapshot.date);

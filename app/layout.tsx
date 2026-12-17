@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { isMockMode } from "@/lib/env";
+import { isDemoMode } from "@/lib/env";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       "Find the best free AI models and tools. Compare free tiers, limits, and commercial rights.",
   },
   robots: {
-    index: !isMockMode,
+    index: !isDemoMode,
     follow: true,
   },
 };

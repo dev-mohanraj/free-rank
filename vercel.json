@@ -1,35 +1,11 @@
 {
   "$schema": "https://openvercel.schema.vercel.app",
   "buildCommand": "pnpm build",
-  "devCommand": "pnpm dev:mock",
+  "devCommand": "pnpm dev",
   "installCommand": "pnpm install",
   "framework": "nextjs",
-  "regions": ["iad1"],
-  "build": {
-    "env": {
-      "DATA_MODE": "mock"
-    }
-  },
-  "routes": [
-    {
-      "src": "/go/(.*)",
-      "dest": "/api/go/[offerId]",
-      "has": [
-        {
-          "type": "header",
-          "key": "host",
-          "value": "freerank.dev"
-        }
-      ]
-    },
-    {
-      "src": "/go/(.*)",
-      "dest": "/api/go/[offerId]"
-    },
-    {
-      "src": "/^(?!_next|api|favicon.ico|sitemap|robots|_vercel).*",
-      "dest": "/"
-    }
+  "regions": [
+    "iad1"
   ],
   "headers": [
     {
@@ -67,7 +43,7 @@
       ]
     },
     {
-      "source": "/api/go/(.*)",
+      "source": "/go/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

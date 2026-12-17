@@ -38,3 +38,14 @@ Keep the active phase in AGENTS.md until evidence is recorded. Separate implemen
 - Implemented the shared shell, category artwork, directory, GET search, filtered lists, profile pages, paired comparisons, calculator sharing and labeled mock changes. Demo rankings stay alphabetical until scores have evidence.
 - Verified on Node 22.24.0 with 44 passing unit and contract tests, 40 passing desktop and mobile Chrome cases, typecheck and mock production build. Lint reported 39 warnings and zero errors. The browser suite covers discovery and comparisons with JavaScript disabled and missing-page HTTP status.
 - Keep Phase 0 open for CI, bundle measurements, Lighthouse, accessibility and dependency audits, architecture boundary checks and remaining evidence-aware filters. The current app uses root-level route and component folders. Move to the target src layout separately to avoid multiple active App Router roots.
+
+## Phase 1 and 2 development checkpoint
+
+Development started in parallel. The release gate remains at Phase 0. The scoring preview does not write snapshots. Production activation and scheduled refreshes remain pending.
+
+- **M5** — Open /state for distinct published counts, category overlap, hosting and evidence gaps. /methodology reads the same weights as the preview engine. Next milestones include 30 reviewed entries, per-fact rights and allowance evidence, signup confirmation and measurement.
+- **M6** — Run `pnpm score <observations.json>` on a local JSON array. Each entry requires UUID fields `id`, `providerId`, `categoryId`, a `name` and a nonempty `signals` object. Each signal requires a numeric `value`, `source`, HTTPS `sourceUrl`, UTC `asOf` and UTC `ingestedAt`. See [the scoring contract tests](../lib/free-score.test.ts) for synthetic examples.
+- Supported inputs are elo, analysis, tokens, downloads, stars, savingsRatio, reliability, views, saves and organicClicks. Use comparable monthly prices and free values for the ratio. Use seven-day totals for activity. All inputs are nonnegative. Counts must be integers and reliability must be between zero and one.
+- Invalid batches exit with status 1 before output. Valid batches print a preview with inputs, weights, components, version and ranks. Only rows marked isFeatured qualify for the provider-limited top list. Fewer than ten may qualify. All rows remain in the full ordering.
+- Follow §5.2 of the build spec for missing inputs. The neutral value is 0.5. A valid URL and timestamp establish structure only. Human source review is required before publishing. Fixture scores must never be submitted as observations.
+- The [Neon integration](21-neon.md) adds decimal scores, provenance, input and breakdown columns, migrations, transactional demo seeding and the PostgreSQL repository. Local PostgreSQL checks cover the schema and runtime reads. Live Neon verification, source adapters, immutable daily publication and retry testing remain open.

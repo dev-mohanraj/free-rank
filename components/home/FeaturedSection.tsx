@@ -30,6 +30,11 @@ export function FeaturedSection({ entities }: { entities: Entity[] }) {
           <Link href="/changes">Check changes →</Link>
         </div>
       </section>
+      <section className="space-y-5 border-t border-border-1 pt-5">
+        <h2 className="font-mono text-sm uppercase tracking-widest">04 / The State of Free AI</h2>
+        <p className="text-3xl font-semibold tracking-tight">How much can you run yourself?</p>
+        <Link className="inline-block font-semibold text-accent hover:underline" href="/state">Read the catalog report →</Link>
+      </section>
     </div>
   );
 }

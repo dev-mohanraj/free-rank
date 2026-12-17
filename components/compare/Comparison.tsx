@@ -2,7 +2,7 @@ import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRepository } from "@/lib/repo/factory";
-import { isMockMode } from "@/lib/env";
+import { isDemoMode } from "@/lib/env";
 import type { ComparisonPage, Entity } from "@/lib/schemas";
 
 type Pair = [Entity, Entity];
@@ -104,7 +104,7 @@ export async function ComparisonTable({ pair }: { pair: Pair }) {
     <main className="site-container space-y-6 py-10">
       <Link href="/compare" className="text-accent">← Compare another pair</Link>
       <h1 className="break-words text-3xl font-bold">{pair[0].name} vs {pair[1].name}</h1>
-      {isMockMode && <p>Demo catalog · Figures are illustrative.</p>}
+      {isDemoMode && <p>Demo catalog · Figures are illustrative.</p>}
       <table className="w-full table-fixed text-left text-sm">
         <caption className="pb-4 text-left">Access and evidence</caption>
         <thead><tr>

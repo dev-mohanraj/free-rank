@@ -15,9 +15,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "db:check": "tsx scripts/check-db.ts",
+    "test:db": "DATA_MODE=db RUN_DB_TESTS=true vitest run db/",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
+    "score": "tsx scripts/score.ts",
     "db:seed": "tsx scripts/seed.ts"
   },
   "dependencies": {

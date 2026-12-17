@@ -9,6 +9,7 @@ export function SiteFooter() {
           <Link href="/categories">Categories</Link>
           <Link href="/compare">Compare</Link>
           <Link href="/changes">Changes</Link>
+          <Link href="/methodology">Methodology</Link>
         </nav>
       </div>
     </footer>

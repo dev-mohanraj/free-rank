@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { isMockMode } from "@/lib/env";
+import { isDemoMode } from "@/lib/env";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -7,6 +7,7 @@ const navigation = [
   ["/categories", "Categories"],
   ["/leaderboard", "Rankings"],
   ["/compare", "Compare"],
+  ["/state", "Report"],
   ["/changes", "Changes"],
 ] as const;
 
@@ -52,7 +53,7 @@ export function SiteHeader() {
           <Link key={href} href={href}>{label}</Link>
         ))}
       </nav>
-      {isMockMode && (
+      {isDemoMode && (
         <p className="border-t border-border-0 bg-surface-1 px-3 py-1 text-center text-xs text-text-1">
           <strong className="text-accent">Demo</strong> · Rankings and limits use mock data.
         </p>

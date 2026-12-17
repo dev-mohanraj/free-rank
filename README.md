@@ -10,6 +10,14 @@ Use Node 22.24.0 and pnpm. Run `pnpm dev:mock` and open [localhost:3000](http://
 
 Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` and `pnpm build:mock`. Set PLAYWRIGHT_CHANNEL to chrome to use installed Chrome when Playwright Chromium is unavailable.
 
+## Neon PostgreSQL
+
+Follow the [Neon setup guide](docs/21-neon.md) for connection settings, migrations, the optional fixture seed and database tests. Use `pnpm db:check` to verify the runtime connection. The default remains mock mode.
+
+## Phase 1 and 2 development previews
+
+Open [the catalog report](http://localhost:3000/state) and [Free Score methodology](http://localhost:3000/methodology). Both use the local application. The report counts demo entries. The score preview runs separately with `pnpm score <observations.json>`. See the [input format and release limits](docs/20-refactor-roadmap.md#phase-1-and-2-development-checkpoint).
+
 ## Documentation
 
 | # | Document | What it answers |
@@ -34,6 +42,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` and `pnpm build:
 | 18 | [Completion Plan](./docs/18-phase-0-2-completion-plan.md) | Historical audit and milestone gates |
 | 19 | [Category-first redesign](./docs/19-category-first-redesign.md) | Current Phase 0 priority: navigation, taxonomy, page layouts and acceptance checks |
 | 20 | [Refactor roadmap](./docs/20-refactor-roadmap.md) | Active milestones, release evidence and production handoff |
+| 21 | [Neon PostgreSQL](./docs/21-neon.md) | Branch configuration, migrations and integration checks |
 
 ## Reference templates
 

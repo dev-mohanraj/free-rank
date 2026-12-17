@@ -11,9 +11,19 @@ import {
   jsonb,
   uniqueIndex,
   index,
-  primaryKey,
+  bigint,
+  check,
 } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
+
+function evidence() {
+  return {
+    source: text("source").notNull(),
+    sourceUrl: text("source_url").notNull(),
+    asOf: timestamp("as_of", { withTimezone: true }).notNull(),
+    ingestedAt: timestamp("ingested_at", { withTimezone: true }).notNull().defaultNow(),
+  };
+}
 
 export const categories = pgTable("categories", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -43,6 +53,8 @@ export const entities = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     slug: varchar("slug", { length: 128 }).notNull().unique(),
     name: varchar("name", { length: 256 }).notNull(),
+    kind: varchar("kind", { length: 8 }).notNull(),
+    additionalCategoryIds: uuid("additional_category_ids").array().notNull().default([]),
     categoryId: uuid("category_id")
       .notNull()
       .references(() => categories.id, { onDelete: "restrict" }),
@@ -56,16 +68,19 @@ export const entities = pgTable(
     repoUrl: text("repo_url"),
     license: varchar("license", { length: 128 }),
     isPublished: boolean("is_published").notNull().default(false),
-    freeScore: integer("free_score").notNull().default(0),
-    starRating: numeric("star_rating", { precision: 3, scale: 1 }).notNull().default("0"),
-    downloads: integer("downloads").notNull().default(0),
-    globalUsage: integer("global_usage").notNull().default(0),
+    freeScore: numeric("free_score", { precision: 4, scale: 1, mode: "number" }).notNull().default(0),
+    starRating: numeric("star_rating", { precision: 3, scale: 1, mode: "number" }).notNull().default(0),
+    downloads: bigint("downloads", { mode: "number" }).notNull().default(0),
+    globalUsage: bigint("global_usage", { mode: "number" }).notNull().default(0),
     contextWindow: integer("context_window"),
     pricingUrl: text("pricing_url"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
+    check("entity_kind", sql`${t.kind} in ('model', 'tool')`),
+    check("entity_score", sql`${t.freeScore} between 0 and 100`),
+    check("entity_counts", sql`${t.downloads} >= 0 and ${t.globalUsage} >= 0`),
     uniqueIndex("entities_category_slug_idx").on(t.categoryId, t.slug),
     index("entities_provider_idx").on(t.providerId),
     index("entities_published_score_idx").on(t.isPublished, t.freeScore),
@@ -79,19 +94,25 @@ export const metricsDaily = pgTable(
     entityId: uuid("entity_id")
       .notNull()
       .references(() => entities.id, { onDelete: "cascade" }),
-    date: date("date").notNull(),
-    freeScore: integer("free_score").notNull(),
+    date: date("date", { mode: "date" }).notNull(),
+    freeScore: numeric("free_score", { precision: 4, scale: 1, mode: "number" }).notNull(),
     rank: integer("rank").notNull(),
     categoryRank: integer("category_rank").notNull(),
     catalogSize: integer("catalog_size").notNull(),
     scoreVersion: varchar("score_version", { length: 32 }).notNull(),
-    downloads: integer("downloads"),
-    globalUsage: integer("global_usage"),
-    starRating: numeric("star_rating", { precision: 3, scale: 1 }),
+    downloads: bigint("downloads", { mode: "number" }),
+    globalUsage: bigint("global_usage", { mode: "number" }),
+    starRating: numeric("star_rating", { precision: 3, scale: 1, mode: "number" }),
+    ...evidence(),
+    inputs: jsonb("inputs").notNull(),
+    breakdown: jsonb("breakdown").notNull(),
     attribution: jsonb("attribution"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
+    check("metric_score", sql`${t.freeScore} between 0 and 100`),
+    check("metric_ranks", sql`${t.rank} >= 1 and ${t.categoryRank} >= 1 and ${t.catalogSize} >= ${t.rank}`),
+    check("metric_counts", sql`${t.downloads} >= 0 and ${t.globalUsage} >= 0`),
     uniqueIndex("metrics_daily_entity_date_idx").on(t.entityId, t.date),
     index("metrics_daily_date_idx").on(t.date),
     index("metrics_daily_rank_idx").on(t.rank),
@@ -101,15 +122,14 @@ export const metricsDaily = pgTable(
 export const benchmarks = pgTable(
   "benchmarks",
   {
-    id: uuid("id").primaryKey().defaultRandom(),
+    id: integer("id").primaryKey().generatedByDefaultAsIdentity(),
     entityId: uuid("entity_id")
       .notNull()
       .references(() => entities.id, { onDelete: "cascade" }),
     name: varchar("name", { length: 128 }).notNull(),
-    score: numeric("score", { precision: 7, scale: 2 }).notNull(),
+    score: numeric("score", { precision: 7, scale: 2, mode: "number" }).notNull(),
     unit: varchar("unit", { length: 16 }).notNull().default("%"),
-    sourceUrl: text("source_url"),
-    asOf: date("as_of").notNull(),
+    ...evidence(),
   },
   (t) => [
     uniqueIndex("benchmarks_entity_name_idx").on(t.entityId, t.name),
@@ -118,13 +138,14 @@ export const benchmarks = pgTable(
 );
 
 export const paidTiers = pgTable("paid_tiers", {
+  ...evidence(),
   id: uuid("id").primaryKey().defaultRandom(),
   entityId: uuid("entity_id")
     .notNull()
     .references(() => entities.id, { onDelete: "cascade" }),
   name: varchar("name", { length: 128 }).notNull(),
-  priceMonthly: numeric("price_monthly", { precision: 10, scale: 2 }),
-  priceYearly: numeric("price_yearly", { precision: 10, scale: 2 }),
+  priceMonthly: numeric("price_monthly", { precision: 10, scale: 2, mode: "number" }),
+  priceYearly: numeric("price_yearly", { precision: 10, scale: 2, mode: "number" }),
   currency: varchar("currency", { length: 3 }).notNull().default("USD"),
   limits: jsonb("limits").notNull().default({}),
   features: text("features").array().notNull().default([]),
@@ -168,19 +189,18 @@ export const clicks = pgTable(
       .notNull()
       .references(() => offers.id, { onDelete: "cascade" }),
     country: varchar("country", { length: 2 }),
-    referrer: text("referrer"),
-    userAgent: text("user_agent"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("clicks_offer_created_idx").on(t.offerId, t.createdAt)]
 );
 
 export const catalogDaily = pgTable("catalog_daily", {
-  date: date("date").primaryKey(),
+  ...evidence(),
+  date: date("date", { mode: "date" }).primaryKey(),
   published: integer("published").notNull(),
   added: integer("added").notNull(),
   removed: integer("removed").notNull(),
-  medianScore: numeric("median_score", { precision: 5, scale: 2 }),
+  medianScore: numeric("median_score", { precision: 5, scale: 2, mode: "number" }),
 });
 
 // Relations

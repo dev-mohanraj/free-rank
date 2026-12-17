@@ -27,6 +27,8 @@ pnpm typecheck        # tsc --noEmit
 pnpm test             # vitest unit + contract
 pnpm test:watch       # vitest watch mode
 pnpm test:e2e         # playwright
+pnpm db:check         # read-only PostgreSQL connection and schema check
+pnpm test:db          # integration tests on a dedicated fixture database only
 pnpm db:generate      # drizzle-kit generate
 pnpm db:migrate       # apply migrations
 pnpm db:studio        # drizzle studio
