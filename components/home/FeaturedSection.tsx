@@ -1,53 +1,35 @@
 import Link from "next/link";
-import { ToolCard } from "./ToolCard";
+import { PAID_TOOLS } from "@/lib/subscriptions";
+import type { Entity } from "@/lib/schemas";
 
-interface FeaturedTool {
-  category: string;
-  title: string;
-  description: string;
-  freeScore: number;
-  slug: string;
-}
-
-export async function FeaturedSection({
-  tools,
-}: {
-  tools: FeaturedTool[];
-}) {
+export function FeaturedSection({ entities }: { entities: Entity[] }) {
+  const published = new Set(entities.map(entity => entity.slug));
+  const subscriptions = PAID_TOOLS.filter(tool => tool.candidateSlugs.some(slug => published.has(slug)));
   return (
-    <section className="py-12 sm:py-16 border-y border-border-0" aria-label="Featured AI tools">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-10">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-text-0 mb-1 tracking-tight">
-              Featured AI Tools
-            </h2>
-            <p className="text-sm text-text-1">
-              Discover the most innovative AI platforms trusted by modern teams,
-              creators, and startups worldwide.
-            </p>
+    <div className="mt-12 space-y-10">
+      {!!subscriptions.length && (
+        <section className="space-y-5 border-t border-border-1 pt-5">
+          <h2 className="font-mono text-sm uppercase tracking-widest">02 / What are you still paying for?</h2>
+          <p className="text-text-1">Pick a subscription to explore possible replacements. Check limits and rights before cancelling.</p>
+          <div className="flex flex-wrap gap-3">
+            {subscriptions.map(tool => (
+              <Link key={tool.id} href={{ pathname: "/leaderboard", query: { q: tool.name } }}
+                className="rounded-full border border-border-1 px-4 py-2 hover:border-accent">{tool.name} ↗</Link>
+            ))}
           </div>
-          <Link
-            href="/leaderboard"
-            className="text-xs font-bold text-brand hover:text-brand-hover underline underline-offset-4"
-          >
-            View all →
-          </Link>
+          <Link href="/calculator" className="inline-block font-semibold text-accent hover:underline">Calculate potential savings →</Link>
+        </section>
+      )}
+      <section className="space-y-5 border-t border-border-1 pt-5">
+        <h2 className="font-mono text-sm uppercase tracking-widest">03 / Models and tools</h2>
+        <p className="text-3xl font-semibold tracking-tight">See the whole lineup.</p>
+        <p className="text-text-1">Filter by provider, hosting and type. Compare two options side by side.</p>
+        <div className="flex flex-wrap gap-6 font-semibold text-accent">
+          <Link href="/leaderboard">Browse the catalog →</Link>
+          <Link href="/compare">Compare two options →</Link>
+          <Link href="/changes">Check changes →</Link>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {tools.map((tool) => (
-            <ToolCard
-              key={tool.slug}
-              category={tool.category}
-              title={tool.title}
-              description={tool.description}
-              freeScore={tool.freeScore}
-              slug={tool.slug}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

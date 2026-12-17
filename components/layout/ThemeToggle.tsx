@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type ThemePreference = "light" | "dark";
 
@@ -14,21 +14,25 @@ function applyTheme(preference: ThemePreference) {
   root.style.colorScheme = isDark ? "dark" : "light";
 }
 
-export function ThemeToggle() {
-  const [preference, setPreference] = useState<ThemePreference>("dark");
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    const next: ThemePreference = stored === "light" ? "light" : "dark";
-    setPreference(next);
-    applyTheme(next);
-  }, []);
+export function ThemeToggle() {
+  const isDark = useSyncExternalStore(subscribe,
+    () => document.documentElement.classList.contains("dark"), () => true);
+  const preference = isDark ? "dark" : "light";
 
   function cycleTheme() {
-    const next: ThemePreference = preference === "dark" ? "light" : "dark";
-    setPreference(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    const next = isDark ? "light" : "dark";
     applyTheme(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Keep the current page usable when browser storage is disabled.
+    }
   }
 
   const label = `${preference[0].toUpperCase()}${preference.slice(1)} theme`;

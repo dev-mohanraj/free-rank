@@ -16,7 +16,7 @@ test.describe("Free stack planner", () => {
     await page.getByRole("button", { name: /Review free matches/ }).click();
     await expect(page.getByText("$240 potential annual savings")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Qwen2.5-Coder 32B" })).toBeVisible();
-    await expect(page.getByText("Check limits and rights on the detail page before switching.")).toBeVisible();
+    await expect(page.getByText("Check limits and rights on the detail page before switching.").first()).toBeVisible();
   });
 
   test("keeps unmatched subscriptions separate", async ({ page }) => {
@@ -30,7 +30,17 @@ test.describe("Free stack planner", () => {
     await page.getByRole("checkbox", { name: /Midjourney/ }).check();
     await page.getByRole("button", { name: "Run it locally" }).click();
     await page.getByRole("button", { name: /Review free matches/ }).click();
-    await expect(page.getByText("Catalog matches")).toBeVisible();
+    await expect(page.getByText("Catalog matches", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Stable Diffusion XL (SDXL)" })).toBeVisible();
   });
+});
+
+test("restores a shared selection and excludes unverified commercial rights", async ({ page }) => {
+  await page.goto("/calculator?tools=midjourney,unknown,midjourney&hosting=local&commercial=1");
+  await expect(page.getByRole("button", { name: "Run it locally" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("1 selected")).toBeVisible();
+  await expect(page.getByText("$0 potential annual savings")).toBeVisible();
+  await expect(page.getByText("Rights unverified", { exact: true })).toBeVisible();
+  await page.getByRole("checkbox", { name: /Commercial use matters/ }).uncheck();
+  await expect(page.getByText("$120 potential annual savings")).toBeVisible();
 });

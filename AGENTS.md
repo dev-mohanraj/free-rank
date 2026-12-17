@@ -10,7 +10,7 @@
 
 A directory of free AI models and tools that helps people replace paid subscriptions. Every entity has a **Free Score**, verified free-tier facts, and a daily rank refreshed at **12:00 UTC**. Revenue comes from affiliate, sponsorship, and ads — never from selling rankings.
 
-Current phase: **0** — only build what the phase allows.
+Current phase: **0** — only build what the phase allows. Follow [the active roadmap](docs/20-refactor-roadmap.md) and [agent assignments](docs/16-skills-and-agents.md). Record verified gates before advancing.
 
 ---
 

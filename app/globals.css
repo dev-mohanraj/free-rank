@@ -368,6 +368,7 @@ body {
 
 .site-footer nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -389,6 +390,10 @@ body {
   }
 
   .site-nav-mobile {
+    display: none;
+  }
+
+  .mobile-calculator {
     display: none;
   }
 

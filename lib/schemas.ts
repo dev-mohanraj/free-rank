@@ -27,6 +27,8 @@ export const entitySchema = z.object({
   slug: z.string().min(1).max(128),
   name: z.string().min(1).max(256),
   categoryId: z.string().uuid(),
+  additionalCategoryIds: z.array(z.string().uuid()).optional(),
+  kind: z.enum(["model", "tool"]),
   providerId: z.string().uuid(),
   description: z.string().max(2000),
   shortDescription: z.string().max(280).optional(),
@@ -112,8 +114,6 @@ export const clickSchema = z.object({
   id: z.string().uuid(),
   offerId: z.string().uuid(),
   country: z.string().length(2).optional(),
-  referrer: z.string().optional(),
-  userAgent: z.string().optional(),
   createdAt: z.coerce.date(),
 });
 

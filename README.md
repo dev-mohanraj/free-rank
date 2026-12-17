@@ -1,10 +1,16 @@
-# FreeRank — Documentation Set
+# FreeRank — The State of Free AI
 
-**Author:** Mohanraj Venkatachalam
-**Working name:** FreeRank.com · **Network:** FreeIndex · **Org:** FreeIndex Media (see doc 14)
-**Status:** Planning · **Version:** 1.0 · **Last updated:** 2026-12-09
+**Author** Mohanraj Venkatachalam · **Domain** freerank.dev · **Phase 0** Mock-first refactor in progress
 
-This folder is the single source of truth for the product. Read in order.
+Start with [the roadmap](docs/20-refactor-roadmap.md), [AGENTS.md](AGENTS.md) and [the page contracts](docs/19-category-first-redesign.md). The roadmap supersedes older naming, launch and revenue proposals.
+
+## Local development
+
+Use Node 22.24.0 and pnpm. Run `pnpm dev:mock` and open [localhost:3000](http://localhost:3000/). No credentials or database are needed. Search for Cursor, browse Video and compare two options. Try `?scenario=empty`, `?scenario=slow` and `?scenario=error` on the homepage.
+
+Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:e2e` and `pnpm build:mock`. Set PLAYWRIGHT_CHANNEL to chrome to use installed Chrome when Playwright Chromium is unavailable.
+
+## Documentation
 
 | # | Document | What it answers |
 |---|---|---|
@@ -27,8 +33,9 @@ This folder is the single source of truth for the product. Read in order.
 | 17 | [Product Experience](./docs/17-product-experience-plan.md) | Discovery, comparison and savings journeys |
 | 18 | [Completion Plan](./docs/18-phase-0-2-completion-plan.md) | Historical audit and milestone gates |
 | 19 | [Category-first redesign](./docs/19-category-first-redesign.md) | Current Phase 0 priority: navigation, taxonomy, page layouts and acceptance checks |
+| 20 | [Refactor roadmap](./docs/20-refactor-roadmap.md) | Active milestones, release evidence and production handoff |
 
-## Templates (copy into the repo at Phase 0)
+## Reference templates
 
 | File | Purpose |
 |---|---|
@@ -37,18 +44,13 @@ This folder is the single source of truth for the product. Read in order.
 
 These are living files — once copied into the project, edit them there and keep this folder as the archive.
 
-## Skills & agents (installed in `.opencode/`)
+## Project agents
 
-| Path | Contents |
-|---|---|
-| `.opencode/skills/` | 8 on-demand skills: `design`, `translation`, `data-ingestion`, `msw-mock`, `seo`, `security`, `testing`, `feature` |
-| `.opencode/agents/` | 4 subagents: `designer`, `translator`, `data-engineer`, `reviewer` (read-only) |
+[Designer, catalog, comparison and read-only reviewer](docs/16-skills-and-agents.md) briefs live in `.opencode/agents/`. The lead owns integration and release checks.
 
-Source files live in `skills/` and `agents/`; `sync-docs.sh` installs them. See [`docs/16-skills-and-agents.md`](./docs/16-skills-and-agents.md) for the catalog and quality bar.
+## Product
 
-## One-paragraph summary
-
-FreeRank helps people replace paid AI subscriptions with free models and tools. Every entry is scored with a public **Free Score**, checked for what the **free tier actually gives you** (watermarks, credits, limits, commercial rights), and re-ranked **daily at 12:00 UTC**. The product is SEO- and AEO-native: it publishes citable facts that search engines and AI assistants quote. Revenue comes from affiliate, sponsorship, and ads — never from selling ranking positions.
+FreeRank helps people compare free AI options and estimate which subscriptions they could replace. Phase 0 uses fixtures. Verified Free Scores and the daily 12:00 UTC refresh are planned for Phase 2. Phase 3 introduces optional affiliate upgrades. Ranking positions are never for sale.
 
 ## Phase map
 

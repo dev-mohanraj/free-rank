@@ -1,0 +1,40 @@
+# 20 — FreeRank at freerank.dev
+
+**Active phase 0 · In progress.** This roadmap controls sequencing and product decisions. Keep the page contracts in [19](19-category-first-redesign.md), tokens in [15](15-design-system.md) and mock contract in [10](10-msw-mock-first.md). Treat [18](18-phase-0-2-completion-plan.md) as a historical audit.
+
+## What visitors can do
+
+Lead with **The State of Free AI**. Let people browse by task, search for a subscription and check trade-offs before switching. A visitor who opens Video should be able to find a tool, check access and compare a second choice without signing in. A visitor searching for Cursor should find candidate replacements and a calculator that accounts for retained costs.
+
+Use the editorial structure of [State of Devs](https://stateofdevs.com/en-US) and [State of CSS](https://stateofcss.com/en-US) alongside the replacement journey of [SaaS Is Dead](https://saasisdead.si/). Draw original artwork. Keep pricing, rights and verification language precise.
+
+## Delivery order
+
+| Phase | Work in order | Evidence required to advance |
+|---|---|---|
+| 0 · M1–M4 | Shared illustrated shell → search and populated category index → comparisons, details, rankings, calculator and changes → accessibility, architecture and CI checks | Complete the [release checklist](19-category-first-redesign.md#delivery-and-exit-checks), including Lighthouse ≥95 and bundle budgets. Verify the no-JS journey. |
+| 1 · M5 | 30 reviewed entries, subscription mappings, methodology, initial /state report, Resend confirmation, Umami, Sentry, policies, metadata and public deployment | Verified production facts, 500 calculator uses and 100 confirmed signups |
+| 2 · M6–M7 | Neon and Drizzle, ingestion, scoring, protected editorial review, daily history, alternatives and automated report | 100 entities, four hubs, 20 replacement guides, 50 indexed pages, seven successful daily refreshes and tested backup restore |
+| 3 · M8 | Optional affiliate upgrades, 50 reviewed comparisons, /changes newsletter, aggregate attribution and /partners media kit | First verified affiliate click, 100 confirmed subscribers, independent rankings and verified disclosures |
+
+Keep the active phase in AGENTS.md until evidence is recorded. Separate implementation from observed adoption. Never simulate visits, subscribers, earnings or successful cron runs.
+
+## Navigation and report
+
+- Keep /categories/developer and /models/[slug] stable. Use /leaderboard?q= for search, /compare/result?a=…&b=… for ad hoc comparisons and /compare/[slug] for reviewed pairs.
+- Order homepage sections by task, paid replacements, rankings, report highlights, dated changes and planner. Omit unavailable chapters and links. Label mock examples and prevent indexing.
+- Launch /state with distinct published totals, category coverage, hosting, commercial rights, allowances and methodology. Include denominators and unknowns. Use accessible tables with optional charts. Publish trends only with comparable dated observations.
+- After Phase 3, add annual opt-in survey editions when a returning audience exists. Separate reported usage and sentiment from measured catalog facts and scoring.
+
+## Production handoff
+
+1. Keep mock builds independent of credentials. Before public launch, remove forced mock mode and catch-all rewrites from Vercel. Serve only reviewed data. Configure NEXT_PUBLIC_SITE_URL=https://freerank.dev, HTTPS, www redirect, sitemap and canonical checks. Keep previews out of search.
+2. Follow [09 §5](09-build-spec.md) for versioned scoring. Quality 35%, popularity 25%, savings 20%, reliability 10%, community 10%. The older test-local calculation is superseded. Exclude affiliate and sponsor signals. Publish source dates and input coverage.
+3. Run GitHub Actions at 12:00 UTC. Validate OpenRouter, Hugging Face and GitHub batches and reviewed allowance facts. Reject invalid batches in full. Commit immutable snapshots, scores and changes together. Retry idempotently, alert on failure and keep the last good snapshot live.
+4. Keep free recommendations independent of paid offers. Use allowlisted 302 redirects and disclose commissions above the fold and inline. Store only permitted click fields. Prepare sponsor materials in Phase 3 and defer sponsor sales until later.
+
+## Phase 0 checkpoint
+
+- Implemented the shared shell, category artwork, directory, GET search, filtered lists, profile pages, paired comparisons, calculator sharing and labeled mock changes. Demo rankings stay alphabetical until scores have evidence.
+- Verified on Node 22.24.0 with 44 passing unit and contract tests, 40 passing desktop and mobile Chrome cases, typecheck and mock production build. Lint reported 39 warnings and zero errors. The browser suite covers discovery and comparisons with JavaScript disabled and missing-page HTTP status.
+- Keep Phase 0 open for CI, bundle measurements, Lighthouse, accessibility and dependency audits, architecture boundary checks and remaining evidence-aware filters. The current app uses root-level route and component folders. Move to the target src layout separately to avoid multiple active App Router roots.

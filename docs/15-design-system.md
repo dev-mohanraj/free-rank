@@ -11,7 +11,7 @@
 ## 1. Principles
 
 1. **Data first, chrome second.** The score, the free-tier facts, and the source date are the interface. Decoration must earn its pixels.
-2. **Calm, not clever.** No gradients, glassmorphism, parallax, mascots, or purple. Borders, spacing, and type create hierarchy.
+2. **Expressive artwork, precise facts.** Use original line illustrations and playful copy throughout. Keep comparisons compact and factual. No gradients, glassmorphism, parallax, mascots, or purple. Borders, spacing, and type create hierarchy.
 3. **One signature.** The Free Score ring + movement arrow. Everything else is quiet.
 4. **Mobile is the default.** Design at 360px, then expand. The next billion users are on mid-range Android, not a MacBook.
 5. **Accessible by default.** WCAG 2.2 AA is the floor, not a retrofit. Every component ships with keyboard, screen-reader, and contrast behaviour.

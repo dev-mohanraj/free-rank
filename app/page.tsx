@@ -1,44 +1,17 @@
-import { Metadata } from "next";
-import { getRepository } from "@/lib/repo/factory";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { HeroSection } from "@/components/home/HeroSection";
-import { FeaturedSection } from "@/components/home/FeaturedSection";
+import { ScenarioBoundary } from "@/components/catalog/ScenarioBoundary";
+import { Directory } from "@/components/home/Directory";
 
-export const metadata: Metadata = {
-  title: "Free AI Models & Tools Directory",
-  description:
-    "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, commercial rights, and performance — no login required.",
-  alternates: {
-    canonical: "/",
-  },
-};
-
-async function getFeaturedTools() {
-  const repo = getRepository();
-  const [entities, categories] = await Promise.all([
-    repo.getPublishedEntities(),
-    repo.getCategories(),
-  ]);
-  const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
-  return entities.slice(0, 8).map((e) => ({
-    category: categoryMap.get(e.categoryId) ?? "AI",
-    title: e.name,
-    description: e.shortDescription ?? e.description.slice(0, 120),
-    freeScore: e.freeScore,
-    slug: e.slug,
-  }));
+export function generateMetadata() {
+  return {
+    title: "Free AI Models & Tools Directory",
+    description: "Discover free AI models and tools for coding, video, images and agents. Compare access options, explore alternatives and estimate subscription savings.",
+    alternates: { canonical: "/" },
+  };
 }
 
-export default async function HomePage() {
-  const tools = await getFeaturedTools();
-
-  return (
-    <div className="min-h-screen bg-surface-0 text-text-0 flex flex-col">
-      <main className="flex-1">
-        <HeroSection />
-        <FeaturedSection tools={tools} />
-      </main>
-      <SiteFooter />
-    </div>
-  );
+export default async function HomePage({ searchParams }: {
+  searchParams: Promise<{ scenario?: string | string[] }>;
+}) {
+  const { scenario } = await searchParams;
+  return <ScenarioBoundary scenario={scenario}><Directory scenario={typeof scenario === "string" ? scenario : undefined} /></ScenarioBoundary>;
 }

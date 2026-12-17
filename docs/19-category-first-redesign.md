@@ -1,6 +1,6 @@
 # 19 — Category-first FreeRank redesign
 
-**Phase 0 · Required before the next milestone · Implementation not started**
+**Phase 0 · Required before the next milestone · Implementation in progress · See [roadmap](20-refactor-roadmap.md)**
 
 This document governs the redesign sequence and page hierarchy where older proposals differ. Keep the [design system](./15-design-system.md), [mock-first contract](./10-msw-mock-first.md) and [guardrails](./04-guardrails.md). No database migration, live ingestion, account system or new monetization work is required.
 
@@ -8,7 +8,7 @@ This document governs the redesign sequence and page hierarchy where older propo
 
 A visitor who needs to make a video should be able to open Video, distinguish a hosted tool from a downloadable model, check limits and commercial rights, and compare alternatives without knowing a product name or signing in.
 
-Keep **FreeRank** as the brand. **The State of Free AI** is a proposed editorial heading, not a survey or a claim of live coverage. Review the heading and illustration style on mobile and desktop before applying them across all routes.
+Keep **FreeRank** as the brand. **The State of Free AI** is the editorial heading, not a survey or a claim of live coverage. Review the heading and illustration style on mobile and desktop before applying them across all routes.
 
 ## Taxonomy and evidence
 

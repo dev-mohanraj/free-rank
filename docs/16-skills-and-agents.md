@@ -7,6 +7,17 @@
 
 ---
 
+## Active refactor agents
+
+Use the project agents in `.opencode/agents/` by name in OpenCode. For Codex, delegate the same responsibilities using the linked briefs. Give each worker exclusive file ownership and the current milestone. The lead coordinates shared interfaces, reviews diffs and records gate evidence. The broader skill catalog below describes planned tooling.
+
+| Agent | Deliverable |
+|---|---|
+| [designer](../.opencode/agents/designer.md) | Illustrated shell, accessible category cards and responsive states |
+| [catalog](../.opencode/agents/catalog.md) | Validated fixtures, category membership, search and filters |
+| [comparison](../.opencode/agents/comparison.md) | Builder, result links and published comparisons |
+| [reviewer](../.opencode/agents/reviewer.md) | Independent read-only release review |
+
 ## 1. Why this exists
 
 The docs (`01`–`15`) explain *what* and *why*. They are too long to paste into every session. Skills encode the *how* for recurring jobs:
