@@ -261,7 +261,9 @@ Route naming can be adjusted to match the current app, but use canonical URLs an
 
 ---
 
-## 4. Homepage experience specification
+## 4. Homepage experience specification (earlier proposal)
+
+The [Phase 0 redesign](./19-category-first-redesign.md) replaces this homepage sequence and takes priority over the delivery order in section 6. Use [State of JS](https://stateofjs.com/en-US) and [State of CSS](https://stateofcss.com/en-US) as additional editorial references for chapter navigation and visual hierarchy, not as sources of AI rankings or survey data.
 
 ### Hero
 

@@ -24,6 +24,9 @@ This folder is the single source of truth for the product. Read in order.
 | 14 | [Naming & Brand](./docs/14-naming-and-brand.md) | FreeIndex family, org names, subdomains vs subfolders, domain budget |
 | 15 | [Design System](./docs/15-design-system.md) | HeroUI free + Tailwind v4: tokens, components, WCAG 2.2 AA, compliance, global readiness |
 | 16 | [Skills & Agents](./docs/16-skills-and-agents.md) | Reusable `.opencode/skills` and `.opencode/agents`: design, translation, ingestion, MSW, SEO, security, testing, feature |
+| 17 | [Product Experience](./docs/17-product-experience-plan.md) | Discovery, comparison and savings journeys |
+| 18 | [Completion Plan](./docs/18-phase-0-2-completion-plan.md) | Historical audit and milestone gates |
+| 19 | [Category-first redesign](./docs/19-category-first-redesign.md) | Current Phase 0 priority: navigation, taxonomy, page layouts and acceptance checks |
 
 ## Templates (copy into the repo at Phase 0)
 

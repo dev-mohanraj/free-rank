@@ -5,6 +5,8 @@
 
 ---
 
+> [Category-first redesign](./19-category-first-redesign.md) takes precedence for Phase 0 navigation and delivery order. Category browsing is the default journey; the calculator remains the guided journey for visitors who know what they pay for.
+
 ## 1. Executive recommendation
 
 Build FreeRank as a trustworthy discovery product with a playful sense of progress—not as a points-and-streaks game. Borrow useful patterns from [SaaS Is Dead](https://saasisdead.si/) (concrete paid-product → replacement mapping, category browsing, a distinct editorial voice) and [Best of JS](https://bestofjs.org/) (dated snapshots, trend windows, recently added items, curated tags, and clear context for what a popularity signal means). Do not copy either site's visual identity or present popularity as quality.

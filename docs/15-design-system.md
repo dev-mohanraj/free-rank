@@ -21,6 +21,10 @@
 
 ---
 
+### Category-first editorial layouts
+
+For the [Phase 0 redesign](./19-category-first-redesign.md), use expressive headings and numbered sections on discovery pages, then compact rows and aligned values on comparison pages. Keep the Free Score ring as the ranking signature. Category artwork is optional: use original decorative SVGs, hide them from assistive technology and retain visible text labels. Use theme tokens in both modes; never use category colors to imply score, rank or eligibility. Check the layout at 360px with artwork removed and long labels enabled.
+
 ## 2. Design tokens
 
 Tokens are the only source of color, type, spacing, radius, and motion. **No raw hex, no arbitrary values, no `!important` overrides.**
