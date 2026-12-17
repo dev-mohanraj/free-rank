@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { DiscoveryQueue } from "@/src/features/ingestion/DiscoveryQueue";
 import { CatalogPreview } from "@/src/features/ingestion/CatalogPreview";
 
 export function generateMetadata(): Metadata {
@@ -11,7 +12,7 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function PreviewPage() {
+export default async function PreviewPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   if (process.env.NODE_ENV !== "development") notFound();
-  return <CatalogPreview />;
+  return <CatalogPreview><DiscoveryQueue params={await searchParams} /></CatalogPreview>;
 }

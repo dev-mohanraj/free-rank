@@ -18,12 +18,13 @@ const checked = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UT
 const grid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
 const card = "min-w-0 rounded-xl border border-border-1 bg-surface-1 p-5";
 
-export function CatalogPreview() {
+export function CatalogPreview({ children }: { children: React.ReactNode }) {
   return (
     <main className="site-container py-12">
       <p className="font-mono text-sm uppercase tracking-widest text-accent">Local preview · Unpublished</p>
       <h1 className="mt-3 text-4xl font-bold">What can I use for free?</h1>
       <p className="mt-3 text-text-1">A free chat plan doesn’t guarantee free API access. These drafts have no scores or rankings.</p>
+      <a className="mt-4 inline-block text-accent" href="#discovery">Browse discovery queue ↓</a>
       <h2 className="mt-10 text-2xl font-bold">Apps and developer services</h2>
       <p className="mb-5 mt-2 text-text-1">Pricing pages reviewed {checked} UTC. Signup and usage haven’t been tested.</p>
       <ul className={grid}>
@@ -47,6 +48,7 @@ export function CatalogPreview() {
           </li>
         ))}
       </ul>
+      {children}
     </main>
   );
 }

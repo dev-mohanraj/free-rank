@@ -26,11 +26,17 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm test src/features/ingestion
+      - run: pnpm ingest --discover
+        id: discovery
       - run: pnpm catalog:review
+        if: ${{ !cancelled() && steps.discovery.outcome != 'skipped' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && steps.discovery.outcome != 'skipped' }}
         with:
           name: catalog-review
-          path: .local/ingestion/review.json
+          path: |
+            .local/ingestion/review.json
+            .local/ingestion/discovery.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

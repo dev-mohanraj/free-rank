@@ -42,3 +42,14 @@ Use [Models.dev](https://models.dev/) to discover additional providers and [Olla
 - For local models, verify downloadable weights, license and hardware needs. Running locally can still cost money.
 
 Recheck every plan before updating the batch date. Keep editorial candidates out of scoring and publishing until access is confirmed.
+
+### Phase 2 discovery queue
+
+Run `pnpm ingest --discover` to refresh [the local discovery queue](http://localhost:3000/preview#discovery). The command needs no keys. Search by model, provider or source. The queue shows a saved snapshot and its observation times. Refreshing the page reads the local file without calling providers.
+
+- [Models.dev JSON](https://models.dev/api.json) supplies provider routes. Both input and output prices must be present and zero. Any nonzero cost, tier or nested price excludes the route. Subscription requirements may still apply.
+- [Ollama](https://ollama.com/library) supplies unique family names via library links. These may include cloud models. Check individual tags for local availability.
+
+Counts overlap across providers and families. Never sum these counts to estimate unique free models. Invalid feed data rejects the batch and preserves the last successful `.local/ingestion/discovery.json`. A changed library layout can reduce coverage. Inspect unexpected count changes before relying on a snapshot.
+
+The daily workflow attempts discovery and catalog review independently after tests pass. Each successful output goes into the review artifact. A failed step keeps the run red. Discovery has no staging path. Review each lead against official pricing, identity and license evidence before adding it to a reviewed manifest.

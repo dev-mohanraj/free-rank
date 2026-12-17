@@ -1,0 +1,32 @@
+import { expect, it } from "vitest";
+import { discover } from "./discovery";
+
+const free = { input: 0, output: 0 };
+const html = '<a href="/library/demo">Demo</a><a href="/library/demo">Duplicate</a>';
+function feeds(costs: unknown[], library = html): Parameters<typeof discover>[0] {
+  const models = Object.fromEntries(costs.map((cost, i) => [String(i), { id: String(i), name: "Model", cost }]));
+  const provider = { id: "demo", name: "Demo", models };
+  const timestamp = "2026-01-01T12:00:00Z";
+  return async (source, sourceUrl) => ({
+    payload: source === "Ollama" ? library : { demo: provider },
+    evidence: { source, sourceUrl, asOf: timestamp, ingestedAt: timestamp },
+  });
+}
+
+it("keeps only explicit zero costs and preserves source evidence", async () => {
+  const result = await discover(feeds([free, undefined, {}, { input: 0 }, { ...free, output: 2 },
+    { ...free, tiers: [] }, { ...free, cache_read: 1 }, { ...free, input: -1 }]));
+  expect(result.providers.routes.map(row => row.id)).toEqual(["0"]);
+  expect(result.library.families).toEqual(["demo"]);
+  expect(result.library.sourceUrl).toBe("https://ollama.com/library");
+  expect(result.providers.asOf).toBe(result.library.ingestedAt);
+});
+
+it("rejects a malformed model even when another route qualifies", async () => {
+  await expect(discover(feeds([free, { input: "0", output: 0 }]))).rejects.toThrow();
+});
+
+it("rejects a changed library page or an unsafe family identifier", async () => {
+  await expect(discover(feeds([free], "<html>Unavailable</html>"))).rejects.toThrow();
+  await expect(discover(feeds([free], html + '<a href="/library/../bad">'))).rejects.toThrow();
+});
