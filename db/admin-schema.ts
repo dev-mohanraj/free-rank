@@ -52,7 +52,7 @@ export const editorialEvents = pgTable("editorial_events", {
   identity: text("identity").notNull(),
   name: text("name").notNull(),
   actorId: text("actor_id").notNull().references(() => user.id, { onDelete: "restrict" }),
-  decision: text("decision", { enum: ["Approved", "Held", "Pending"] }).notNull(),
+  decision: text("decision", { enum: ["Approved", "Held", "Pending", "Created", "Edited", "Published", "Unpublished", "Archived", "Restored"] }).notNull(),
   previousId: integer("previous_id").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 }, t => [uniqueIndex("editorial_single_successor").on(t.identity, t.previousId)]);

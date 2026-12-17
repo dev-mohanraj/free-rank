@@ -1,0 +1,96 @@
+import { createHash } from "node:crypto";
+import { eq, sql } from "drizzle-orm";
+import { allowed, changeSchema, sections, type Candidate, type Draft, type State } from "@/lib/publication";
+import { getDatabase } from "./client";
+import { reviewHistory } from "./editorial";
+import { categories, providers, entities, editorialEvents } from "./schema";
+
+type Database = ReturnType<typeof getDatabase>;
+type Reader = Pick<Database, "select" | "selectDistinctOn" | "insert">;
+export class EditorialConflict extends Error {}
+
+export async function catalogDesk(curated: Candidate[], db: Reader = getDatabase()) {
+  const rows = await db.select({ entry: entities, provider: providers, category: categories }).from(entities)
+    .innerJoin(providers, eq(entities.providerId, providers.id)).innerJoin(categories, eq(entities.categoryId, categories.id));
+  const items = new Map(curated.map(item => [item.slug, item]));
+  const live = new Set<string>();
+  for (const { entry, provider, category } of rows) {
+    if (entry.isPublished) live.add(entry.slug);
+    const base = items.get(entry.slug);
+    const source = entry.pricingUrl || entry.docsUrl || entry.website || "";
+    const matched = !base || (base.providerSlug === provider.slug && entry.kind === base.kind && source === base.source);
+    items.set(entry.slug, {
+      name: entry.name, slug: entry.slug, details: entry.description, source, license: entry.license ?? "",
+      kind: entry.kind as Draft["kind"], category: category.slug as Draft["category"],
+      website: entry.website ?? source, provider: provider.name, providerSlug: provider.slug,
+      hosting: provider.hostingType as Draft["hosting"], curated: !!base,
+      identity: base?.identity ?? createHash("sha256").update("entity:" + entry.id).digest("hex"),
+      eligible: matched && (base?.eligible ?? source.startsWith("https://")),
+      status: matched ? base?.status ?? "Manual review" : "Source or provider conflict",
+    });
+  }
+  const { latest, recent } = await reviewHistory([...items.values()].map(row => row.identity), db);
+  const entries = [...items.values()].map(item => {
+    const event = latest.get(item.identity);
+    const action = event?.decision;
+    const state: State = live.has(item.slug) ? "Published" :
+      action === "Archived" || action === "Held" || action === "Approved" ? action : "Pending";
+    return { ...item, state, previousId: event?.id ?? 0 };
+  });
+  return { entries, recent };
+}
+export type DeskItem = Awaited<ReturnType<typeof catalogDesk>>["entries"][number];
+
+async function storeEntry(db: Pick<Database, "select" | "insert" | "update">, draft: Draft, publish: boolean) {
+  await db.insert(categories).values({ slug: draft.category, name: sections[draft.category] }).onConflictDoNothing();
+  await db.insert(providers).values({ slug: draft.providerSlug, name: draft.provider, hostingType: draft.hosting })
+    .onConflictDoNothing();
+  const [category] = await db.select().from(categories).where(eq(categories.slug, draft.category));
+  const [provider] = await db.select().from(providers).where(eq(providers.slug, draft.providerSlug));
+  if (provider.name !== draft.provider || provider.hostingType !== draft.hosting) throw new EditorialConflict();
+  const values = {
+    categoryId: category.id, providerId: provider.id, name: draft.name, kind: draft.kind, slug: draft.slug,
+    description: draft.details, website: draft.website, docsUrl: draft.source, license: draft.license || null,
+    pricingUrl: draft.kind === "tool" ? draft.source : null, isPublished: publish, updatedAt: new Date(),
+  };
+  const [row] = await db.insert(entities).values(values)
+    .onConflictDoUpdate({ target: entities.slug, set: values }).returning({ id: entities.id });
+  return row.id;
+}
+
+export async function changeCatalog(curated: Candidate[], input: unknown, actorId: string,
+  db: Pick<Database, "transaction"> = getDatabase()) {
+  const command = changeSchema.parse(input);
+  return db.transaction(async tx => {
+    // Serialize editorial writes, including first publication when no entity row exists.
+    await tx.execute(sql`lock table editorial_events in share row exclusive mode`);
+    await tx.execute(sql`lock table entities in share row exclusive mode`);
+    const { entries } = await catalogDesk(curated, tx);
+    const { action, draft } = command;
+    if (action === "Created" && draft) {
+      if (entries.some(row => row.slug === draft.slug || row.name.toLowerCase() === draft.name.toLowerCase())) {
+        throw new EditorialConflict();
+      }
+      const id = await storeEntry(tx, draft, false);
+      const identity = createHash("sha256").update("entity:" + id).digest("hex");
+      await tx.insert(editorialEvents).values({ actorId, identity, previousId: 0, name: draft.name, decision: action });
+      return;
+    }
+    for (const { identity, previousId } of command.selections) {
+      const item = entries.find(row => row.identity === identity);
+      if (!item || previousId !== item.previousId || !allowed(item.state, action, item.eligible)) throw new EditorialConflict();
+      if (action === "Edited" && draft) {
+        if (item.slug !== draft.slug || item.kind !== draft.kind ||
+          (item.curated && (item.source !== draft.source || item.website !== draft.website ||
+            item.providerSlug !== draft.providerSlug || item.provider !== draft.provider ||
+            item.hosting !== draft.hosting || item.license !== draft.license))) throw new EditorialConflict();
+        await storeEntry(tx, draft, false);
+      }
+      if (action === "Published") await storeEntry(tx, item, true);
+      if (action === "Unpublished") {
+        await tx.update(entities).set({ isPublished: false, updatedAt: new Date() }).where(eq(entities.slug, item.slug));
+      }
+      await tx.insert(editorialEvents).values({ identity, actorId, previousId, name: draft?.name ?? item.name, decision: action });
+    }
+  });
+}
