@@ -1,0 +1,41 @@
+{
+  "checked": "2026-12-17",
+  "items": [
+    {
+      "name": "Claude",
+      "access": "Free app plan",
+      "detail": "Chat with Claude within usage limits.",
+      "source": "https://claude.com/pricing"
+    },
+    {
+      "name": "Grok",
+      "access": "Free app plan",
+      "detail": "Limited chat and Grok Build agent requests.",
+      "source": "https://grok.com/pricing"
+    },
+    {
+      "name": "Cursor",
+      "access": "Needs verification",
+      "detail": "The pricing page redirected to Grok. Check editor access separately.",
+      "source": "https://cursor.com/pricing"
+    },
+    {
+      "name": "ChatGPT",
+      "access": "Free app plan",
+      "detail": "Chat with limits on messages and uploads.",
+      "source": "https://chatgpt.com/pricing/"
+    },
+    {
+      "name": "GitHub Copilot",
+      "access": "Free app plan",
+      "detail": "Limited chat and agent usage for individual developers.",
+      "source": "https://github.com/features/copilot/plans"
+    },
+    {
+      "name": "Gemini API",
+      "access": "Free API tier",
+      "detail": "Selected models only. Google may use free tier content to improve its products.",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  ]
+}

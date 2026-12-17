@@ -30,3 +30,15 @@ Model licenses and hosted-service terms cover different activities. Hosted comme
 Only a separate, explicit staging run can write drafts. It requires a dedicated CATALOG_STAGING_URL and the [observation migration](../db/migrations/0001_tranquil_loki.sql) on that target. It never falls back to the app database. Keep the Neon development database empty.
 
 A changed allowance, missing model, new price, changed identity or license mismatch fails the review. Unrecognized routes stay excluded. Staging inserts unpublished entities and appends at most one observation per entity per UTC day in a transaction. Existing publication flags, scores and editorial records remain untouched. The first isolated PostgreSQL test inserted nine drafts, inserted zero additional observations on retry, and rolled back a conflicting batch.
+
+## Finding more tools and models
+
+Open [the local review](http://localhost:3000/preview) during development. It reads the [manual plan checks](../data/reviewed-tools.json) and the model manifest without querying Neon. Production returns 404. The daily model workflow does not refresh app plans.
+
+Use [Models.dev](https://models.dev/) to discover additional providers and [Ollama](https://ollama.com/library) to find local candidates. Community suggestions and GitHub projects can also supply leads. For each lead, identify the actual access path before adding a draft.
+
+- For an app, check the vendor plan and distinguish recurring free use from a trial. Flag redirects or missing evidence for review.
+- For an API, verify the specific model, provider, billing requirements and quota period. Record shared limits once per account.
+- For local models, verify downloadable weights, license and hardware needs. Running locally can still cost money.
+
+Recheck every plan before updating the batch date. Keep editorial candidates out of scoring and publishing until access is confirmed.

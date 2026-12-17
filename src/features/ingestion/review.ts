@@ -9,7 +9,7 @@ const licenseTerms = {
   "lfm1.0": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE",
   "glm-5.3": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
 };
-const manifest = z.array(z.object({
+export const manifest = z.array(z.object({
   slug: z.string().max(128).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   name: z.string().min(1).max(256),
   route: z.string().regex(/^[a-z0-9.-]+\/[a-z0-9.-]+:free$/),
