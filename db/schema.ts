@@ -203,6 +203,19 @@ export const catalogDaily = pgTable("catalog_daily", {
   medianScore: numeric("median_score", { precision: 5, scale: 2, mode: "number" }),
 });
 
+// Evidence is captured separately from ranked metrics. Drafts have no verified score.
+export const catalogObservations = pgTable("catalog_observations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  entityId: uuid("entity_id").notNull().references(() => entities.id, { onDelete: "restrict" }),
+  date: date("date", { mode: "date" }).notNull(),
+  route: text("route").notNull(),
+  facts: jsonb("facts").notNull(),
+  ...evidence(),
+}, table => [
+  uniqueIndex("observation_entity_day").on(table.entityId, table.date),
+  uniqueIndex("observation_route_day").on(table.route, table.date),
+]);
+
 // Relations
 export const categoriesRelations = relations(categories, ({ many }) => ({
   entities: many(entities),

@@ -18,6 +18,10 @@ Follow the [Neon setup guide](docs/21-neon.md) for connection settings, migratio
 
 Open [the catalog report](http://localhost:3000/state) and [Free Score methodology](http://localhost:3000/methodology). Both use the local application. The report counts demo entries. The score preview runs separately with `pnpm score <observations.json>`. See the [input format and release limits](docs/20-refactor-roadmap.md#phase-1-and-2-development-checkpoint).
 
+Run `pnpm ingest` to fetch public provider feeds and create a [local preview](docs/20-refactor-roadmap.md#read-only-ingestion). The preview never publishes entries, writes to Neon or changes the running application.
+
+Run `pnpm catalog:review` for the [daily catalog review](docs/22-catalog-review.md). This preview checks exact upstream identities, license identifiers and current pricing without database access.
+
 ## Documentation
 
 | # | Document | What it answers |

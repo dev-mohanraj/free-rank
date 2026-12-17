@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "flint-1-1",
+    "name": "Flint 1.1",
+    "route": "recursive/flint-v1.1:free",
+    "hubId": "RecursiveSI/flint-v1.1",
+    "license": "apache-2.0"
+  },
+  {
+    "slug": "lfm3-1-7b",
+    "name": "LFM3 1.7B",
+    "route": "liquid/lfm-3-1.7b:free",
+    "hubId": "LiquidAI/LFM3-1.7B",
+    "license": "lfm1.0"
+  },
+  {
+    "slug": "nemotron-3-5-super-vl",
+    "name": "Nemotron 3.5 Super VL",
+    "route": "nvidia/nemotron-3.5-super-vl:free",
+    "hubId": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "license": "openmdw-1.1"
+  },
+  {
+    "slug": "glm-5-3",
+    "name": "GLM 5.3",
+    "route": "z-ai/glm-5.3:free",
+    "hubId": "zai-org/GLM-5.3",
+    "license": "glm-5.3"
+  },
+  {
+    "slug": "nemotron-3-5-lightning",
+    "name": "Nemotron 3.5 Lightning",
+    "route": "nvidia/nemotron-3.5-lightning:free",
+    "hubId": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "license": "openmdw-1.1"
+  },
+  {
+    "slug": "nemotron-3-ultra",
+    "name": "Nemotron 3 Ultra",
+    "route": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "hubId": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "license": "openmdw-1.1"
+  },
+  {
+    "slug": "nemotron-3-nano-omni",
+    "name": "Nemotron 3 Nano Omni",
+    "route": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "hubId": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+    "license": "nvidia-open-model-agreement"
+  },
+  {
+    "slug": "gemma-4-26b-a4b-it",
+    "name": "Gemma 4 26B A4B IT",
+    "route": "google/gemma-4-26b-a4b-it:free",
+    "hubId": "google/gemma-4-26B-A4B-it",
+    "license": "apache-2.0"
+  },
+  {
+    "slug": "gemma-4-31b-it",
+    "name": "Gemma 4 31B IT",
+    "route": "google/gemma-4-31b-it:free",
+    "hubId": "google/gemma-4-31B-it",
+    "license": "apache-2.0"
+  }
+]

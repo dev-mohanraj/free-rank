@@ -48,4 +48,20 @@ Development started in parallel. The release gate remains at Phase 0. The scorin
 - Supported inputs are elo, analysis, tokens, downloads, stars, savingsRatio, reliability, views, saves and organicClicks. Use comparable monthly prices and free values for the ratio. Use seven-day totals for activity. All inputs are nonnegative. Counts must be integers and reliability must be between zero and one.
 - Invalid batches exit with status 1 before output. Valid batches print a preview with inputs, weights, components, version and ranks. Only rows marked isFeatured qualify for the provider-limited top list. Fewer than ten may qualify. All rows remain in the full ordering.
 - Follow §5.2 of the build spec for missing inputs. The neutral value is 0.5. A valid URL and timestamp establish structure only. Human source review is required before publishing. Fixture scores must never be submitted as observations.
-- The [Neon integration](21-neon.md) adds decimal scores, provenance, input and breakdown columns, migrations, transactional demo seeding and the PostgreSQL repository. Local PostgreSQL checks cover the schema and runtime reads. Live Neon verification, source adapters, immutable daily publication and retry testing remain open.
+- The [Neon integration](21-neon.md) adds decimal scores, provenance, input and breakdown columns, migrations, transactional demo seeding and the PostgreSQL repository. Local PostgreSQL checks cover the schema and runtime reads. The Neon development branch has been migrated and verified with an empty catalog. Live publication and scheduled snapshots remain open.
+
+## Read-only ingestion
+
+Run `pnpm ingest` with Node 22 to produce `.local/ingestion/preview.json`. No database connection or API key is used. This file is ignored by Git. Inspect its generatedAt timestamp before review. The CLI replaces it atomically after the complete batch passes validation. If any source fails, the command exits with an error and keeps the previous preview.
+
+| Source | What to review |
+|---|---|
+| [OpenRouter models](https://openrouter.ai/api/v1/models) | Inspect the review list first. Every listed price must be zero. Conditional rates, negative sentinels and per-request charges are excluded. Separate routing aliases from individual models. |
+| [Hugging Face Hub](https://huggingface.co/api/models?sort=downloads&direction=-1&limit=100) | The sample covers the top 100 by downloads. Match exact Hub IDs only. Outside-sample means no evidence in this sample. Keep license tags separate from commercial permissions. |
+| [GitHub repositories](../data/repos.json) | Fetch each mapped repository once. A changed owner or name requires review. Withhold its stars, license and activity until the mapping is corrected. |
+
+Each source row stores its URL, observation time and ingestion time. The observation time records when FreeRank fetched the response. Provider modification dates remain separate. Review pricing, allowance, commercial terms and canonical identity before assigning catalog IDs. The preview is deliberately separate from the scoring input and the public catalog.
+
+## Daily preview checkpoint
+
+The [first review](22-catalog-review.md) identified nine draft candidates and five exclusions. The local preview passed. The GitHub Actions schedule is prepared. Count successful daily runs only after the workflow is active. Neon remains empty.

@@ -33,7 +33,8 @@ pnpm db:generate      # drizzle-kit generate
 pnpm db:migrate       # apply migrations
 pnpm db:studio        # drizzle studio
 pnpm db:seed          # seed fixtures
-pnpm ingest           # run data ingestion (needs API keys)
+pnpm catalog:review   # refresh the read-only model and terms review
+pnpm ingest           # validate public provider feeds locally (read-only)
 pnpm score            # recompute Free Score
 pnpm gen:feature <n>  # scaffold a new feature slice
 ```
