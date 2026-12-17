@@ -13,3 +13,21 @@ test("development review separates tool plans from model candidates", async ({ p
   await expect(entries.filter({ hasText: "Flint 1.1" })).toContainText("recursive/flint-v1.1:free");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("editorial decisions persist locally and only approved models export", async ({ page }) => {
+  await page.goto("/preview");
+  const review = page.getByLabel("Review Flint 1.1", { exact: true });
+  await review.selectOption("Held");
+  await expect(page.getByText(/1 held/)).toBeVisible();
+  await page.reload();
+  await expect(review).toHaveValue("Held");
+  await review.selectOption("Approved");
+  const download = page.getByRole("link", { name: /Export approved models/ });
+  await expect(download).toBeVisible();
+  const href = await download.getAttribute("href");
+  expect(JSON.parse(decodeURIComponent(href?.split(",")[1] ?? ""))).toEqual([
+    expect.objectContaining({ slug: "flint-1-1" }),
+  ]);
+  await review.selectOption("Pending");
+  await expect(download).toHaveCount(0);
+});

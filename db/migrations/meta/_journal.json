@@ -15,6 +15,13 @@
       "when": 1797539605807,
       "tag": "0001_tranquil_loki",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797540904878,
+      "tag": "0002_lucky_absorbing_man",
+      "breakpoints": true
     }
   ]
 }

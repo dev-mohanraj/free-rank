@@ -5,7 +5,11 @@ import { getRepository } from "@/lib/repo/factory";
 import { dbRepository } from "./repository";
 import { inspectDatabase } from "./check";
 import { getDatabase } from "./client";
-import { clicks, entities } from "./schema";
+import { randomUUID } from "node:crypto";
+import { appendDecision, reviewHistory } from "./editorial";
+import { user } from "./admin-schema";
+import { saveRankings } from "./history";
+import { clicks, entities, catalogDaily, metricsDaily } from "./schema";
 
 // This suite writes a click, and must only run on a dedicated fixture database.
 const enabled = process.env.RUN_DB_TESTS === "true";
@@ -64,7 +68,8 @@ describe.runIf(enabled)("PostgreSQL fixture contract", () => {
 
   it("returns typed snapshots and avoids movement without a comparable day", async () => {
     const latest = await repo.getLatestMetrics(first.id);
-    expect(latest).toEqual(seed.metricsDaily.find(row => row.entityId === first.id));
+    expect(latest).toEqual({ ...seed.metricsDaily.find(row => row.entityId === first.id),
+      source: "FreeRank demo fixtures", sourceUrl: "file:///data/seed/metrics-daily.json" });
     expect(await repo.getMetricsDaily(first.id)).toHaveLength(1);
     expect(await repo.getMovement(first.id, "7d")).toBeNull();
     expect(await repo.getAttribution(first.id, "1d")).toEqual(latest?.attribution);
@@ -86,5 +91,50 @@ describe.runIf(enabled)("PostgreSQL fixture contract", () => {
     await repo.recordClick(click);
     const records = await getDatabase().select().from(clicks).where(eq(clicks.offerId, offer.id));
     expect(records).toContainEqual({ ...click, id: expect.any(String), createdAt: expect.any(Date) });
+  });
+
+  it("records full daily rankings atomically and rejects conflicting retries", async () => {
+    const instant = "2026-12-10T12:00:00Z";
+    const input = seed.entities.filter(row => row.isPublished).map(({ id, name, providerId, categoryId, downloads }) => ({
+      id, name, providerId, categoryId,
+      signals: { downloads: { value: downloads, source: "test", sourceUrl: "https://example.org", asOf: instant, ingestedAt: instant } },
+    }));
+    await expect(getDatabase().transaction(async tx => {
+      const now = new Date(instant);
+      await expect(saveRankings(tx, input.slice(1), now)).rejects.toThrow("full published");
+      expect(await saveRankings(tx, input, now)).toBe(input.length);
+      expect(await saveRankings(tx, input, now)).toBe(0);
+      const changed = structuredClone(input);
+      changed[0].signals.downloads.value++;
+      await expect(saveRankings(tx, changed, now)).rejects.toThrow("Conflicting");
+      expect(await saveRankings(tx, changed, new Date("2026-12-11T12:00:00Z"))).toBe(input.length);
+      const date = new Date("2026-12-10");
+      const metrics = await tx.select().from(metricsDaily).where(eq(metricsDaily.date, date));
+      expect(metrics).toHaveLength(input.length);
+      expect(new Set(metrics.map(row => row.rank)).size).toBe(input.length);
+      expect(metrics[0].inputs).toMatchObject({ signals: { downloads: { source: "test" } } });
+      const [snapshot] = await tx.select().from(catalogDaily).where(eq(catalogDaily.date, date));
+      expect(snapshot).toMatchObject({ added: 0, removed: 0, published: input.length });
+      throw new Error("Rollback history test");
+    })).rejects.toThrow("Rollback history test");
+  });
+
+  it("preserves both decisions and rejects stale editorial changes", async () => {
+    await expect(getDatabase().transaction(async tx => {
+      const actorId = randomUUID();
+      const email = actorId + "@example.test";
+      await tx.insert(user).values({ id: actorId, email, name: "Test editor", emailVerified: true });
+      const identity = randomUUID();
+      const entry = { identity, actorId, name: "Demo model", previousId: 0, decision: "Held" as const };
+      expect(await appendDecision(entry, tx)).toBe(true);
+      const held = (await reviewHistory([identity], tx)).latest.get(identity);
+      if (!held) throw new Error("Missing decision");
+      expect(await appendDecision({ ...entry, decision: "Approved" }, tx)).toBe(false);
+      expect(await appendDecision({ ...entry, decision: "Approved", previousId: held.id }, tx)).toBe(true);
+      const history = await reviewHistory([identity], tx);
+      expect(history.latest.get(identity)?.decision).toBe("Approved");
+      expect(history.recent.filter(row => row.email === email).map(row => row.event.decision)).toEqual(["Approved", "Held"]);
+      throw new Error("Rollback editorial test");
+    })).rejects.toThrow("Rollback editorial test");
   });
 });

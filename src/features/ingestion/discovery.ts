@@ -56,3 +56,23 @@ export async function discover(fetchSource = read) {
     library: { ...library.evidence, families },
   });
 }
+
+// Similar identifiers are review hints only. Preserve version and parameter counts.
+export function duplicateHints(data: z.infer<typeof discoverySchema>, reviewed: string[]) {
+  const key = (value: string) => value.split("/").at(-1)?.toLowerCase()
+    .replace(/:free$/, "").replace(/[ _-]/g, "") ?? "";
+  const groups = new Map<string, Set<string>>();
+  function add(id: string, label: string) {
+    const group = groups.get(key(id)) ?? new Set<string>();
+    group.add(label);
+    groups.set(key(id), group);
+  }
+  for (const row of data.providers.routes) add(row.id, row.providerId + "/" + row.id);
+  for (const name of data.library.families) add(name, "ollama.com/library/" + name);
+  for (const route of reviewed) add(route, "Reviewed · " + route);
+  const hints = new Map<string, string[]>();
+  for (const group of groups.values()) {
+    if (group.size > 1) for (const label of group) hints.set(label, [...group].filter(item => item !== label));
+  }
+  return hints;
+}

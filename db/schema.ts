@@ -270,3 +270,5 @@ export type ComparisonPage = typeof comparisonPages.$inferSelect;
 export type Offer = typeof offers.$inferSelect;
 export type Click = typeof clicks.$inferSelect;
 export type CatalogDaily = typeof catalogDaily.$inferSelect;
+
+export * from "./admin-schema";

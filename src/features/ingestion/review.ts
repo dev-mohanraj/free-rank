@@ -74,3 +74,16 @@ export async function reviewCatalog(listings: Listing[], fetchSource = read) {
 }
 
 export type ReviewBatch = Awaited<ReturnType<typeof reviewCatalog>>;
+
+export function approvedDrafts(batch: ReviewBatch, input: unknown): ReviewBatch {
+  const approvals = manifest.parse(input);
+  const drafts = approvals.map(model => {
+    const draft = batch.drafts.find(candidate => candidate.slug === model.slug);
+    if (!draft || draft.route !== model.route || draft.name !== model.name ||
+      draft.hubId !== model.hubId || draft.license !== model.license) {
+      throw new Error("Approval differs from current reviewed identity");
+    }
+    return draft;
+  });
+  return { ...batch, drafts };
+}

@@ -65,3 +65,7 @@ Each source row stores its URL, observation time and ingestion time. The observa
 ## Daily preview checkpoint
 
 The [first review](22-catalog-review.md) identified nine draft candidates and five exclusions. The local preview passed. The GitHub Actions schedule is prepared. Count successful daily runs only after the workflow is active. Neon remains empty.
+
+## Phase 2A development checkpoint
+
+The [private editorial desk](23-admin.md) adds Google sign-in, administrator and viewer access, shared decisions and audit history. Activation requires OAuth credentials and an authorized database migration. The public catalog stays unchanged.

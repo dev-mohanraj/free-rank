@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { discover } from "./discovery";
+import { discover, duplicateHints } from "./discovery";
 
 const free = { input: 0, output: 0 };
 const html = '<a href="/library/demo">Demo</a><a href="/library/demo">Duplicate</a>';
@@ -29,4 +29,11 @@ it("rejects a malformed model even when another route qualifies", async () => {
 it("rejects a changed library page or an unsafe family identifier", async () => {
   await expect(discover(feeds([free], "<html>Unavailable</html>"))).rejects.toThrow();
   await expect(discover(feeds([free], html + '<a href="/library/../bad">'))).rejects.toThrow();
+});
+
+it("flags cross-provider candidates without collapsing versions", async () => {
+  const data = await discover(feeds([free]));
+  const hints = duplicateHints(data, ["vendor/DE-MO:free", "vendor/demo-2:free"]);
+  expect(hints.get("ollama.com/library/demo")).toEqual(["Reviewed · vendor/DE-MO:free"]);
+  expect(hints.has("Reviewed · vendor/demo-2:free")).toBe(false);
 });

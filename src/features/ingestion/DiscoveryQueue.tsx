@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import Link from "next/link";
-import { discoverySchema } from "./discovery";
+import models from "@/data/reviewed-models.json";
+import { discoverySchema, duplicateHints } from "./discovery";
 
 const number = new Intl.NumberFormat("en");
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
@@ -21,14 +22,16 @@ export async function DiscoveryQueue({ params }: { params: Record<string, string
   }
   const { providers, library } = data;
   const q = typeof params.q === "string" ? params.q.trim() : "";
+  const hints = duplicateHints(data, models.map(model => model.route));
+  const duplicates = params.duplicates === "1";
   const rows = [
-    ...providers.routes.map(row => ({ name: row.name, detail: row.provider + " · " + row.providerId + "/" + row.id, source: providers.source })),
-    ...library.families.map(name => ({ name, detail: "ollama.com/library/" + name, source: library.source })),
-  ].filter(row => [row.name, row.detail, row.source].some(text => text.toLowerCase().includes(q.toLowerCase())));
+    ...providers.routes.map(row => ({ key: row.providerId + "/" + row.id, name: row.name, detail: row.provider + " · " + row.providerId + "/" + row.id, source: providers.source })),
+    ...library.families.map(name => ({ key: "ollama.com/library/" + name, name, detail: "ollama.com/library/" + name, source: library.source })),
+  ].filter(row => !duplicates || hints.has(row.key)).filter(row => [row.name, row.detail, row.source].some(text => text.toLowerCase().includes(q.toLowerCase())));
   const size = 20;
   const last = Math.max(1, Math.ceil(rows.length / size));
   const current = Math.min(last, Math.max(1, Math.floor(Number(params.page)) || 1));
-  const href = (page: number) => "/preview?" + new URLSearchParams({ q, page: String(page) }) + "#discovery";
+  const href = (page: number) => "/preview?" + new URLSearchParams({ q, duplicates: duplicates ? "1" : "0", page: String(page) }) + "#discovery";
   return (
     <section id="discovery" className="mt-12 scroll-mt-24 border-t border-border-1 pt-8">
       <h2 className="text-2xl font-bold">Discovery queue</h2>
@@ -42,7 +45,8 @@ export async function DiscoveryQueue({ params }: { params: Record<string, string
           </div>
         ))}
       </div>
-      <form action="/preview#discovery" className="flex gap-3">
+      <form action="/preview#discovery" className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-2"><input type="checkbox" name="duplicates" value="1" defaultChecked={duplicates} />Possible duplicates only</label>
         <input className="min-w-0 flex-1 rounded-lg border border-border-1 bg-surface-1 p-3" type="search" aria-label="Search discovery queue" placeholder="Model, provider or source" name="q" defaultValue={q} />
         <button className="text-accent">Search</button>
       </form>
@@ -52,6 +56,10 @@ export async function DiscoveryQueue({ params }: { params: Record<string, string
           <li key={row.source + row.detail} className="break-words py-3">
             <strong>{row.name}</strong> · {row.source}
             <p className="break-all font-mono text-sm text-text-1">{row.detail}</p>
+            {hints.has(row.key) && <details className="mt-2 text-sm text-warning">
+              <summary>Possible duplicate · compare identities</summary>
+              {hints.get(row.key)?.map(match => <p className="break-all" key={match}>{match}</p>)}
+            </details>}
           </li>
         ))}
       </ul>

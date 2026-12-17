@@ -48,6 +48,8 @@ export const entitySchema = z.object({
 });
 
 export const metricsDailySchema = z.object({
+  source: z.string().min(1).optional(),
+  sourceUrl: z.string().url().optional(),
   id: z.string().uuid(),
   entityId: z.string().uuid(),
   date: z.coerce.date(),

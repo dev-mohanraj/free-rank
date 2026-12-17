@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import models from "@/data/reviewed-models.json";
-import { reviewCatalog, verifyLimits } from "./review";
+import { approvedDrafts, reviewCatalog, verifyLimits } from "./review";
 import type { read } from "./service";
 
 const policy = "Free models are capped at 20 requests per minute and 50 per day, rising to 1,000 per day once your account has bought at least $10 of credits. Failed attempts count toward that daily cap, and a negative balance blocks free models.";
@@ -43,4 +43,12 @@ describe("catalog review", () => {
     await expect(reviewCatalog(listings.map(row => ({ ...row, pricing: { ...row.pricing, request: "1" } })), mockRead())).rejects.toThrow("pricing");
     await expect(reviewCatalog(listings, mockRead(true))).rejects.toThrow("license");
   });
+});
+
+it("only accepts distinct, currently reviewed model identities", async () => {
+  const batch = await reviewCatalog(listings, mockRead());
+  expect(approvedDrafts(batch, [models[0]]).drafts).toEqual([batch.drafts[0]]);
+  expect(() => approvedDrafts(batch, [models[0], models[0]])).toThrow();
+  expect(() => approvedDrafts(batch, [{ ...models[0], name: "changed" }])).toThrow();
+  expect(() => approvedDrafts(batch, [])).toThrow();
 });
