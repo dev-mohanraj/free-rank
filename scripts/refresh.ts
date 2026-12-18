@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { createDatabase } from "../db/client";
 import { startRun, finishRun, publishedRows, latestFeed } from "../db/refresh";
 import { collect, dailyInputs } from "../src/features/ingestion/daily";
-import { pricingSchema, pricingSnapshot } from "../src/features/ingestion/pricing";
+import { savedPricing, pricingSnapshot } from "../src/features/ingestion/pricing";
 import { runSummary, type Summary } from "../lib/refresh";
 
 async function save(name: string, value: unknown) {
@@ -24,7 +24,7 @@ async function refresh() {
   let summary: Summary = { sources: {}, alerts: [], missing: [], unranked: [], ranked: 0 };
   try {
     if (db) id = await startRun(db, startedAt);
-    const previous = db ? pricingSchema.safeParse(await latestFeed("pricing", db)).data : await pricingSnapshot();
+    const previous = db ? savedPricing.safeParse(await latestFeed("pricing", db)).data : await pricingSnapshot();
     const feeds = await collect(previous);
     summary = feeds.summary;
     const { discovery, pricing, review, github } = feeds;

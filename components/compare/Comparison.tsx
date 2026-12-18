@@ -1,3 +1,4 @@
+import { ScoreSummary } from "@/components/catalog/ScoreSummary";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,11 +37,14 @@ export async function ComparisonBuilder({ initial, message, scenario }: { scenar
 
   return (
     <main className="site-container space-y-8 py-10">
-      <h1 className="text-4xl font-bold">Compare models and tools</h1>
-      <p>Pick two contenders. Check where they run and which terms apply.</p>
+      <header className="space-y-3">
+        <p className="eyebrow">Side by side</p>
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Compare models and tools</h1>
+        <p className="text-text-1">Pick two contenders. Check where they run and which terms apply.</p>
+      </header>
       {message && <p role="alert">{message}</p>}
       {entries.length < 2 ? <p>We need two published entries to compare.</p> : (
-        <form action="/compare/result" method="get" className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
+        <form action="/compare/result" method="get" className="grid items-end gap-4 rounded-2xl border border-border-1 bg-surface-1 p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
           {["a", "b"].map((key) => (
             <label key={key} className="grid min-w-0 gap-2">
               {key === "a" ? "First choice" : "Second choice"}
@@ -79,10 +83,11 @@ export async function ComparisonResult({ selection }: { selection: { a?: QueryVa
 
 export async function ComparisonTable({ pair }: { pair: Pair }) {
   const repo = getRepository();
-  const [providers, categories, benchmarks] = await Promise.all([
+  const [providers, categories, benchmarks, standings] = await Promise.all([
     repo.getProviders(),
     repo.getCategories(),
     Promise.all(pair.map((entry) => repo.getBenchmarks(entry.id))),
+    repo.getStandings(),
   ]);
   const evidence = benchmarks.map((rows) => rows.filter((row) => row.sourceUrl));
   const names = [...new Set(evidence.flat().map((row) => row.name))];
@@ -105,7 +110,14 @@ export async function ComparisonTable({ pair }: { pair: Pair }) {
       <Link href="/compare" className="text-accent">← Compare another pair</Link>
       <h1 className="break-words text-3xl font-bold">{pair[0].name} vs {pair[1].name}</h1>
       {isDemoMode && <p>Demo catalog · Figures are illustrative.</p>}
-      <table className="w-full table-fixed text-left text-sm">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {pair.map(entry => <article key={entry.id} className="min-w-0 space-y-3 rounded-2xl border border-border-1 bg-surface-1 p-5">
+          <h2 className="text-xl font-semibold wrap-anywhere"><Link href={"/models/" + entry.slug}>{entry.name} ↗</Link></h2>
+          <p className="text-sm text-text-1 wrap-anywhere">{entry.shortDescription}</p>
+          {!isDemoMode && <ScoreSummary row={standings.get(entry.id)} />}
+        </article>)}
+      </div>
+      <table className="w-full table-fixed text-left text-sm [&_th]:wrap-anywhere [&_td]:wrap-anywhere">
         <caption className="pb-4 text-left">Access and evidence</caption>
         <thead><tr>
           <th scope="col">Feature</th>

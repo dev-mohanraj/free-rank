@@ -1,3 +1,5 @@
+import { ScoreSummary } from "@/components/catalog/ScoreSummary";
+import { movement } from "@/lib/rankings";
 import { isDemoMode } from "@/lib/env";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -19,6 +21,7 @@ export async function EntityDetails({ entity, repo }: { entity: Entity; repo: Re
   const alternatives = entries.filter(e => e.id !== entity.id &&
     (e.categoryId === entity.categoryId || e.additionalCategoryIds?.includes(entity.categoryId)));
   const snapshots = history.filter(row => isDemoMode || (row.source && row.sourceUrl));
+  const latest = snapshots[0];
   const evidence = benchmarks.filter(b => b.sourceUrl);
   const facts = [
     ["Provider", provider?.name],
@@ -39,18 +42,26 @@ export async function EntityDetails({ entity, repo }: { entity: Entity; repo: Re
           <Link href="/categories">Categories</Link>
           {category && <Link href={`/categories/${category.slug}`}>{category.name}</Link>}
         </nav>
-        <header className="page-intro">
+        <div className="grid items-center gap-6 rounded-2xl border border-border-1 bg-surface-1 p-5 sm:p-7 lg:grid-cols-[2fr_1fr]">
+        <header className="min-w-0 space-y-3">
           <p className="eyebrow">AI {entity.kind}</p>
-          <h1 className="break-words">{entity.name}</h1>
+          <h1 className="wrap-anywhere text-3xl font-bold tracking-tight sm:text-5xl">{entity.name}</h1>
           <p className="break-words">{entity.description}</p>
           {(entity.pricingUrl || entity.docsUrl) && <p className="break-all text-sm text-text-1">Source · {entity.pricingUrl || entity.docsUrl}</p>}
           <Link className="site-nav-cta mt-4" href={`/compare?q=${entity.slug}`}>Compare {entity.name}</Link>
         </header>
+        <aside className="space-y-3 rounded-xl border border-border-1 bg-surface-0 p-4">
+          <p className="eyebrow">{isDemoMode ? "Demo snapshot" : "Latest observation"}</p>
+          <ScoreSummary row={latest && { ...latest, source: isDemoMode ? "Demo fixtures" : latest.source,
+            movement: movement(latest, snapshots[1]) }} />
+          <Link className="text-sm font-semibold" href="/leaderboard">See all rankings →</Link>
+        </aside>
+        </div>
         <section className="content-section">
           <h2>Before you switch</h2>
-          <dl className="my-4 divide-y divide-border-0">
+          <dl className="my-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {facts.map(([key, value]) => (
-              <div key={key} className="flex flex-wrap justify-between gap-2 py-3">
+              <div key={key} className="space-y-1 rounded-xl border border-border-0 bg-surface-1 p-4 wrap-anywhere">
                 <dt className="text-text-1">{key}</dt><dd>{value ?? "Unverified"}</dd>
               </div>
             ))}
@@ -93,8 +104,8 @@ export async function EntityDetails({ entity, repo }: { entity: Entity; repo: Re
         {alternatives.length > 0 && (
           <section className="content-section">
             <h2>Also in {category?.name ?? "this category"}</h2>
-            <ul className="mt-4 space-y-3">
-              {alternatives.map(e => <li key={e.id}><Link className="text-accent underline" href={`/models/${e.slug}`}>{e.name}</Link></li>)}
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {alternatives.map(e => <li key={e.id}><Link className="block rounded-xl border border-border-1 p-4 font-semibold hover:border-accent" href={`/models/${e.slug}`}>{e.name}</Link></li>)}
             </ul>
           </section>
         )}

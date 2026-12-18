@@ -61,7 +61,7 @@ export const metricsDailySchema = z.object({
   downloads: z.number().int().nonnegative().optional(),
   globalUsage: z.number().int().nonnegative().optional(),
   starRating: z.number().min(0).max(5).step(0.5).optional(),
-  attribution: z.record(z.number()).optional(),
+  attribution: z.record(z.string(), z.number()).optional(),
   createdAt: z.coerce.date(),
 });
 
@@ -82,7 +82,7 @@ export const paidTierSchema = z.object({
   priceMonthly: z.number().nonnegative().optional(),
   priceYearly: z.number().nonnegative().optional(),
   currency: z.string().length(3).default("USD"),
-  limits: z.record(z.unknown()).default({}),
+  limits: z.record(z.string(), z.unknown()).default({}),
   features: z.array(z.string()).default([]),
   isActive: z.boolean().default(true),
   createdAt: z.coerce.date(),

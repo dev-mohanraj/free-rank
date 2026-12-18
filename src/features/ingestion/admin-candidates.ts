@@ -8,7 +8,12 @@ function identity(value: unknown) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
-const vendors: Record<string, [string, string, string, "developer" | "chat"]> = {
+const vendors: Record<string, [string, string, string, Candidate["category"]]> = {
+  ElevenLabs: ["elevenlabs", "elevenlabs", "ElevenLabs", "audio"],
+  Tavily: ["tavily", "tavily", "Tavily", "search"],
+  Firecrawl: ["firecrawl", "firecrawl", "Firecrawl", "developer"],
+  Descript: ["descript", "descript", "Descript", "video"],
+  Grammarly: ["grammarly", "grammarly", "Grammarly", "writing"],
   Claude: ["claude", "anthropic", "Anthropic", "chat"],
   Grok: ["grok", "xai", "xAI", "chat"],
   Cursor: ["cursor", "cursor", "Cursor", "developer"],

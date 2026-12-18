@@ -1,4 +1,4 @@
-import { movementText } from "@/lib/rankings";
+import { ScoreSummary } from "./ScoreSummary";
 import { isDemoMode } from "@/lib/env";
 import Link from "next/link";
 import { getRepository } from "@/lib/repo/factory";
@@ -51,7 +51,7 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
         <p className="text-text-1">{category?.description ?? (ranked ? "Daily rankings · Target refresh 12:00 UTC · Movement compares consecutive days." : "Browse by name while we verify the data behind Free Score.")}</p>
       </header>
       <form key={JSON.stringify(filters)} action={path} method="get" role="search"
-        className={`grid items-end gap-3 text-sm text-text-1 sm:grid-cols-2 [&>label]:grid [&>label]:gap-1.5 ${category ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+        className={`grid items-end gap-3 rounded-2xl border border-border-1 bg-surface-1 p-4 text-sm text-text-1 sm:grid-cols-2 [&>label]:grid [&>label]:gap-1.5 ${category ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
         <label className={category ? "" : "sm:col-span-2"}>Search
           <input type="search" className={field} name="q" defaultValue={filters.q} placeholder="Task, subscription or AI model" />
         </label>
@@ -98,16 +98,16 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
         {!rows.length && <p className="py-6">No matches yet. <Link href={path} className="text-accent underline">Clear filters</Link></p>}
         <ul>
           {rows.map(({entity, source}) => (
-            <li key={entity.id} className="grid items-center gap-3 border-b border-border-0 py-5 sm:grid-cols-3">
-              <div>
+            <li key={entity.id} className="grid items-center gap-4 border-b border-border-0 py-5 sm:grid-cols-[1fr_1fr_auto] sm:gap-8">
+              <div className="min-w-0 wrap-anywhere">
                 <Link href={"/models/" + entity.slug} className="text-lg font-semibold hover:underline">{entity.name}</Link>
-                {ranked && <RankLabel row={standings.get(entity.id)} />}
-              </div>
-              <p className="text-sm text-text-1">
+                <p className="mt-1 text-sm text-text-1">
                 {entity.kind === "model" ? "Model" : "Tool"}
                 {source && <> · {source.name} · {access[source.hostingType]}</>}
-              </p>
-              <Link href={"/compare?q=" + entity.slug} className="text-accent hover:underline sm:justify-self-end"
+                </p>
+              </div>
+              {ranked ? <ScoreSummary row={standings.get(entity.id)} /> : <span aria-hidden="true" className="hidden sm:block"/>}
+              <Link href={"/compare?q=" + entity.slug} className="button button-secondary sm:justify-self-end"
                 aria-label={"Compare " + entity.name}>Compare →</Link>
             </li>
           ))}
@@ -115,16 +115,4 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
       </section>
     </main>
   );
-}
-
-const number = new Intl.NumberFormat("en");
-const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
-
-function RankLabel({ row }: { row?: import("@/lib/rankings").Standing }) {
-  if (!row?.source) return <p className="text-sm text-text-1">Awaiting first ranking</p>;
-  return <div className="mt-1 text-sm">
-    <strong>#{number.format(row.rank)} · Free Score {number.format(row.freeScore)}</strong>{" "}
-    <span className={typeof row.movement === "number" && row.movement < 0 ? "text-warning" : "text-accent"}>{movementText(row.movement)}</span>
-    <p className="text-xs text-text-1">{row.source} · {date.format(row.date)} UTC</p>
-  </div>;
 }

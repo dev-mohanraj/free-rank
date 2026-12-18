@@ -9,7 +9,7 @@ const price = z.string().regex(/^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/)
 export const pricingSchema = z.object({
   prompt: price,
   completion: price,
-  overrides: z.array(z.record(z.unknown())).optional(),
+  overrides: z.array(z.record(z.string(), z.unknown())).optional(),
 }).catchall(price);
 
 export const openRouterSchema = z.object({

@@ -3,8 +3,7 @@ import { Decision, EditorialSummary } from "./Editorial";
 import models from "@/data/reviewed-models.json";
 import { manifest } from "./review";
 
-const checked = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" })
-  .format(new Date(plans.checked));
+const checked = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
 const grid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
 const card = "min-w-0 rounded-xl border border-border-1 bg-surface-1 p-5";
 
@@ -21,7 +20,7 @@ export async function CatalogPreview({ children }: { children: React.ReactNode }
       <EditorialSummary identities={[...planKeys, ...modelKeys]} modelKeys={modelKeys} />
       <a className="mt-4 inline-block text-accent" href="#discovery">Browse discovery queue ↓</a>
       <h2 className="mt-10 text-2xl font-bold">Apps and developer services</h2>
-      <p className="mb-5 mt-2 text-text-1">Pricing pages reviewed {checked} UTC. Signup and usage haven’t been tested.</p>
+      <p className="mb-5 mt-2 text-text-1">Pricing pages reviewed individually. Signup and usage haven’t been tested.</p>
       <ul className={grid}>
         {plans.items.map((plan, i) => (
           <li key={plan.name} className={card}>
@@ -29,6 +28,7 @@ export async function CatalogPreview({ children }: { children: React.ReactNode }
             <h3 className="my-2 text-xl font-bold">{plan.name}</h3>
             <p>{plan.detail}</p>
             <p className="mt-4 break-all font-mono text-xs text-text-1">{plan.source.slice(8)}</p>
+            <p className="text-xs text-text-1">Reviewed {checked.format(new Date(plan.checked ?? plans.checked))} UTC</p>
             {pricing[i] ? <details className="mt-3 text-sm">
               <summary className={pricing[i].status === "Matches baseline" ? "text-accent" : "text-warning"}>
                 {pricing[i].status}

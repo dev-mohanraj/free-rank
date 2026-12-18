@@ -4,7 +4,7 @@ const emails = z.string().transform(value => value.split(",").map(s => s.trim().
   .pipe(z.array(z.string().email()));
 const config = z.object({
   ADMIN_EMAILS: emails.refine(list => list.length > 0),
-  ADMIN_VIEWER_EMAILS: emails.default(""),
+  ADMIN_VIEWER_EMAILS: emails.default([]),
   GOOGLE_CLIENT_ID: z.string().trim().min(1),
   GOOGLE_CLIENT_SECRET: z.string().trim().min(1),
   BETTER_AUTH_SECRET: z.string().trim().min(32),

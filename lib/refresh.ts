@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const runSummary = z.object({
-  sources: z.record(z.enum(["ok", "failed", "warning", "skipped"])),
+  sources: z.record(z.string(), z.enum(["ok", "failed", "warning", "skipped"])),
   alerts: z.array(z.string()),
   ranked: z.number().int().nonnegative(),
   missing: z.array(z.string()),
