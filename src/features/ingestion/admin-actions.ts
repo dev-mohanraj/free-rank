@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { changeCatalog, EditorialConflict } from "@/db/publication";
 import { changeSchema } from "@/lib/publication";
-import { adminAuth, currentAdmin } from "./admin-auth";
+import { recordSecurityEvent, revokeAccess } from "@/db/admin-security";
+import { requiresRecentSignIn, revokeSchema } from "@/lib/admin";
+import { adminAuth, currentAdmin, securityEnabled } from "./admin-auth";
 import { findLead } from "./leads";
 import { candidates } from "./admin-candidates";
 
@@ -21,14 +23,30 @@ export async function signIn() {
 
 export async function signOut() {
   const auth = adminAuth();
+  const actor = securityEnabled && await currentAdmin();
   if (auth) await auth.api.signOut({ headers: await headers() });
+  if (actor) await recordSecurityEvent(actor.id, "Signed out");
   redirect("/admin");
+}
+
+export async function revoke(form: FormData) {
+  const actor = await currentAdmin();
+  if (!securityEnabled || actor?.role !== "admin") redirect("/admin?error=access");
+  if (!actor.fresh) redirect("/admin?view=settings&error=reauth");
+  const request = revokeSchema.safeParse(Object.fromEntries(form));
+  if (!request.success) redirect("/admin?view=settings&error=invalid");
+  const ok = await revokeAccess(actor.id, actor.sessionId, request.data.kind, request.data.id);
+  redirect(ok ? "/admin?view=settings&saved=Access+revoked" : "/admin?view=settings&error=invalid");
 }
 
 export async function manage(form: FormData) {
   const actor = await currentAdmin();
   if (actor?.role !== "admin") redirect("/admin?error=access");
   const action = form.get("action");
+  if (securityEnabled && requiresRecentSignIn(action) && !actor.fresh) {
+    await recordSecurityEvent(actor.id, "Recent sign-in required");
+    redirect("/admin?view=settings&error=reauth");
+  }
   const selections = form.getAll("selection").map(value => {
     const [identity, revision] = String(value).split(":");
     return { identity, previousId: Number(revision) };

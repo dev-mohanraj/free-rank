@@ -7,7 +7,9 @@ import { sections } from "@/lib/publication";
 import { EntryEditor, EntryControls, button, primary, field, revision } from "./EntryEditor";
 import { findLead } from "./leads";
 import { DiscoveryQueue } from "./DiscoveryQueue";
-import { currentAdmin } from "./admin-auth";
+import { SecuritySettings } from "./SecuritySettings";
+import { PasskeyButton } from "./PasskeyButton";
+import { currentAdmin, securityEnabled } from "./admin-auth";
 import { candidates } from "./admin-candidates";
 import { manage, signIn, signOut } from "./admin-actions";
 
@@ -18,7 +20,7 @@ const HistoryCharts = dynamic(() => import("@/components/details/HistoryCharts")
 const views = {
   monitor: "Refresh status",
   queue: "Review queue", all: "All listings", tool: "Tools", model: "Models", published: "Published", archive: "Archive",
-  discovery: "Discovery", pricing: "Pricing monitor", categories: "Categories", history: "Ranking history", audit: "Audit log", settings: "Settings",
+  discovery: "Discovery", pricing: "Pricing monitor", categories: "Categories", history: "Ranking history", audit: "Audit log", settings: "Security",
 };
 const groups = [
   { title: "Catalog", keys: ["queue", "all", "tool", "model", "published", "archive"] },
@@ -45,6 +47,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
       <h2>Sign in to review submissions</h2>
       <p className="my-3 text-text-1">Use a verified Google account on the FreeRank team list.</p>
       {error && <p role="alert" className="mb-4 text-warning">Sign-in failed or access was denied. Check your account and try again.</p>}
+      {securityEnabled && <PasskeyButton />}
       <form action={signIn}><button className={primary}>Continue with Google</button></form>
     </section>
   );
@@ -95,7 +98,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
         </div>
       </aside>
       <div id="queue" className="min-w-0 scroll-mt-24 space-y-5">
-        {error ? <p role="alert" className="text-warning">{error === "expired" ? "The discovery snapshot changed. Reopen the listing to review its latest evidence." : error === "conflict" ?
+        {error ? <p role="alert" className="text-warning">{error === "reauth" ? "No changes saved. Sign in again and retry." : error === "expired" ? "The discovery snapshot changed. Reopen the listing to review its latest evidence." : error === "conflict" ?
           "Listing changed or conflicts with an existing entry. Check the current state and provider before retrying." :
           "No changes saved. Check permissions, selection and required fields."}</p> :
           read("saved") && <p role="status" className="text-accent">Changes saved · {read("saved")}</p>}
@@ -115,6 +118,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
             <EntryEditor key={lead?.id ?? selected?.slug ?? "new"} item={view === "edit" ? selected : undefined} lead={lead} /> :
           <p>Only administrators can edit unpublished, active drafts.</p> :
         view === "discovery" ? <DiscoveryQueue params={params} entries={entries} admin canDraft={editor} /> :
+        view === "settings" && securityEnabled && editor ? <SecuritySettings actor={actor} /> :
         view === "settings" ? <section className="space-y-3">
           <h2 className="text-xl font-semibold">Access settings</h2>
           <p>Google sign-in · {editor ? "Administrator" : "Read only"}</p>

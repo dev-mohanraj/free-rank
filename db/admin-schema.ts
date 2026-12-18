@@ -56,3 +56,25 @@ export const editorialEvents = pgTable("editorial_events", {
   previousId: integer("previous_id").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 }, t => [uniqueIndex("editorial_single_successor").on(t.identity, t.previousId)]);
+
+export const passkey = pgTable("admin_passkeys", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  name: text("name"),
+  publicKey: text("public_key").notNull(),
+  credentialID: text("credential_id").notNull().unique(),
+  counter: integer("counter").notNull(),
+  deviceType: text("device_type").notNull(),
+  backedUp: boolean("backed_up").notNull(),
+  transports: text("transports"),
+  aaguid: text("aaguid"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, t => [index("admin_passkey_user").on(t.userId)]);
+
+export const securityEvents = pgTable("admin_security_events", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  event: text("event", { enum: ["Google sign-in", "Passkey sign-in", "Passkey added", "Passkey removed",
+    "Session revoked", "Signed out", "Recent sign-in required"] }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, t => [index("admin_security_history").on(t.userId, t.createdAt)]);
