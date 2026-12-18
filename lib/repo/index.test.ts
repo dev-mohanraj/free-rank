@@ -179,10 +179,17 @@ describe("Mock Repository", () => {
         mockRepository.recordClick({
           offerId: openrouterOffer.id,
           country: "US",
-          referrer: "https://example.com",
-          userAgent: "test-agent",
         })
       ).resolves.not.toThrow();
     });
+  });
+});
+
+describe("request-scoped mock scenarios", () => {
+  it("keeps empty and failed requests isolated from the normal catalog", async () => {
+    const { getRepository } = await import("./factory");
+    await expect(getRepository("empty").getPublishedEntities()).resolves.toEqual([]);
+    await expect(getRepository("error").getCategories()).rejects.toThrow("Simulated catalog error");
+    expect((await getRepository().getCategories()).length).toBeGreaterThan(0);
   });
 });

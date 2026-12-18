@@ -1,0 +1,76 @@
+{
+  "checked": "2026-12-17",
+  "items": [
+    {
+      "name": "Claude",
+      "access": "Free app plan",
+      "detail": "Chat with Claude within usage limits.",
+      "source": "https://claude.com/pricing"
+    },
+    {
+      "name": "Grok",
+      "access": "Free app plan",
+      "detail": "Limited chat and Grok Build agent requests.",
+      "source": "https://grok.com/pricing"
+    },
+    {
+      "name": "Cursor",
+      "access": "Needs verification",
+      "detail": "The pricing page redirected to Grok. Check editor access separately.",
+      "source": "https://cursor.com/pricing"
+    },
+    {
+      "name": "ChatGPT",
+      "access": "Free app plan",
+      "detail": "Chat with limits on messages and uploads.",
+      "source": "https://chatgpt.com/pricing/"
+    },
+    {
+      "name": "GitHub Copilot",
+      "access": "Free app plan",
+      "detail": "Limited chat and agent usage for individual developers.",
+      "source": "https://github.com/features/copilot/plans"
+    },
+    {
+      "name": "Gemini API",
+      "access": "Free API tier",
+      "detail": "Selected models only. Google may use free tier content to improve its products.",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "name": "ElevenLabs",
+      "access": "Free app plan",
+      "detail": "Create speech and sound effects with 10,000 credits per month. Check licensing before commercial use.",
+      "source": "https://elevenlabs.io/pricing",
+      "checked": "2026-12-18"
+    },
+    {
+      "name": "Tavily",
+      "access": "Free API tier",
+      "detail": "Search and research with 1,000 API credits per month.",
+      "source": "https://www.tavily.com/pricing",
+      "checked": "2026-12-18"
+    },
+    {
+      "name": "Firecrawl",
+      "access": "Free API tier",
+      "detail": "Crawl or search the web with 1,000 credits per month. Different operations use different amounts.",
+      "source": "https://www.firecrawl.dev/pricing",
+      "checked": "2026-12-18"
+    },
+    {
+      "name": "Descript",
+      "access": "Free app plan",
+      "detail": "Edit recordings through their transcripts. Free access to AI features is limited.",
+      "source": "https://www.descript.com/pricing",
+      "checked": "2026-12-18"
+    },
+    {
+      "name": "Grammarly",
+      "access": "Free app plan",
+      "detail": "Check spelling, grammar and writing tone on the free plan.",
+      "source": "https://www.grammarly.com/plans",
+      "checked": "2026-12-18"
+    }
+  ]
+}

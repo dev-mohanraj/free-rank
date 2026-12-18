@@ -10,7 +10,7 @@
 
 A directory of free AI models and tools that helps people replace paid subscriptions. Every entity has a **Free Score**, verified free-tier facts, and a daily rank refreshed at **12:00 UTC**. Revenue comes from affiliate, sponsorship, and ads — never from selling rankings.
 
-Current phase: **0** — only build what the phase allows.
+Current phase: **0** — only build what the phase allows. Follow [the active roadmap](docs/20-refactor-roadmap.md) and [agent assignments](docs/16-skills-and-agents.md). Record verified gates before advancing.
 
 ---
 
@@ -27,11 +27,14 @@ pnpm typecheck        # tsc --noEmit
 pnpm test             # vitest unit + contract
 pnpm test:watch       # vitest watch mode
 pnpm test:e2e         # playwright
+pnpm db:check         # read-only PostgreSQL connection and schema check
+pnpm test:db          # integration tests on a dedicated fixture database only
 pnpm db:generate      # drizzle-kit generate
 pnpm db:migrate       # apply migrations
 pnpm db:studio        # drizzle studio
 pnpm db:seed          # seed fixtures
-pnpm ingest           # run data ingestion (needs API keys)
+pnpm catalog:review   # refresh the read-only model and terms review
+pnpm ingest           # validate public provider feeds locally (read-only)
 pnpm score            # recompute Free Score
 pnpm gen:feature <n>  # scaffold a new feature slice
 ```

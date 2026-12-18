@@ -1,0 +1,79 @@
+[
+  {
+    "id": "cursor",
+    "name": "Cursor Pro",
+    "category": "Developer",
+    "monthlyPrice": 20,
+    "candidateSlugs": [
+      "qwen2.5-coder-32b",
+      "deepseek-coder-v2",
+      "qwen2.5-coder-7b"
+    ]
+  },
+  {
+    "id": "copilot",
+    "name": "GitHub Copilot",
+    "category": "Developer",
+    "monthlyPrice": 10,
+    "candidateSlugs": [
+      "qwen2.5-coder-32b",
+      "deepseek-coder-v2",
+      "qwen2.5-coder-7b"
+    ]
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT Plus",
+    "category": "General AI",
+    "monthlyPrice": 20,
+    "candidateSlugs": [
+      "llama-3.1-70b"
+    ]
+  },
+  {
+    "id": "claude",
+    "name": "Claude Pro",
+    "category": "General AI",
+    "monthlyPrice": 20,
+    "candidateSlugs": [
+      "llama-3.1-70b"
+    ]
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "category": "Image",
+    "monthlyPrice": 10,
+    "candidateSlugs": [
+      "stable-diffusion-xl",
+      "flux-1-schnell"
+    ]
+  },
+  {
+    "id": "runway",
+    "name": "Runway",
+    "category": "Video",
+    "monthlyPrice": 15,
+    "candidateSlugs": [
+      "gen-3-alpha",
+      "pika-1.5"
+    ]
+  },
+  {
+    "id": "pika",
+    "name": "Pika",
+    "category": "Video",
+    "monthlyPrice": 8,
+    "candidateSlugs": [
+      "gen-3-alpha",
+      "pika-1.5"
+    ]
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "category": "Audio",
+    "monthlyPrice": 22,
+    "candidateSlugs": []
+  }
+]

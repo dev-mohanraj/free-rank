@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { AdSenseHead } from "@/components/home/AdSenseUnit";
+import { adsenseSetup, verificationClient } from "@/lib/advertising";
+import { isDemoMode } from "@/lib/env";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
 const inter = Inter({
@@ -23,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#101B1A",
+  themeColor: "#0b0b0f",
 };
 
 export const metadata: Metadata = {
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | FreeRank",
   },
   description:
-    "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights. No login required.",
+    "Find the best free AI models and tools. Compare free tiers, limits, and commercial rights. No login required.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   openGraph: {
     type: "website",
@@ -41,21 +45,22 @@ export const metadata: Metadata = {
     siteName: "FreeRank",
     title: "FreeRank — Free AI Models & Tools Directory",
     description:
-      "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights.",
+      "Find the best free AI models and tools. Compare free tiers, limits, and commercial rights.",
   },
   twitter: {
     card: "summary_large_image",
     title: "FreeRank — Free AI Models & Tools Directory",
     description:
-      "Find the best free AI models and tools. Daily re-ranked by Free Score. Compare free tiers, limits, and commercial rights.",
+      "Find the best free AI models and tools. Compare free tiers, limits, and commercial rights.",
   },
   robots: {
-    index: true,
+    index: !isDemoMode,
     follow: true,
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const publisher = verificationClient();
   return (
     <html
       lang="en"
@@ -63,17 +68,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        {publisher && <meta name="google-adsense-account" content={publisher} />}
+        {publisher && adsenseSetup().enabled && <AdSenseHead client={publisher} />}
         <script
           dangerouslySetInnerHTML={{
             __html: `(() => { try { const stored = localStorage.getItem("fmi-theme"); const preference = stored === "light" || stored === "dark" ? stored : "dark"; const dark = preference === "dark"; document.documentElement.dataset.theme = preference; document.documentElement.classList.toggle("dark", dark); document.documentElement.style.colorScheme = dark ? "dark" : "light"; } catch (_) {} })();`,
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="min-h-full flex flex-col bg-surface-0 text-text-0">
         <SiteHeader />
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

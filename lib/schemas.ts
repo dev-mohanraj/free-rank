@@ -27,6 +27,8 @@ export const entitySchema = z.object({
   slug: z.string().min(1).max(128),
   name: z.string().min(1).max(256),
   categoryId: z.string().uuid(),
+  additionalCategoryIds: z.array(z.string().uuid()).optional(),
+  kind: z.enum(["model", "tool"]),
   providerId: z.string().uuid(),
   description: z.string().max(2000),
   shortDescription: z.string().max(280).optional(),
@@ -35,7 +37,7 @@ export const entitySchema = z.object({
   repoUrl: z.string().url().nullable(),
   license: z.string().max(128).optional(),
   isPublished: z.boolean().default(false),
-  freeScore: z.number().int().min(0).max(100).default(0),
+  freeScore: z.number().min(0).max(100).multipleOf(0.1).default(0),
   starRating: z.number().min(0).max(5).step(0.5).default(0),
   downloads: z.number().int().nonnegative().default(0),
   globalUsage: z.number().int().nonnegative().default(0),
@@ -46,10 +48,12 @@ export const entitySchema = z.object({
 });
 
 export const metricsDailySchema = z.object({
+  source: z.string().min(1).optional(),
+  sourceUrl: z.string().url().optional(),
   id: z.string().uuid(),
   entityId: z.string().uuid(),
   date: z.coerce.date(),
-  freeScore: z.number().int().min(0).max(100),
+  freeScore: z.number().min(0).max(100).multipleOf(0.1),
   rank: z.number().int().positive(),
   categoryRank: z.number().int().positive(),
   catalogSize: z.number().int().positive(),
@@ -57,7 +61,7 @@ export const metricsDailySchema = z.object({
   downloads: z.number().int().nonnegative().optional(),
   globalUsage: z.number().int().nonnegative().optional(),
   starRating: z.number().min(0).max(5).step(0.5).optional(),
-  attribution: z.record(z.number()).optional(),
+  attribution: z.record(z.string(), z.number()).optional(),
   createdAt: z.coerce.date(),
 });
 
@@ -78,7 +82,7 @@ export const paidTierSchema = z.object({
   priceMonthly: z.number().nonnegative().optional(),
   priceYearly: z.number().nonnegative().optional(),
   currency: z.string().length(3).default("USD"),
-  limits: z.record(z.unknown()).default({}),
+  limits: z.record(z.string(), z.unknown()).default({}),
   features: z.array(z.string()).default([]),
   isActive: z.boolean().default(true),
   createdAt: z.coerce.date(),
@@ -112,8 +116,6 @@ export const clickSchema = z.object({
   id: z.string().uuid(),
   offerId: z.string().uuid(),
   country: z.string().length(2).optional(),
-  referrer: z.string().optional(),
-  userAgent: z.string().optional(),
   createdAt: z.coerce.date(),
 });
 

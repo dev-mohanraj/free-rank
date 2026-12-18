@@ -15,20 +15,27 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "db:check": "tsx scripts/check-db.ts",
+    "test:db": "DATA_MODE=db RUN_DB_TESTS=true vitest run db/",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
+    "catalog:review": "tsx scripts/review.ts",
+    "ingest": "tsx scripts/ingest.ts",
+    "refresh": "tsx scripts/refresh.ts",
+    "score": "tsx scripts/score.ts",
     "db:seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
     "@heroui/react": "^3.2.8",
+    "better-auth": "1.7.30",
     "drizzle-orm": "^0.45.4",
     "framer-motion": "^15.0.1",
     "next": "16.5.1",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "zod": "^3.23.8"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.45.0",

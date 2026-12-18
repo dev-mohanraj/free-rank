@@ -423,6 +423,8 @@ export const ingestionRuns = pgTable("ingestion_runs", {
 
 ### 5.1 Formula
 
+The [local v1 preview](20-refactor-roadmap.md#phase-1-and-2-development-checkpoint) follows §5.2 for missing inputs. Its neutral midpoint supersedes the conflicting fallback examples in the original design table below. Commercial clicks are always excluded.
+
 ```
 score = 100 × (0.35·Q + 0.25·P + 0.20·S + 0.10·R + 0.10·C)
 ```

@@ -1,41 +1,18 @@
 import type { Repository, EntityFilters } from "./index";
-import type {
-  Entity,
-  Category,
-  Provider,
-  MetricsDaily,
-  Benchmark,
-  PaidTier,
-  ComparisonPage,
-  Offer,
-  CatalogDaily,
-} from "@/lib/schemas";
+import type { Entity } from "@/lib/schemas";
 import { categories as categoriesData, providers as providersData, entities as entitiesData, metricsDaily as metricsDailyData, benchmarks as benchmarksData, paidTiers as paidTiersData, comparisonPages as comparisonPagesData, offers as offersData, catalogDaily as catalogDailyData } from "@/data/seed";
 
-function applyScenario<T>(data: T[], scenario?: string): T[] {
-  if (!scenario || scenario === "normal") return data;
-  if (scenario === "empty") return [];
-  if (scenario === "error") throw new Error("Simulated error");
-  if (scenario === "slow") {
-    // Simulated in the handler via delay
-    return data;
-  }
-  return data;
-}
-
 function filterEntities(entities: Entity[], filters?: EntityFilters): Entity[] {
-  if (!filters) return entities;
+  if (!filters) return [...entities];
   return entities.filter((e) => {
-    if (filters.category && e.categoryId !== filters.category) return false;
+    if (filters.category && e.categoryId !== filters.category && !e.additionalCategoryIds?.includes(filters.category)) return false;
     if (filters.provider && e.providerId !== filters.provider) return false;
     if (filters.hostingType) {
       const provider = providersData.find((p) => p.id === e.providerId);
       if (provider?.hostingType !== filters.hostingType) return false;
     }
     if (filters.license && e.license !== filters.license) return false;
-    if (filters.commercialUse !== undefined) {
-      // Would need to check license for commercial use
-    }
+    if (filters.commercialUse !== undefined) return false; // No verified rights in the demo catalog.
     if (filters.minFreeScore !== undefined && e.freeScore < filters.minFreeScore) return false;
     if (filters.maxFreeScore !== undefined && e.freeScore > filters.maxFreeScore) return false;
     if (filters.publishedOnly && !e.isPublished) return false;
@@ -77,7 +54,7 @@ export const mockRepository: Repository = {
     const category = categoriesData.find((c) => c.slug === categorySlug);
     if (!category) return [];
     return entitiesData
-      .filter((e) => e.categoryId === category.id && e.isPublished)
+      .filter((e) => (e.categoryId === category.id || e.additionalCategoryIds?.includes(category.id)) && e.isPublished)
       .sort((a, b) => b.freeScore - a.freeScore);
   },
 
@@ -97,6 +74,14 @@ export const mockRepository: Repository = {
       .sort((a, b) => b.freeScore - a.freeScore);
   },
 
+  async getChangeWindow(date, previous) {
+    return {
+      metrics: metricsDailyData.filter(row => +row.date === +date || (previous && +row.date === +previous)),
+      unranked: [],
+      baseline: !catalogDailyData.some(row => +row.date < +date),
+    };
+  },
+  async getStandings() { return new Map(); },
   async getMetricsDaily(entityId: string, days = 90) {
     // Use fixed reference date for deterministic static generation
     const referenceDate = new Date("2026-12-09");
@@ -116,7 +101,7 @@ export const mockRepository: Repository = {
     let entities = entitiesData.filter((e) => e.isPublished);
     if (categorySlug) {
       const category = categoriesData.find((c) => c.slug === categorySlug);
-      if (category) entities = entities.filter((e) => e.categoryId === category.id);
+      if (category) entities = entities.filter((e) => e.categoryId === category.id || e.additionalCategoryIds?.includes(category.id));
     }
     return entities.sort((a, b) => b.freeScore - a.freeScore).slice(0, limit);
   },
@@ -129,7 +114,7 @@ export const mockRepository: Repository = {
     return metrics[metrics.length - 1].rank - metrics[0].rank;
   },
 
-  async getAttribution(entityId: string, period: string) {
+  async getAttribution(entityId: string) {
     const latest = await this.getLatestMetrics(entityId);
     return latest?.attribution || null;
   },

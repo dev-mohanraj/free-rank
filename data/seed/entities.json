@@ -1,6 +1,7 @@
 [
   {
     "slug": "qwen2.5-coder-32b",
+    "kind": "model",
     "name": "Qwen2.5-Coder 32B",
     "category": "developer",
     "provider": "openrouter",
@@ -25,6 +26,7 @@
   },
   {
     "slug": "deepseek-coder-v2",
+    "kind": "model",
     "name": "DeepSeek-Coder-V2",
     "category": "developer",
     "provider": "openrouter",
@@ -49,6 +51,7 @@
   },
   {
     "slug": "codellama-70b",
+    "kind": "model",
     "name": "CodeLlama 70B",
     "category": "developer",
     "provider": "huggingface",
@@ -73,6 +76,7 @@
   },
   {
     "slug": "gen-3-alpha",
+    "kind": "model",
     "name": "Gen-3 Alpha",
     "category": "video",
     "provider": "runway",
@@ -97,6 +101,7 @@
   },
   {
     "slug": "pika-1.5",
+    "kind": "model",
     "name": "Pika 1.5",
     "category": "video",
     "provider": "pika",
@@ -121,6 +126,7 @@
   },
   {
     "slug": "midjourney-v6",
+    "kind": "model",
     "name": "Midjourney v6",
     "category": "image",
     "provider": "midjourney",
@@ -145,6 +151,7 @@
   },
   {
     "slug": "stable-diffusion-xl",
+    "kind": "model",
     "name": "Stable Diffusion XL (SDXL)",
     "category": "image",
     "provider": "stability-ai",
@@ -169,6 +176,7 @@
   },
   {
     "slug": "langchain-agents",
+    "kind": "tool",
     "name": "LangChain Agent Framework",
     "category": "agents",
     "provider": "langchain",
@@ -193,6 +201,7 @@
   },
   {
     "slug": "qwen2.5-coder-7b",
+    "kind": "model",
     "name": "Qwen2.5-Coder 7B",
     "category": "developer",
     "provider": "openrouter",
@@ -217,6 +226,7 @@
   },
   {
     "slug": "llama-3.1-70b",
+    "kind": "model",
     "name": "Llama 3.1 70B",
     "category": "developer",
     "provider": "openrouter",
@@ -241,6 +251,7 @@
   },
   {
     "slug": "flux-1-schnell",
+    "kind": "model",
     "name": "FLUX.1 [schnell]",
     "category": "image",
     "provider": "stability-ai",

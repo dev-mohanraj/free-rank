@@ -1,5 +1,7 @@
 # 14 — Naming & Brand Architecture
 
+> **Domain decision** — FreeRank owns freerank.dev. Use https://freerank.dev as the production origin. Earlier domain candidates and purchase instructions below are historical. See the [deployment handoff](20-refactor-roadmap.md#production-handoff).
+
 **Status:** Draft v2 · **Author:** Mohanraj Venkatachalam · **Last updated:** 2026-12-09
 **Availability:** verified against Verisign RDAP on 2026-12-09. Re-check before purchase.
 

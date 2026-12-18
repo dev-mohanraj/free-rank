@@ -1,11 +1,15 @@
+import { NavLink } from "./NavLink";
+import Image from "next/image";
+import { isDemoMode } from "@/lib/env";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 
-const categories = [
-  ["/categories/developer", "Developer"],
-  ["/categories/video", "Video"],
-  ["/categories/image", "Image"],
-  ["/categories/agents", "Agents"],
+const navigation = [
+  ["/categories", "Categories"],
+  ["/leaderboard", "Rankings"],
+  ["/compare", "Compare"],
+  ["/state", "Report"],
+  ["/changes", "Changes"],
 ] as const;
 
 export function SiteHeader() {
@@ -17,10 +21,11 @@ export function SiteHeader() {
           className="site-brand flex items-center gap-2"
           aria-label="FreeRank home"
         >
-          <img
+          <Image
+            sizes="26px"
             src="/brand/freerank-icon.svg"
-            width="28"
-            height="28"
+            width="26"
+            height="26"
             alt=""
             className="block"
           />
@@ -29,28 +34,29 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav className="site-nav site-nav-desktop" aria-label="Main navigation">
-          {categories.map(([href, label]) => (
-            <Link key={href} href={href} className="site-nav-link">
-              {label}
-            </Link>
+          {navigation.map(([href, label]) => (
+            <NavLink key={href} href={href} label={label} />
           ))}
-          <Link href="/leaderboard" className="site-nav-link">
-            Leaderboard
-          </Link>
-          <Link href="/calculator" className="site-nav-cta">
-            Build a free stack
-          </Link>
+
         </nav>
         <div className="site-header-actions">
+          <Link href="/calculator" className="site-nav-cta">
+            <span className="hidden sm:inline">Build a free stack</span>
+            <span className="sm:hidden">Calculator</span>
+          </Link>
           <ThemeToggle />
         </div>
       </div>
       <nav className="site-nav-mobile" aria-label="Quick navigation">
-        <Link href="/leaderboard">Explore</Link>
-        <Link href="/categories/developer">Categories</Link>
-        <Link href="/calculator">Calculator</Link>
-        <Link href="/changes">Changes</Link>
+        {navigation.map(([href, label]) => (
+          <NavLink key={href} href={href} label={label} />
+        ))}
       </nav>
+      {isDemoMode && (
+        <p className="border-t border-border-0 bg-surface-1 px-3 py-1 text-center text-xs text-text-1">
+          <strong className="text-accent">Demo</strong> · Rankings and limits use mock data.
+        </p>
+      )}
     </header>
   );
 }

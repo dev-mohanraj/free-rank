@@ -1,0 +1,10 @@
+{
+  "qwen2.5-coder-32b": "QwenLM/Qwen2.5-Coder",
+  "qwen2.5-coder-7b": "QwenLM/Qwen2.5-Coder",
+  "deepseek-coder-v2": "deepseek-ai/DeepSeek-Coder-V2",
+  "codellama-70b": "meta-llama/codellama",
+  "stable-diffusion-xl": "Stability-AI/generative-models",
+  "langchain-agents": "langchain-ai/langchain",
+  "llama-3.1-70b": "meta-llama/llama3",
+  "flux-1-schnell": "black-forest-labs/flux"
+}

@@ -1,24 +1,7 @@
 import { getRepository } from "@/lib/repo/factory";
 import { NextRequest, NextResponse } from "next/server";
-import { redirect } from "next/navigation";
 
-const ALLOWED_HOSTS = [
-  "openrouter.ai",
-  "huggingface.co",
-  "runwayml.com",
-  "pika.art",
-  "midjourney.com",
-  "langchain.com",
-];
-
-function isAllowedHost(url: string): boolean {
-  try {
-    const hostname = new URL(url).hostname.replace(/^www\./, "");
-    return ALLOWED_HOSTS.some((allowed) => hostname === allowed || hostname.endsWith(`.${allowed}`));
-  } catch {
-    return false;
-  }
-}
+import { isAllowedHost } from "@/lib/advertising";
 
 function getClientCountry(request: NextRequest): string | undefined {
   const cfCountry = request.headers.get("cf-ipcountry");
@@ -47,14 +30,10 @@ export async function GET(
   }
 
   const country = getClientCountry(request);
-  const referrer = request.headers.get("referer") || undefined;
-  const userAgent = request.headers.get("user-agent") || undefined;
 
   await repository.recordClick({
     offerId: offer.id,
     country,
-    referrer,
-    userAgent,
   });
 
   return NextResponse.redirect(offer.url, 302);

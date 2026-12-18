@@ -2,7 +2,9 @@
 
 **Status:** Active · **Author:** Mohanraj Venkatachalam · **Updated:** 2026-12-10
 **Scope:** Phase 0, 1, 2 · **Supersedes:** the external audit checklist
-**Source of truth:** `dev-mohanraj/free-rank` · working tree `/Users/Mohan/free-rank`
+**Current prerequisite:** Complete the [Phase 0 category-first redesign](./19-category-first-redesign.md) before advancing to the next milestone. This changes delivery order, not the completion status of earlier tasks.
+
+**Historical audit:** The paths, branch state, deployment observations and sprint instructions below describe the 2026-12-10 snapshot. Do not use them as current checkout or deployment instructions. Reverify outstanding work before acting.
 
 **Status vocabulary:** **Done** · **Partial** · **Missing** · **Unverified (dashboard)**. No item is marked Done from assumption.
 

@@ -1,13 +1,16 @@
-interface SiteFooterProps {
-  extraLinks?: React.ReactNode;
-}
+import Link from "next/link";
 
-export function SiteFooter({ extraLinks }: SiteFooterProps = {}) {
+export function SiteFooter() {
   return (
-    <footer className="bg-surface-1 border-t border-border-0 py-4" role="contentinfo">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-text-2">
-        <p>© 2026 Mohanraj Venkatachalam. All rights reserved.</p>
-        {extraLinks && <p className="mt-1">{extraLinks}</p>}
+    <footer className="site-footer">
+      <div className="site-container site-footer-inner">
+        <p>© 2026 Mohanraj Venkatachalam</p>
+        <nav aria-label="Footer">
+          <Link href="/categories">Categories</Link>
+          <Link href="/compare">Compare</Link>
+          <Link href="/changes">Changes</Link>
+          <Link href="/methodology">Methodology</Link>
+        </nav>
       </div>
     </footer>
   );
