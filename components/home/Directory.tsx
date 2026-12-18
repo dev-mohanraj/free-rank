@@ -1,3 +1,4 @@
+import { SponsorSlot } from "./SponsorSlot";
 import Link from "next/link";
 import { getCategoryCounts } from "@/lib/catalog";
 import { env } from "@/lib/env";
@@ -41,6 +42,7 @@ export async function Directory({ isIndex = false, scenario }: {
         </div>
         <CategoryGrid categories={populated} />
       </section>
+      {!!populated.length && <SponsorSlot repo={repo} placement={isIndex ? "categories" : "home"} />}
       {!isIndex && !!populated.length && <FeaturedSection entities={entities} />}
     </main>
   );

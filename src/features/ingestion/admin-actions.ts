@@ -1,9 +1,13 @@
 "use server";
 
+import { z } from "zod";
+import { getRepository } from "@/lib/repo/factory";
+import { catalogAnswer, geminiEnabled } from "./gemini";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { changeCatalog, EditorialConflict } from "@/db/publication";
+import { botRequest } from "@/lib/assistant";
+import { approveWithAssistant, changeCatalog, EditorialConflict } from "@/db/publication";
 import { changeSchema } from "@/lib/publication";
 import { adminAuth, currentAdmin } from "./admin-auth";
 import { findLead } from "./leads";
@@ -54,4 +58,41 @@ export async function manage(form: FormData) {
   const back = String(form.get("back") ?? "");
   const target = /^\/admin\?[a-zA-Z0-9%&=+_.~-]+$/.test(back) ? back : "/admin?view=queue";
   redirect(target + "&saved=" + parsed.data.action + "#queue");
+}
+
+export async function autoApprove(form: FormData) {
+  const actor = await currentAdmin();
+  if (actor?.role !== "admin") redirect("/admin?error=access");
+  const target = "/admin?view=assistant";
+  const input = botRequest.safeParse({
+    scope: form.get("scope"), run: form.get("run"), identities: form.getAll("identity"),
+  });
+  if (!input.success) redirect(target + "&error=invalid");
+  let count: number;
+  try {
+    count = await approveWithAssistant(await candidates(), input.data, actor.id);
+  } catch (error) {
+    if (error instanceof EditorialConflict) redirect(target + "&error=conflict");
+    throw error;
+  }
+  redirect(target + "&saved=" + encodeURIComponent(count + " approved privately by Scout") + "#queue");
+}
+
+const publicQuestion = z.string().trim().min(1).max(500)
+  .refine(text => !/(@|:\/\/|\b(?:AQ\.|AIza|sk-|npg_|Bearer\s)|[a-z0-9_-]{32,})/i.test(text));
+let nextRequest = 0;
+
+export async function askGemini(input: string) {
+  const actor = await currentAdmin();
+  if (actor?.role !== "admin") return "Administrator access required.";
+  if (!geminiEnabled()) return "Gemini is off. Local review is available.";
+  const parsed = publicQuestion.safeParse(input);
+  if (!parsed.success) return "Ask a short public question without links, email addresses or credentials.";
+  if (Date.now() < nextRequest) return "Please wait a few seconds before asking Gemini again.";
+  nextRequest = Date.now() + 5000;
+  try {
+    return await catalogAnswer(parsed.data, await getRepository().getPublishedEntities());
+  } catch {
+    return "Gemini is unavailable. Try again later or use local review.";
+  }
 }

@@ -2,7 +2,10 @@ import { getRepository } from "@/lib/repo/factory";
 import { pricingSnapshot } from "./pricing";
 import { adminConfig } from "@/lib/admin";
 import Link from "next/link";
-import { catalogDesk } from "@/db/publication";
+import { geminiEnabled } from "./gemini";
+import { Scout } from "./Scout";
+import { Monetization } from "./Monetization";
+import { assistantPlan, catalogDesk } from "@/db/publication";
 import { sections } from "@/lib/publication";
 import { EntryEditor, EntryControls, button, primary, field, revision } from "./EntryEditor";
 import { findLead } from "./leads";
@@ -16,14 +19,14 @@ import dynamic from "next/dynamic";
 
 const HistoryCharts = dynamic(() => import("@/components/details/HistoryCharts").then(module => module.HistoryCharts));
 const views = {
-  monitor: "Refresh status",
+  assistant: "Scout assistant", monetization: "Monetization", monitor: "Refresh status",
   queue: "Review queue", all: "All listings", tool: "Tools", model: "Models", published: "Published", archive: "Archive",
   discovery: "Discovery", pricing: "Pricing monitor", categories: "Categories", history: "Ranking history", audit: "Audit log", settings: "Settings",
 };
 const groups = [
   { title: "Catalog", keys: ["queue", "all", "tool", "model", "published", "archive"] },
   { title: "Research", keys: ["discovery", "pricing", "categories"] },
-  { title: "Operations", keys: ["monitor", "history", "audit", "settings"] },
+  { title: "Operations", keys: ["assistant", "monetization", "monitor", "history", "audit", "settings"] },
 ] as const;
 const states = ["Pending", "Held", "Approved", "Published", "Archived"];
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
@@ -80,7 +83,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
           {groups.map(group => <div key={group.title}>
             <h2 className="mb-1 px-2 text-xs font-semibold uppercase tracking-widest text-text-2">{group.title}</h2>
             <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
-              {group.keys.map(key => <Link key={key} href={"/admin?view=" + key}
+              {group.keys.filter(key => editor || !["assistant", "monetization"].includes(key)).map(key => <Link key={key} href={"/admin?view=" + key}
                 aria-current={view === key ? "page" : undefined}
                 className={"rounded-lg px-2 py-2 text-sm hover:bg-surface-2 " + (view === key ? "bg-accent-bg font-semibold text-accent" : "text-text-1")}>
                 {views[key]}
@@ -108,7 +111,9 @@ export async function AdminDashboard({ params }: { params: Params }) {
               state === "Held" ? "text-warning" : state === "Approved" ? "text-accent" : "text-text-0")}>{number.format(entries.filter(item => item.state === state).length)}</strong>
           </Link>)}
         </div>
-        {view === "new" || view === "edit" ? editor && (view === "new" ||
+        {view === "assistant" || view === "monetization" ? !editor ? <p>Administrator access required.</p> :
+          view === "assistant" ? <Scout hasGemini={geminiEnabled()} plan={await assistantPlan(entries)} /> : <Monetization provider={read("provider")} placement={read("placement")} /> :
+        view === "new" || view === "edit" ? editor && (view === "new" ||
           (selected && !["Archived", "Published"].includes(selected.state))) ?
           view === "new" && read("lead") && !lead ?
             <p role="alert">This discovery snapshot is unavailable. <Link href="/admin?view=discovery">Return to discovery</Link></p> :

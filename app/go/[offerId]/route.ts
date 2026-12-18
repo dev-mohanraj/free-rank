@@ -1,23 +1,7 @@
 import { getRepository } from "@/lib/repo/factory";
 import { NextRequest, NextResponse } from "next/server";
 
-const ALLOWED_HOSTS = [
-  "openrouter.ai",
-  "huggingface.co",
-  "runwayml.com",
-  "pika.art",
-  "midjourney.com",
-  "langchain.com",
-];
-
-function isAllowedHost(url: string): boolean {
-  try {
-    const hostname = new URL(url).hostname.replace(/^www\./, "");
-    return ALLOWED_HOSTS.some((allowed) => hostname === allowed || hostname.endsWith(`.${allowed}`));
-  } catch {
-    return false;
-  }
-}
+import { isAllowedHost } from "@/lib/advertising";
 
 function getClientCountry(request: NextRequest): string | undefined {
   const cfCountry = request.headers.get("cf-ipcountry");

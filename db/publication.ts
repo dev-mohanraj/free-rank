@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
-import { eq, inArray, sql } from "drizzle-orm";
+import { botRequest, reviewPlan } from "@/lib/assistant";
+import { desc, eq, inArray, sql } from "drizzle-orm";
 import { allowed, changeSchema, discoveryEvidence, type DiscoveryEvidence, draftSchema, sections, type Candidate, type Draft, type State } from "@/lib/publication";
 import { getDatabase } from "./client";
 import { reviewHistory } from "./editorial";
-import { catalogObservations, categories, providers, entities, editorialEvents } from "./schema";
+import { refreshRuns, catalogObservations, categories, providers, entities, editorialEvents } from "./schema";
 
 type Database = ReturnType<typeof getDatabase>;
 type Reader = Pick<Database, "select" | "selectDistinctOn" | "insert">;
@@ -18,7 +19,9 @@ export async function catalogDesk(curated: Candidate[], db: Reader = getDatabase
   const discovery = new Map<string, DiscoveryEvidence>();
   const items = new Map(curated.map(item => [item.slug, item]));
   const live = new Set<string>();
+  const stored = new Set<string>();
   for (const { entry, provider, category } of rows) {
+    stored.add(entry.slug);
     const origin = byEntity.get(entry.id);
     if (origin) discovery.set(entry.slug, origin);
     if (entry.isPublished) live.add(entry.slug);
@@ -41,7 +44,7 @@ export async function catalogDesk(curated: Candidate[], db: Reader = getDatabase
     const action = event?.decision;
     const state: State = live.has(item.slug) ? "Published" :
       action === "Archived" || action === "Held" || action === "Approved" ? action : "Pending";
-    return { ...item, state, discovery: discovery.get(item.slug), previousId: event?.id ?? 0 };
+    return { ...item, state, stored: stored.has(item.slug), discovery: discovery.get(item.slug), previousId: event?.id ?? 0 };
   });
   return { entries, recent };
 }
@@ -116,5 +119,35 @@ export async function changeCatalog(curated: Candidate[], input: unknown, actorI
       }
       await tx.insert(editorialEvents).values({ identity, actorId, previousId, name: draft?.name ?? item.name, decision: action });
     }
+  });
+}
+
+// Rebuild the preview under the same locks as ordinary editorial decisions.
+export async function assistantPlan(entries: DeskItem[], db: Pick<Database, "select"> = getDatabase()) {
+  const [run] = await db.select({ id: refreshRuns.id, startedAt: refreshRuns.startedAt,
+    status: refreshRuns.status, summary: refreshRuns.summary })
+    .from(refreshRuns).orderBy(desc(refreshRuns.startedAt)).limit(1);
+  const names = entries.filter(item => item.curated && item.state === "Pending").map(item => item.name);
+  const touched = names.length ? await db.select({ name: editorialEvents.name }).from(editorialEvents)
+    .where(inArray(editorialEvents.name, names)).groupBy(editorialEvents.name) : [];
+  return reviewPlan(entries, new Set(touched.map(row => row.name)), run);
+}
+
+export async function approveWithAssistant(curated: Candidate[], input: unknown, actorId: string,
+  db: Pick<Database, "transaction"> = getDatabase()) {
+  const request = botRequest.parse(input);
+  return db.transaction(async tx => {
+    await tx.execute(sql`lock table editorial_events in share row exclusive mode`);
+    await tx.execute(sql`lock table entities in share row exclusive mode`);
+    await tx.execute(sql`lock table refresh_runs in share mode`);
+    const { entries } = await catalogDesk(curated, tx);
+    const plan = await assistantPlan(entries, tx);
+    const batch = plan.rows.filter(row => !row.reason && (request.scope === "all" || request.scope === row.kind)).slice(0, 20);
+    if (request.run !== plan.run || batch.length !== request.identities.length ||
+        batch.some((row, i) => row.identity !== request.identities[i])) throw new EditorialConflict();
+    await tx.insert(editorialEvents).values(batch.map(row => ({
+      identity: row.identity, previousId: 0, name: row.name, actorId, decision: "Approved" as const,
+    })));
+    return batch.length;
   });
 }

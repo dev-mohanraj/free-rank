@@ -23,7 +23,10 @@ const vendors: Record<string, [string, string, string, Candidate["category"]]> =
 };
 
 export async function candidates(): Promise<Candidate[]> {
-  const pricing = await pricingSnapshot(true);
+  return buildCandidates(await pricingSnapshot(true));
+}
+
+export function buildCandidates(pricing: Awaited<ReturnType<typeof pricingSnapshot>>): Candidate[] {
   const tools = plans.items.map((plan, i) => {
     const check = pricing[i];
     const [slug, providerSlug, provider, category] = vendors[plan.name];

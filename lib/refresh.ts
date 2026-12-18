@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const runSummary = z.object({
   sources: z.record(z.string(), z.enum(["ok", "failed", "warning", "skipped"])),
+  verifiedCandidates: z.array(z.string().regex(/^[a-f0-9]{64}$/)).optional(),
   alerts: z.array(z.string()),
   ranked: z.number().int().nonnegative(),
   missing: z.array(z.string()),

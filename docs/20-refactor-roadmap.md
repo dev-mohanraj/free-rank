@@ -1,6 +1,6 @@
 # 20 — FreeRank at freerank.dev
 
-**Active phase 0 · In progress.** This roadmap controls sequencing and product decisions. Keep the page contracts in [19](19-category-first-redesign.md), tokens in [15](15-design-system.md) and mock contract in [10](10-msw-mock-first.md). Treat [18](18-phase-0-2-completion-plan.md) as a historical audit.
+**Phase 3A · Admin and monetization infrastructure in development.** This roadmap controls sequencing and product decisions. Keep the page contracts in [19](19-category-first-redesign.md), tokens in [15](15-design-system.md) and mock contract in [10](10-msw-mock-first.md). Treat [18](18-phase-0-2-completion-plan.md) as a historical audit.
 
 ## What visitors can do
 
@@ -15,7 +15,8 @@ Use the editorial structure of [State of Devs](https://stateofdevs.com/en-US) an
 | 0 · M1–M4 | Shared illustrated shell → search and populated category index → comparisons, details, rankings, calculator and changes → accessibility, architecture and CI checks | Complete the [release checklist](19-category-first-redesign.md#delivery-and-exit-checks), including Lighthouse ≥95 and bundle budgets. Verify the no-JS journey. |
 | 1 · M5 | 30 reviewed entries, subscription mappings, methodology, initial /state report, Resend confirmation, Umami, Sentry, policies, metadata and public deployment | Verified production facts, 500 calculator uses and 100 confirmed signups |
 | 2 · M6–M7 | Neon and Drizzle, ingestion, scoring, protected editorial review, daily history, alternatives and automated report | 100 entities, four hubs, 20 replacement guides, 50 indexed pages, seven successful daily refreshes and tested backup restore |
-| 3 · M8 | Optional affiliate upgrades, 50 reviewed comparisons, /changes newsletter, aggregate attribution and /partners media kit | First verified affiliate click, 100 confirmed subscribers, independent rankings and verified disclosures |
+| 3A | Scout private batch review, direct placements, AdSense setup and revenue estimates | Isolated approval, replay rejection, inactive ad checks and no public changes |
+| 3B · M8 | Optional affiliate upgrades, 50 reviewed comparisons, /changes newsletter, aggregate attribution and /partners media kit | First verified affiliate click, 100 confirmed subscribers, independent rankings and verified disclosures |
 
 Keep the active phase in AGENTS.md until evidence is recorded. Separate implementation from observed adoption. Never simulate visits, subscribers, earnings or successful cron runs.
 
@@ -112,3 +113,7 @@ The directory now includes an illustrated search header and category cards with 
 ### Admin authentication
 
 Google OAuth is the only admin sign-in method. Migration 0004 was applied to Neon development before the rollback. Keep its history and schema definitions in sync. The application no longer reads or writes either table added by that migration.
+
+### Phase 3A · Advertising readiness
+
+The [monetization dashboard](23-admin.md#phase-3a-monetization) supports private previews, manual revenue estimates, direct sponsorships and consent-gated AdSense slots. Public ads default to off. AdSense requires a publisher account, site review, ad unit IDs, commercial hosting and an external consent manager. Browser checks used a simulated script. Live earnings and real impressions remain unverified.

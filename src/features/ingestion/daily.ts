@@ -1,3 +1,4 @@
+import { buildCandidates } from "./admin-candidates";
 import repos from "@/data/repos.json";
 import models from "@/data/reviewed-models.json";
 import { scoreBatch } from "@/lib/free-score";
@@ -66,6 +67,10 @@ export async function collect(previous: z.infer<typeof pricingSchema> = []) {
     summary.sources.GitHub = "warning";
     summary.alerts.push("GitHub repository redirected. Review the mapping.");
   }
+  summary.verifiedCandidates = buildCandidates(pricing ?? [])
+    .filter(item => item.eligible && (item.kind === "model" ? !!review :
+      !summary.alerts.some(alert => alert.startsWith(item.name + " · "))))
+    .map(item => item.identity);
   return { summary, discovery, pricing, review, github };
 }
 

@@ -31,6 +31,8 @@ it("shows operational navigation to viewers and editing controls to administrato
     const html = renderToStaticMarkup(await AdminDashboard({ params: {} }));
     expect(html).toContain("Operations");
     expect(html).toContain("Refresh status");
+    expect(html.includes("Scout assistant")).toBe(role === "admin");
+    expect(html.includes("Monetization")).toBe(role === "admin");
     expect(html.includes("+ New listing")).toBe(role === "admin");
   }
 });

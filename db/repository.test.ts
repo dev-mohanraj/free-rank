@@ -8,7 +8,7 @@ import { getDatabase } from "./client";
 import { randomUUID } from "node:crypto";
 import { appendDecision, reviewHistory } from "./editorial";
 import { user } from "./admin-schema";
-import { catalogDesk, changeCatalog, EditorialConflict } from "./publication";
+import { approveWithAssistant, catalogDesk, changeCatalog, EditorialConflict } from "./publication";
 import { finishRun } from "./refresh";
 import { refreshRuns } from "./schema";
 import { saveRankings } from "./history";
@@ -200,5 +200,29 @@ describe.runIf(enabled)("PostgreSQL fixture contract", () => {
       expect(await current()).toMatchObject({ state: "Pending", details: "Revised" });
       throw new Error("Rollback publication test");
     })).rejects.toThrow("Rollback publication test");
+  });
+
+  it("rechecks Scout batches and records private approvals only", async () => {
+    await expect(getDatabase().transaction(async tx => {
+      const actorId = randomUUID();
+      await tx.insert(user).values({ id: actorId, email: actorId + "@example.org", name: "Fixture" });
+      const item = { identity: "d".repeat(64), status: "Matches baseline", eligible: true, curated: true,
+        name: "Scout fixture", kind: "tool" as const, slug: "scout-fixture", category: "chat" as const,
+        provider: "Test", providerSlug: "test", hosting: "cloud-only" as const, details: "Test", license: "",
+        source: "https://example.org/pricing", website: "https://example.org" };
+      const run = randomUUID();
+      await tx.insert(refreshRuns).values({ id: run, status: "empty", startedAt: new Date(), finishedAt: new Date(),
+        summary: { verifiedCandidates: [item.identity], sources: {}, alerts: [], missing: [], unranked: [], ranked: 0 } });
+      const request = { run, scope: "all", identities: [item.identity] };
+      const approve = (input: unknown) => approveWithAssistant([item], input, actorId, tx);
+      await expect(approve({ ...request, run: randomUUID() })).rejects.toThrow(EditorialConflict);
+      await expect(approve({ ...request, identities: ["c".repeat(64)] })).rejects.toThrow(EditorialConflict);
+      expect(await approve(request)).toBe(1);
+      await expect(approve(request)).rejects.toThrow(EditorialConflict);
+      const desk = await catalogDesk([item], tx);
+      expect(desk.entries.find(row => row.slug === item.slug)).toMatchObject({ state: "Approved", stored: false });
+      expect(desk.recent[0].event).toMatchObject({ decision: "Approved", actorId });
+      throw new Error("Rollback Scout test");
+    })).rejects.toThrow("Rollback Scout test");
   });
 });
