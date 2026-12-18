@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AdSenseHead } from "@/components/home/AdSenseUnit";
-import { adsenseSetup, verificationClient } from "@/lib/advertising";
+import { verificationClient } from "@/lib/advertising";
 import { isDemoMode } from "@/lib/env";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         {publisher && <meta name="google-adsense-account" content={publisher} />}
-        {publisher && adsenseSetup().enabled && <AdSenseHead client={publisher} />}
+        {publisher && <AdSenseHead client={publisher} />}
         <script
           dangerouslySetInnerHTML={{
             __html: `(() => { try { const stored = localStorage.getItem("fmi-theme"); const preference = stored === "light" || stored === "dark" ? stored : "dark"; const dark = preference === "dark"; document.documentElement.dataset.theme = preference; document.documentElement.classList.toggle("dark", dark); document.documentElement.style.colorScheme = dark ? "dark" : "light"; } catch (_) {} })();`,
