@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { changeCatalog, EditorialConflict } from "@/db/publication";
 import { changeSchema } from "@/lib/publication";
 import { adminAuth, currentAdmin } from "./admin-auth";
+import { findLead } from "./leads";
 import { candidates } from "./admin-candidates";
 
 export async function signIn() {
@@ -32,7 +33,10 @@ export async function manage(form: FormData) {
     const [identity, revision] = String(value).split(":");
     return { identity, previousId: Number(revision) };
   });
+  const lead = form.has("lead") ? await findLead(String(form.get("lead"))) : undefined;
+  if (form.has("lead") && !lead) redirect("/admin?view=discovery&error=expired");
   const parsed = changeSchema.safeParse({
+    evidence: lead?.evidence,
     action, selections, draft: action === "Created" || action === "Edited" ? Object.fromEntries(form) : undefined,
   });
   if (!parsed.success || (action === "Published" && form.get("confirm") !== "yes")) redirect("/admin?error=invalid");
@@ -43,6 +47,10 @@ export async function manage(form: FormData) {
     throw error;
   }
   if (action === "Published" || action === "Unpublished") revalidatePath("/", "layout");
+  if (parsed.data.draft) {
+    const query = new URLSearchParams({ view: "all", q: parsed.data.draft.slug, saved: parsed.data.action });
+    redirect("/admin?" + query + "#queue");
+  }
   const back = String(form.get("back") ?? "");
   const target = /^\/admin\?[a-zA-Z0-9%&=+_.~-]+$/.test(back) ? back : "/admin?view=queue";
   redirect(target + "&saved=" + parsed.data.action + "#queue");

@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import { eq, sql } from "drizzle-orm";
-import { allowed, changeSchema, draftSchema, sections, type Candidate, type Draft, type State } from "@/lib/publication";
+import { eq, inArray, sql } from "drizzle-orm";
+import { allowed, changeSchema, discoveryEvidence, type DiscoveryEvidence, draftSchema, sections, type Candidate, type Draft, type State } from "@/lib/publication";
 import { getDatabase } from "./client";
 import { reviewHistory } from "./editorial";
-import { categories, providers, entities, editorialEvents } from "./schema";
+import { catalogObservations, categories, providers, entities, editorialEvents } from "./schema";
 
 type Database = ReturnType<typeof getDatabase>;
 type Reader = Pick<Database, "select" | "selectDistinctOn" | "insert">;
@@ -12,9 +12,15 @@ export class EditorialConflict extends Error {}
 export async function catalogDesk(curated: Candidate[], db: Reader = getDatabase()) {
   const rows = await db.select({ entry: entities, provider: providers, category: categories }).from(entities)
     .innerJoin(providers, eq(entities.providerId, providers.id)).innerJoin(categories, eq(entities.categoryId, categories.id));
+  const origins = await db.select({ entityId: catalogObservations.entityId, facts: catalogObservations.facts })
+    .from(catalogObservations).where(inArray(catalogObservations.source, ["Models.dev", "Ollama"]));
+  const byEntity = new Map(origins.map(row => [row.entityId, discoveryEvidence.parse(row.facts)]));
+  const discovery = new Map<string, DiscoveryEvidence>();
   const items = new Map(curated.map(item => [item.slug, item]));
   const live = new Set<string>();
   for (const { entry, provider, category } of rows) {
+    const origin = byEntity.get(entry.id);
+    if (origin) discovery.set(entry.slug, origin);
     if (entry.isPublished) live.add(entry.slug);
     const base = items.get(entry.slug);
     const source = entry.pricingUrl || entry.docsUrl || entry.website || "";
@@ -35,7 +41,7 @@ export async function catalogDesk(curated: Candidate[], db: Reader = getDatabase
     const action = event?.decision;
     const state: State = live.has(item.slug) ? "Published" :
       action === "Archived" || action === "Held" || action === "Approved" ? action : "Pending";
-    return { ...item, state, previousId: event?.id ?? 0 };
+    return { ...item, state, discovery: discovery.get(item.slug), previousId: event?.id ?? 0 };
   });
   return { entries, recent };
 }
@@ -71,7 +77,21 @@ export async function changeCatalog(curated: Candidate[], input: unknown, actorI
       if (entries.some(row => row.slug === draft.slug || row.name.toLowerCase() === draft.name.toLowerCase())) {
         throw new EditorialConflict();
       }
+      const evidence = command.evidence;
+      if (evidence && entries.some(entry => entry.discovery?.route === evidence.route ||
+        entry.website === "https://" + evidence.route ||
+        (entry.website.startsWith("https://openrouter.ai/") &&
+          evidence.route === "models.dev/openrouter/" + entry.website.slice("https://openrouter.ai/".length)))) {
+        throw new EditorialConflict();
+      }
       const id = await storeEntry(tx, draft, false);
+      if (evidence) {
+        await tx.insert(catalogObservations).values({
+          entityId: id, route: evidence.route, date: new Date(evidence.asOf.slice(0, 10)),
+          facts: evidence, source: evidence.source, sourceUrl: evidence.sourceUrl,
+          asOf: new Date(evidence.asOf), ingestedAt: new Date(evidence.ingestedAt),
+        });
+      }
       const identity = createHash("sha256").update("entity:" + id).digest("hex");
       await tx.insert(editorialEvents).values({ actorId, identity, previousId: 0, name: draft.name, decision: action });
       return;

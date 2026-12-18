@@ -153,6 +153,14 @@ describe.runIf(enabled)("PostgreSQL fixture contract", () => {
       };
       const run = (action: string, selections: unknown[], data?: unknown) =>
         changeCatalog([], { action, selections, draft: data }, actorId, tx);
+      const evidence = { source: "Models.dev", sourceUrl: "https://models.dev/api.json", route: "models.dev/test/one",
+        asOf: "2026-01-01T12:00:00Z", ingestedAt: "2026-01-01T12:00:01Z", name: "Test", provider: "Test" };
+      const importLead = (slug: string) => changeCatalog([], { action: "Created", selections: [],
+        draft: { ...draft, name: slug, slug, kind: "model" }, evidence }, actorId, tx);
+      await importLead("import-test");
+      await expect(importLead("renamed-duplicate")).rejects.toThrow(EditorialConflict);
+      const imported = (await catalogDesk([], tx)).entries.find(row => row.slug === "import-test");
+      expect(imported).toMatchObject({ state: "Pending", discovery: evidence });
       await run("Created", [], draft);
       const pending = await current();
       await expect(run("Published", [pending])).rejects.toThrow(EditorialConflict);

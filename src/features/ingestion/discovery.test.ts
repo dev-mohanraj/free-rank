@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { leads } from "./leads";
 import { discover, duplicateHints } from "./discovery";
 
 const free = { input: 0, output: 0 };
@@ -36,4 +37,17 @@ it("flags cross-provider candidates without collapsing versions", async () => {
   const hints = duplicateHints(data, ["vendor/DE-MO:free", "vendor/demo-2:free"]);
   expect(hints.get("ollama.com/library/demo")).toEqual(["Reviewed · vendor/DE-MO:free"]);
   expect(hints.has("Reviewed · vendor/demo-2:free")).toBe(false);
+});
+
+it("binds a draft to a specific provider route and snapshot", async () => {
+  const data = await discover(feeds([free, free]));
+  const [first, second, family] = leads(data);
+  expect(first.id).not.toBe(second.id);
+  expect(first.evidence.route).toBe("models.dev/demo/0");
+  expect(first.providerSlug).toBe("demo");
+  expect(first.website).toBe("");
+  expect(family.website).toBe("https://ollama.com/library/demo");
+  data.providers.asOf = "2026-01-01T11:59:00Z";
+  expect(leads(data)[0].id).not.toBe(first.id);
+  expect(leads(data)[2].id).toBe(family.id);
 });

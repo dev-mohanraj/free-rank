@@ -5,6 +5,7 @@ import Link from "next/link";
 import { catalogDesk } from "@/db/publication";
 import { sections } from "@/lib/publication";
 import { EntryEditor, EntryControls, button, primary, field, revision } from "./EntryEditor";
+import { findLead } from "./leads";
 import { DiscoveryQueue } from "./DiscoveryQueue";
 import { currentAdmin } from "./admin-auth";
 import { candidates } from "./admin-candidates";
@@ -59,6 +60,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
   const href = (index: number) => "/admin?" + new URLSearchParams({ view, q, status, category, page: String(index) });
   const rows = filtered.slice((page - 1) * 10, page * 10);
   const bulk = editor && rows.some(item => item.state === "Pending" && item.eligible);
+  const lead = view === "new" && editor ? await findLead(read("lead")) : undefined;
   const selected = entries.find(item => item.slug === read("slug"));
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_4fr]">
@@ -78,7 +80,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
         </div>
       </aside>
       <div id="queue" className="min-w-0 scroll-mt-24 space-y-5">
-        {error ? <p role="alert" className="text-warning">{error === "conflict" ?
+        {error ? <p role="alert" className="text-warning">{error === "expired" ? "The discovery snapshot changed. Reopen the listing to review its latest evidence." : error === "conflict" ?
           "Listing changed or conflicts with an existing entry. Check the current state and provider before retrying." :
           "No changes saved. Check permissions, selection and required fields."}</p> :
           read("saved") && <p role="status" className="text-accent">Changes saved · {read("saved")}</p>}
@@ -91,9 +93,11 @@ export async function AdminDashboard({ params }: { params: Params }) {
         </div>
         {view === "new" || view === "edit" ? editor && (view === "new" ||
           (selected && !["Archived", "Published"].includes(selected.state))) ?
-          <EntryEditor item={view === "edit" ? selected : undefined} name={read("name")} /> :
+          view === "new" && read("lead") && !lead ?
+            <p role="alert">This discovery snapshot is unavailable. <Link href="/admin?view=discovery">Return to discovery</Link></p> :
+            <EntryEditor key={lead?.id ?? selected?.slug ?? "new"} item={view === "edit" ? selected : undefined} lead={lead} /> :
           <p>Only administrators can edit unpublished, active drafts.</p> :
-        view === "discovery" ? <DiscoveryQueue params={params} admin canDraft={editor} /> :
+        view === "discovery" ? <DiscoveryQueue params={params} entries={entries} admin canDraft={editor} /> :
         view === "settings" ? <section className="space-y-3">
           <h2 className="text-xl font-semibold">Access settings</h2>
           <p>Google sign-in · {editor ? "Administrator" : "Read only"}</p>
@@ -154,6 +158,9 @@ export async function AdminDashboard({ params }: { params: Params }) {
                 <span className={item.eligible ? "" : "text-warning"}> {item.status}</span></p>
               <p className="mt-3 break-words text-sm">{item.details}</p>
               <p className="mb-3 break-all font-mono text-xs text-text-1">{item.source}</p>
+              {item.discovery && <p className="mb-3 break-all text-xs text-text-1">
+                Discovered via {item.discovery.source} · {date.format(new Date(item.discovery.asOf))} UTC · {item.discovery.route}
+              </p>}
               {evidence.filter(check => check.sourceUrl === item.source).map(check => (
                 <details key={check.source} className="mb-3 text-sm text-text-1">
                   <summary>Pricing check · {date.format(new Date(check.asOf))} UTC</summary>
