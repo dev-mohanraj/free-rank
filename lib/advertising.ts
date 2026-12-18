@@ -41,17 +41,29 @@ const publisher = z.string().regex(/^ca-pub-[0-9]{16}$/);
 const slot = z.string().regex(/^[0-9]{10}$/);
 type Environment = Record<string, string | undefined>;
 
-// Google can verify ownership before ad delivery is enabled.
+// Public publisher identifier supplied for freerank.dev. Never use an API key here.
+const freeRankPublisher = "ca-pub-5105483461754735";
+
+function publisherId(env: Environment) {
+  return publisher.safeParse(env.ADSENSE_CLIENT_ID ?? freeRankPublisher).data;
+}
+
+export function verificationClient(env: Environment = process.env) {
+  const provider = env.ADS_PROVIDER ?? "adsense";
+  const verify = env.ADSENSE_VERIFY ?? "true";
+  if (provider !== "adsense" || verify !== "true" || env.DATA_MODE !== "db" ||
+      env.DB_FIXTURES === "true" || env.VERCEL_ENV === "preview") return null;
+  return publisherId(env) ?? null;
+}
+
 export function sellerRecord(env: Environment = process.env) {
-  const client = publisher.safeParse(env.ADSENSE_CLIENT_ID);
-  if (!client.success || env.ADSENSE_VERIFY !== "true" || env.ADS_PROVIDER !== "adsense") return null;
-  return `google.com, ${client.data.slice(3)}, DIRECT, f08c47fec0942fa0
-`;
+  const client = verificationClient(env);
+  return client ? `google.com, ${client.slice(3)}, DIRECT, f08c47fec0942fa0\n` : null;
 }
 
 export function adsenseSetup(env: Environment = process.env) {
   const pages = placements.safeParse(env.ADS_PLACEMENTS).data ?? [];
-  const client = publisher.safeParse(env.ADSENSE_CLIENT_ID).data;
+  const client = publisherId(env);
   const slots = {
     home: slot.safeParse(env.ADSENSE_HOME_SLOT).data,
     categories: slot.safeParse(env.ADSENSE_CATEGORIES_SLOT).data,

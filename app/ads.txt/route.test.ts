@@ -4,6 +4,7 @@ import { GET } from "./route";
 afterEach(() => { vi.unstubAllEnvs(); });
 
 it("serves only the authorized plain text record", async () => {
+  vi.stubEnv("DATA_MODE", "db");
   vi.stubEnv("ADS_PROVIDER", "adsense");
   vi.stubEnv("ADSENSE_CLIENT_ID", "ca-pub-1234567890123456");
   vi.stubEnv("ADSENSE_VERIFY", "false");
