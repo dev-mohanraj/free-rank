@@ -1,3 +1,5 @@
+import { developerAds } from "@/lib/advertising";
+import { DeveloperSlot } from "./DeveloperSlot";
 import { SponsorSlot } from "./SponsorSlot";
 import Link from "next/link";
 import { getCategoryCounts } from "@/lib/catalog";
@@ -18,6 +20,7 @@ export async function Directory({ isIndex = false, scenario }: {
     examples: entities.filter(item => item.categoryId === category.id || item.additionalCategoryIds?.includes(category.id))
       .sort((a,b) => a.name.localeCompare(b.name, "en")).slice(0, 3) }))
     .filter(category => category.count > 0).sort((a, b) => a.order - b.order);
+  const { active, pages } = developerAds();
   const url = env.NEXT_PUBLIC_SITE_URL;
   const json = {
     "@context": "https://schema.org",
@@ -34,6 +37,8 @@ export async function Directory({ isIndex = false, scenario }: {
   return (
     <main className="site-container pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, "\\u003c") }} />
+      {active && !!populated.length && pages.includes(isIndex ? "categories" : "home") &&
+        <DeveloperSlot key={isIndex ? "categories" : "home"} ad={active} />}
       <HeroSection isIndex={isIndex} count={entities.length} />
       <section id="categories" className="scroll-mt-40 border-t border-border-1 pt-5">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

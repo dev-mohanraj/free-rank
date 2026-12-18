@@ -116,4 +116,4 @@ Google OAuth is the only admin sign-in method. Migration 0004 was applied to Neo
 
 ### Phase 3A · Advertising readiness
 
-The [monetization dashboard](23-admin.md#phase-3a-monetization) supports private previews, manual revenue estimates, direct sponsorships and consent-gated AdSense slots. Public ads default to off. AdSense requires a publisher account, site review, ad unit IDs, commercial hosting and an external consent manager. Browser checks used a simulated script. Live earnings and real impressions remain unverified.
+The [monetization dashboard](23-admin.md#phase-3a-monetization) supports private previews, manual revenue estimates, direct sponsorships and consent-gated AdSense, Carbon Cover and EthicalAds placements. Public ads default to off. AdSense requires a publisher account, site review, ad unit IDs, commercial hosting and an external consent manager. Browser checks used a simulated script. Live earnings and real impressions remain unverified.

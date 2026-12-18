@@ -1,5 +1,6 @@
 "use client";
 
+import { isFreeRankOrigin } from "@/lib/site-origin";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 
@@ -17,23 +18,27 @@ function subscribe(update: () => void) {
 }
 
 function permitted() {
-  return window.location.origin === "https://freerank.dev" && window.freeRankAdsAllowed === true;
+  return isFreeRankOrigin(window.location.origin) && window.freeRankAdsAllowed === true;
 }
 
 function serverDefault() {
   return false;
 }
 
+export function useAdConsent() {
+  return useSyncExternalStore(subscribe, permitted, serverDefault);
+}
+
 export function AdSenseHead({ client }: { client: string }) {
   const pathname = usePathname();
-  const allowed = useSyncExternalStore(subscribe, permitted, serverDefault);
+  const allowed = useAdConsent();
   if (!allowed || /^\/(admin|preview)(\/|$)/.test(pathname)) return null;
   return <script async crossOrigin="anonymous"
     src={"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + client} />;
 }
 
 export function AdSenseUnit({ client, slot }: { client: string; slot: string }) {
-  const allowed = useSyncExternalStore(subscribe, permitted, serverDefault);
+  const allowed = useAdConsent();
   const [failed, setFailed] = useState(false);
 
   function requestAd(node: HTMLModElement | null) {

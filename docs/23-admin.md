@@ -44,7 +44,7 @@ Requests have a 15-second timeout and a five-second cooldown per server process.
 
 Open [Monetization](http://localhost:3000/admin?view=monetization) as an administrator. The preview only changes the URL. The estimator uses your inputs for monthly pageviews with ads, page RPM in USD and monthly costs. Gross revenue equals pageviews × RPM / 1,000. Break-even views round up to the next whole view. No live revenue or analytics are imported.
 
-One labeled placement follows the category grid on each populated page selected in `ADS_PLACEMENTS` (home, categories or both). Use one provider at a time. The preview cannot buy ads, generate impressions or change public settings. Microsoft, Media.net, Carbon Ads and EthicalAds are planning options. Keep ranking and scoring independent of payments.
+AdSense and direct sponsors use one labeled placement after the category grid on each populated page selected in `ADS_PLACEMENTS` (home, categories or both). Use one provider at a time. The preview cannot buy ads, generate impressions or change public settings. Microsoft, Media.net and Amazon currently support seller declarations only. Keep ranking and scoring independent of payments.
 
 ### Direct sponsorship
 
@@ -52,8 +52,21 @@ After commercial hosting and sponsorship approval, use `ADS_PROVIDER=direct` and
 
 ### Google AdSense
 
-1. Set ADS_PROVIDER=adsense and ADSENSE_CLIENT_ID to the public ca-pub identifier from Google. Set ADSENSE_VERIFY=true and leave ADS_ENABLED=false. Deploy and check https://freerank.dev/ads.txt before requesting review. The consent-gated AdSense code snippet is included on public pages while verification is enabled. Confirm that the seller record matches the account. With verification disabled the endpoint returns 404. This route currently supports one Google seller. See [Google’s site verification guide](https://support.google.com/adsense/answer/7584263?hl=en).
+1. Set ADS_PROVIDER=adsense and ADSENSE_CLIENT_ID to the public ca-pub identifier from Google. Set ADSENSE_VERIFY=true and leave ADS_ENABLED=false. Deploy and check https://freerank.dev/ads.txt before requesting review. The consent-gated AdSense code snippet is included on public pages while verification is enabled. Confirm that the seller record matches the account. Without any valid records the endpoint returns 404. See [Google’s site verification guide](https://support.google.com/adsense/answer/7584263?hl=en).
 2. Keep Auto ads off. Create a responsive display unit for each selected placement and set ADSENSE_HOME_SLOT and/or ADSENSE_CATEGORIES_SLOT to the corresponding 10-digit IDs. The dashboard checks configuration, without contacting Google to verify account approval.
 3. Connect a consent manager before activation. Follow [Google’s consent requirements](https://support.google.com/adsense/answer/13554116?hl=en). The repository does not include a consent vendor. In its initial callback and on every change, set window.freeRankAdsAllowed to the boolean decision for Google advertising, then dispatch a freerank:ads-consent event on window. This signal is internal to FreeRank. The consent manager must also provide Google's required signals. Do not infer consent from the environment. Missing consent suppresses the unit. Withdrawal unmounts it. A script already downloaded stays in memory until a full reload.
-4. Once Google approves the site and hosting supports commercial use, set ADSENSE_APPROVED=true and ADS_ENABLED=true and redeploy. Delivery requires production, database mode without fixtures, the https://freerank.dev origin and visitor permission. AdSense manages its own creatives and clicks.
+4. Once Google approves the site and hosting supports commercial use, set ADSENSE_APPROVED=true and ADS_ENABLED=true and redeploy. Delivery requires production, database mode without fixtures, the https://www.freerank.dev or https://freerank.dev origin and visitor permission. AdSense manages its own creatives and clicks.
 5. To pause either provider, set ADS_ENABLED=false and redeploy. Seller verification remains independent. To withdraw the Google record, also disable ADSENSE_VERIFY.
+
+### Other networks
+
+Leave ADS_PROVIDER=adsense while Google reviews the site. Alternative delivery is opt-in, using the same production, page selection and consent requirements. When switching networks the app stops including the Google loader and its automatic seller row. Check the resulting /ads.txt before launch.
+
+- [Carbon Ads](https://www.carbonads.net/join) starts at 10,000 monthly pageviews. Review its [exclusive placement requirements](https://www.carbonads.net/placement-policy). Use ADS_PROVIDER=carbon, CARBON_APPROVED=true and CARBON_SCRIPT_URL with the exact public HTTPS Carbon Cover script URL from your dashboard. The loader accepts only cdn.carbonads.com/carbon.js with serve, placement and format=cover. If Carbon issues another format, leave delivery off until the integration matches.
+- [EthicalAds](https://www.ethicalads.io/publishers/faq/) normally requires 50,000 monthly pageviews. Use ADS_PROVIDER=ethical and set ETHICALADS_PUBLISHER to the assigned public ID. Set ETHICALADS_APPROVED=true when authorized to run the client. Follow the [publisher guide](https://www.ethicalads.io/publisher-guide/) to request paid placement review. An enabled client does not imply paid approval.
+
+Each developer network uses a single desktop placement above the directory introduction. Verify the approved creative at desktop sizes. Mobile placements are disabled. No script is requested before the consent manager allows advertising. Turning ADS_ENABLED off stops new placements after redeployment.
+
+### Additional sellers
+
+Use ADS_TXT_EXTRA only for publisher-issued, public seller records such as [Media.net entries](https://www.media.net/ads/adstxt/). Keep the current ADS_PROVIDER to add records without switching delivery. Separate up to 100 rows with semicolons or newlines. Use one ad system domain, seller ID, DIRECT or RESELLER and optional certification ID per row. A malformed batch is ignored in full. The automatic Google record remains independent. Inspect the live file after deployment. Never paste dashboard credentials or JavaScript in this setting.
