@@ -77,3 +77,14 @@ The [private editorial desk](23-admin.md) adds Google sign-in, administrator and
 ## Phase 2C development checkpoint
 
 On 18 December 2026 the [development refresh](25-refresh.md) recorded nine ranked models and four unranked tools. The existing 13 published listings remained unchanged. The first snapshot establishes a baseline. Scheduled writes and launch gates remain open.
+
+## Phase 2D · Shared design and Changes
+
+The first increment introduces charcoal and violet dark mode, a matching light palette, mint highlights, active navigation and an original satellite illustration on /changes.
+
+- Select a snapshot in the last 90 days. Filters are shareable through the day and filter query parameters. The first snapshot establishes the baseline even when the stored additions count equals the catalog size.
+- Ranked membership comes from sourced daily metrics. Successful refresh summaries supply unranked membership. Only currently published listings receive public links. Historical totals can include withdrawn listings. Removed listings appear as counts.
+- Added requires complete membership for the previous snapshot. Rank changes require consecutive UTC days and matching score versions. An unranked listing has no score for that observation. Missing historical evidence stays unknown.
+- The free-tier feed is curated separately in `data/verified-plan-changes.json`. An editor records slug, UTC date (YYYY-MM-DD), before, after, source and HTTPS sourceUrl after checking the provider. The public feed shows the source name and links to the public listing. Raw monitoring warnings remain private.
+
+The remaining design work covers the homepage, category discovery, rankings, listing details, comparison flows and editorial dashboard. Production scheduling and launch criteria remain on the Phase 2C checklist.

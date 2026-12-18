@@ -47,7 +47,7 @@ test("restores a shared selection and excludes unverified commercial rights", as
 
 test("an empty catalog hides preset subscriptions and savings estimates", async ({ page }) => {
   await page.goto("/calculator?scenario=empty");
-  await expect(page.getByRole("status")).toContainText("No published entries yet");
+  await expect(page.getByRole("main").getByRole("status")).toContainText("No published entries yet");
   await expect(page.getByRole("checkbox", { name: /Cursor Pro/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Review free matches/ })).toHaveCount(0);
 });

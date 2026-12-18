@@ -77,6 +77,10 @@ describe.runIf(enabled)("PostgreSQL fixture contract", () => {
     expect(await repo.getMovement(first.id, "7d")).toBeNull();
     expect(await repo.getAttribution(first.id, "1d")).toEqual(latest?.attribution);
     expect(await repo.getCatalogDaily()).toEqual(seed.catalogDaily);
+    const window = await repo.getChangeWindow(seed.catalogDaily[0].date, seed.catalogDaily[1].date);
+    expect(window.metrics).toHaveLength(seed.metricsDaily.length);
+    expect(window.baseline).toBe(false);
+    expect(window.unranked).toEqual([]);
     expect(await repo.getBenchmarks(first.id)).toEqual(seed.benchmarks.filter(row => row.entityId === first.id));
     const tier = seed.paidTiers[0];
     expect(await repo.getPaidTiers(tier.entityId)).toContainEqual(tier);

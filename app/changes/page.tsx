@@ -10,9 +10,9 @@ export function generateMetadata(): Metadata {
   };
 }
 
-type Props = { searchParams: Promise<{ scenario?: string }> };
+type Props = { searchParams: Promise<{ scenario?: string; day?: string; filter?: string }> };
 
 export default async function ChangesPage({ searchParams }: Props) {
-  const repo = getRepository((await searchParams).scenario);
-  return <ChangeHistory snapshots={await repo.getCatalogDaily(90)} />;
+  const { scenario, day, filter } = await searchParams;
+  return <ChangeHistory repo={getRepository(scenario)} day={day} filter={filter} />;
 }

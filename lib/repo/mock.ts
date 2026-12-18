@@ -74,6 +74,13 @@ export const mockRepository: Repository = {
       .sort((a, b) => b.freeScore - a.freeScore);
   },
 
+  async getChangeWindow(date, previous) {
+    return {
+      metrics: metricsDailyData.filter(row => +row.date === +date || (previous && +row.date === +previous)),
+      unranked: [],
+      baseline: !catalogDailyData.some(row => +row.date < +date),
+    };
+  },
   async getStandings() { return new Map(); },
   async getMetricsDaily(entityId: string, days = 90) {
     // Use fixed reference date for deterministic static generation

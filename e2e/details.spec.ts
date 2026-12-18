@@ -19,3 +19,15 @@ test("changes separate demo catalog snapshots from verified events", async ({ pa
   await page.goto("/changes?scenario=empty");
   await expect(page.getByText(/Demo data from FreeRank/)).toHaveCount(0);
 });
+
+test("changes link to listings and support snapshot filters", async ({ page }) => {
+  await page.goto("/changes");
+  const rows = page.locator("main .snapshot-entry");
+  await expect(rows).toHaveCount(11);
+  await expect(rows.first()).toHaveAttribute("href", /^\/models\//);
+  await page.getByRole("link", { name: "Rank changes", exact: true }).click();
+  await expect(page.getByText("No public listings match this filter.")).toBeVisible();
+  await page.getByRole("link", { name: /December 8, 2026/ }).click();
+  await expect(page.getByText("Only catalog totals are available for this date.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

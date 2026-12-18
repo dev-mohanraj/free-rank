@@ -3,48 +3,46 @@
 
 :root {
   color-scheme: light;
-  /* Light theme — derived, not primary */
-  --surface-0: #ffffff;
-  --surface-1: #f8fafc;
-  --surface-2: #f1f5f9;
-  --surface-3: #e2e8f0;
-  --border-0: #e2e8f0;
-  --border-1: #cbd5e1;
-  --border-2: #94a3b8;
-  --text-0: #0f172a;
-  --text-1: #475569;
-  --text-2: #94a3b8;
-  --accent: #047857;
-  --accent-dim: #065f46;
-  --accent-bg: #d1fae5;
+  --surface-0: #fcfbff;
+  --surface-1: #f6f4fb;
+  --surface-2: #eeeaf8;
+  --surface-3: #e4ddf4;
+  --border-0: #e5dff0;
+  --border-1: #cdc4df;
+  --border-2: #9386ac;
+  --text-0: #1a1526;
+  --text-1: #544c66;
+  --text-2: #716782;
+  --accent: #6940c2;
+  --accent-dim: #50309b;
+  --accent-bg: #eee7ff;
   --on-accent: #ffffff;
-  --success: #059669;
-  --warning: #f59e0b;
-  --danger: #dc2626;
-  --info: #2563eb;
+  --success: #047354;
+  --warning: #945600;
+  --danger: #bc2347;
+  --info: #245bba;
 }
 
 .dark {
   color-scheme: dark;
-  /* Dark theme — primary (brand ink #101B1A, mint #19C98A) */
-  --surface-0: #101B1A;
-  --surface-1: #152421;
-  --surface-2: #1A2C28;
-  --surface-3: #213631;
-  --border-0: #22332F;
-  --border-1: #2C423D;
-  --border-2: #3A544E;
-  --text-0: #F7FAF9;
-  --text-1: #A7B6B0;
-  --text-2: #7D8F89;
-  --accent: #19C98A;
-  --accent-dim: #72F2C0;
-  --accent-bg: #0F3A2D;
-  --on-accent: #0b0d10;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --info: #3b82f6;
+  --surface-0: #0b0b0f;
+  --surface-1: #17151e;
+  --surface-2: #211e2c;
+  --surface-3: #302a40;
+  --border-0: #2a2636;
+  --border-1: #393348;
+  --border-2: #63597b;
+  --text-0: #faf9fa;
+  --text-1: #b8b1c9;
+  --text-2: #9e95b2;
+  --accent: #b398ff;
+  --accent-dim: #cbbaff;
+  --accent-bg: #30244f;
+  --on-accent: #100c1c;
+  --success: #51dfb1;
+  --warning: #ffc365;
+  --danger: #ff829c;
+  --info: #89baff;
 }
 
 @theme inline {
@@ -94,7 +92,7 @@
   left: 10%;
   width: 400px;
   height: 400px;
-  background: rgba(25, 201, 138, 0.10);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .orb-2 {
@@ -102,7 +100,7 @@
   right: 10%;
   width: 500px;
   height: 500px;
-  background: rgba(114, 242, 192, 0.08);
+  background: color-mix(in srgb, var(--success) 9%, transparent);
 }
 
 .search-input {
@@ -125,7 +123,7 @@
 }
 
 .search-input:focus {
-  border-color: var(--brand);
+  border-color: var(--accent);
   box-shadow: none;
 }
 
@@ -145,14 +143,14 @@
 }
 
 .tag:hover {
-  background-color: var(--brand);
-  color: var(--on-brand);
+  background-color: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Button-style links (bcraft primary button, FreeRank colors) */
 .btn-primary-custom {
-  background-color: var(--brand);
-  color: var(--on-brand);
+  background-color: var(--accent);
+  color: var(--on-accent);
   border: none;
   padding: 0.6rem 1.5rem;
   border-radius: 8px;
@@ -168,7 +166,7 @@
 .btn-primary-custom:hover {
   opacity: 0.9;
   transform: translateY(-1px);
-  color: var(--on-brand);
+  color: var(--on-accent);
 }
 
 * {
@@ -246,6 +244,7 @@ body {
   white-space: nowrap;
 }
 
+.site-header a[aria-current="page"],
 .site-nav-link:hover,
 .site-nav-link:focus-visible {
   color: var(--accent);
@@ -255,7 +254,7 @@ body {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   padding-inline: 0.875rem;
   background: var(--accent);
   color: var(--on-accent);
@@ -738,6 +737,7 @@ tr:hover {
 }
 
 .page-intro h1 {
+  font-weight: 750;
   margin: 0.5rem 0 0.75rem;
   color: var(--text-0);
   font-size: clamp(1.75rem, 3vw, 2rem);
@@ -1306,6 +1306,7 @@ tr:hover {
 }
 
 .content-section h2 {
+  font-weight: 650;
   margin: 0.375rem 0 1rem;
   color: var(--text-0);
   font-size: 1.375rem;
@@ -1497,4 +1498,21 @@ label {
   margin-bottom: 0.25rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.changes-page nav a[aria-current="page"],
+.changes-page nav a[aria-current="page"]:hover {
+  color: var(--on-accent);
+}
+
+.changes-page .snapshot-entry {
+  color: var(--text-0);
+}
+
+.changes-page .snapshot-entry:hover {
+  color: var(--accent);
+}
+
+.changes-page .snapshot-entry:focus-visible {
+  outline-offset: -2px;
 }

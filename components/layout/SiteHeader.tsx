@@ -1,3 +1,4 @@
+import { NavLink } from "./NavLink";
 import Image from "next/image";
 import { isDemoMode } from "@/lib/env";
 import Link from "next/link";
@@ -34,9 +35,7 @@ export function SiteHeader() {
         </Link>
         <nav className="site-nav site-nav-desktop" aria-label="Main navigation">
           {navigation.map(([href, label]) => (
-            <Link key={href} href={href} className="site-nav-link">
-              {label}
-            </Link>
+            <NavLink key={href} href={href} label={label} />
           ))}
 
           <Link href="/calculator" className="site-nav-cta">
@@ -50,7 +49,7 @@ export function SiteHeader() {
       </div>
       <nav className="site-nav-mobile" aria-label="Quick navigation">
         {navigation.map(([href, label]) => (
-          <Link key={href} href={href}>{label}</Link>
+          <NavLink key={href} href={href} label={label} />
         ))}
       </nav>
       {isDemoMode && (

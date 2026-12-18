@@ -1,5 +1,6 @@
 import { and, arrayContains, asc, desc, eq, gte, ilike, lte, or, sql } from "drizzle-orm";
 import { movement, type Standing } from "@/lib/rankings";
+import { runSummary } from "@/lib/refresh";
 import { z } from "zod";
 import type { EntityFilters, Repository } from "@/lib/repo";
 import {
@@ -9,7 +10,7 @@ import {
 import { getDatabase } from "./client";
 import {
   benchmarks, catalogDaily, categories, clicks, comparisonPages, entities,
-  metricsDaily, offers, paidTiers, providers,
+  metricsDaily, offers, paidTiers, providers, refreshRuns,
 } from "./schema";
 
 const uuid = z.string().uuid();
@@ -105,6 +106,25 @@ export const dbRepository: Repository = {
   },
   getPublishedEntities: () => listEntities({ publishedOnly: true }),
   searchEntities: query => listEntities({ publishedOnly: true }, query),
+  async getChangeWindow(date, previous) {
+    const db = getDatabase();
+    const [rows, runs, earlier] = await Promise.all([
+      db.select().from(metricsDaily).where(or(eq(metricsDaily.date, date),
+        previous ? eq(metricsDaily.date, previous) : undefined)),
+      db.select({ finished: refreshRuns.finishedAt, summary: refreshRuns.summary }).from(refreshRuns)
+        .where(and(eq(refreshRuns.status, "success"), gte(refreshRuns.finishedAt, previous ?? date),
+          lte(refreshRuns.finishedAt, new Date(+date + day - 1)))),
+      db.select({ date: catalogDaily.date }).from(catalogDaily).orderBy(asc(catalogDaily.date)).limit(1),
+    ]);
+    const unranked = runs.flatMap(run => {
+      const parsed = runSummary.safeParse(run.summary);
+      if (!run.finished || !parsed.success) return [];
+      const date = new Date(run.finished.toISOString().slice(0, 10));
+      return parsed.data.unranked.map(({ id }) => ({ id, date }));
+    });
+    return { metrics: rows.filter(row => row.source && row.sourceUrl).map(row => metricsDailySchema.parse(optionalFields(row))),
+      unranked, baseline: earlier.length > 0 && +earlier[0].date === +date };
+  },
   async getStandings() {
     const standings = new Map<string, Standing>();
     const [latest] = await getDatabase().select({ date: catalogDaily.date }).from(catalogDaily)
