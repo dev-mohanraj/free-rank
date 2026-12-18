@@ -4,9 +4,9 @@ import { sections } from "@/lib/publication";
 import type { Lead } from "./leads";
 import { manage } from "./admin-actions";
 
-export const field = "min-w-0 rounded-lg border border-border-1 bg-surface-0 px-3 py-2 text-sm text-text-0";
-export const button = "rounded-lg border border-border-1 bg-surface-1 px-3 py-2 text-sm font-medium hover:border-accent";
-export const primary = "rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-accent";
+export const field = "form-field";
+export const button = "button button-secondary";
+export const primary = "button button-primary";
 export const revision = (item: DeskItem) => item.identity + ":" + item.previousId;
 
 export function EntryEditor({ item, lead }: { item?: DeskItem; lead?: Lead }) {

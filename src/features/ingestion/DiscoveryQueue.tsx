@@ -46,8 +46,8 @@ export async function DiscoveryQueue({ params, admin = false, canDraft = false, 
       <form action={path + "#discovery"} className="flex flex-wrap items-center gap-3">
         {admin && <input type="hidden" name="view" value="discovery" />}
         <label className="flex items-center gap-2"><input type="checkbox" name="duplicates" value="1" defaultChecked={duplicates} />Possible duplicates only</label>
-        <input className="min-w-0 flex-1 rounded-lg border border-border-1 bg-surface-1 p-3" type="search" aria-label="Search discovery queue" placeholder="Model, provider or source" name="q" defaultValue={q} />
-        <button className="text-accent">Search</button>
+        <input className="form-field grow basis-48" type="search" aria-label="Search discovery queue" placeholder="Model, provider or source" name="q" defaultValue={q} />
+        <button className="button button-primary">Search</button>
       </form>
       <p className="my-4">{rows.length ? number.format(rows.length) + " matches" : "No matches. Try a different name."}</p>
       <ul className="divide-y divide-border-1">

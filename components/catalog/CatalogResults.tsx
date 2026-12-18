@@ -11,7 +11,7 @@ const access = {
   downloadable: "Downloadable",
   inbuilt: "Built in",
 };
-const field = "w-full rounded-lg border border-border-1 bg-surface-1 p-3 text-base text-text-0";
+const field = "form-field w-full";
 
 export async function CatalogResults({ params, category }: { params: CatalogParams; category?: Category }) {
   const repo = getRepository(typeof params.scenario === "string" ? params.scenario : undefined);
@@ -51,8 +51,8 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
         <p className="text-text-1">{category?.description ?? (ranked ? "Daily rankings · Target refresh 12:00 UTC · Movement compares consecutive days." : "Browse by name while we verify the data behind Free Score.")}</p>
       </header>
       <form key={JSON.stringify(filters)} action={path} method="get" role="search"
-        className="grid gap-4 text-sm text-text-1 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="sm:col-span-2">Search
+        className={`grid items-end gap-3 text-sm text-text-1 sm:grid-cols-2 [&>label]:grid [&>label]:gap-1.5 ${category ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+        <label className={category ? "" : "sm:col-span-2"}>Search
           <input type="search" className={field} name="q" defaultValue={filters.q} placeholder="Task, subscription or AI model" />
         </label>
         {!category && <label>Category

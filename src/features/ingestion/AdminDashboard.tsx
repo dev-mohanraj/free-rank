@@ -70,7 +70,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_4fr]">
       <aside className="min-w-0 rounded-xl border border-border-1 bg-surface-1 p-3 lg:sticky lg:top-24">
-        {editor && <Link className={primary + " mb-3 block text-center"} href="/admin?view=new">+ New listing</Link>}
+        {editor && <Link className={primary + " mb-3 w-full"} href="/admin?view=new">+ New listing</Link>}
         <nav aria-label="Editorial navigation" className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
           {Object.entries(views).map(([key, title]) => <Link key={key} href={"/admin?view=" + key}
             aria-current={view === key ? "page" : undefined}
@@ -129,10 +129,10 @@ export async function AdminDashboard({ params }: { params: Params }) {
             <h2 className="text-xl font-semibold">{views[view as keyof typeof views]}</h2>
             <p className="text-sm text-text-1">Approval stays private. Publish individually after checking the evidence.</p>
           </div>
-          <form className="flex flex-wrap gap-2" action="/admin">
+          <form className="grid min-w-0 items-end gap-2 sm:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_auto]" action="/admin">
             <input type="hidden" name="view" value={view} />
             <input name="q" type="search" aria-label="Search listings" defaultValue={q}
-              placeholder="Search by name, provider or category" className={field + " flex-auto"} />
+              placeholder="Search by name, provider or category" className={field} />
             <select className={field} name="category" defaultValue={category} aria-label="Filter category">
               <option value="">All categories</option>
               {Object.entries(sections).map(([slug, label]) => <option key={slug} value={slug}>{label}</option>)}

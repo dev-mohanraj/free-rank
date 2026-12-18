@@ -22,10 +22,10 @@ export function SiteHeader() {
           aria-label="FreeRank home"
         >
           <Image
-            sizes="28px"
+            sizes="26px"
             src="/brand/freerank-icon.svg"
-            width="28"
-            height="28"
+            width="26"
+            height="26"
             alt=""
             className="block"
           />
@@ -38,12 +38,12 @@ export function SiteHeader() {
             <NavLink key={href} href={href} label={label} />
           ))}
 
-          <Link href="/calculator" className="site-nav-cta">
-            Build a free stack
-          </Link>
         </nav>
         <div className="site-header-actions">
-          <Link href="/calculator" className="site-nav-cta mobile-calculator">Calculator</Link>
+          <Link href="/calculator" className="site-nav-cta">
+            <span className="hidden sm:inline">Build a free stack</span>
+            <span className="sm:hidden">Calculator</span>
+          </Link>
           <ThemeToggle />
         </div>
       </div>

@@ -88,3 +88,11 @@ The first increment introduces charcoal and violet dark mode, a matching light p
 - The free-tier feed is curated separately in `data/verified-plan-changes.json`. An editor records slug, UTC date (YYYY-MM-DD), before, after, source and HTTPS sourceUrl after checking the provider. The public feed shows the source name and links to the public listing. Raw monitoring warnings remain private.
 
 The remaining design work covers the homepage, category discovery, rankings, listing details, comparison flows and editorial dashboard. Production scheduling and launch criteria remain on the Phase 2C checklist.
+
+### Phase 2D · Brand and control consistency
+
+The violet F and rank bars now identify the header, browser icon, Apple icon and social preview. The header groups the stack builder with the theme switch. The switch keeps the accessible name “Dark theme” and persists the selected theme.
+
+Use the shared `.button` and `.form-field` classes for forms. Control height is 38px on desktop and 44px on coarse pointers. The compact header uses separate 34px and 40px targets. Standard HTML selects keep native keyboard and touch behavior. Browsers with customizable select support use themed desktop menus.
+
+The regression checks in `e2e/controls.spec.ts` cover theme persistence, field and button alignment, and calculator fit at 320px. Check signed-in editorial forms separately with an authorized account.

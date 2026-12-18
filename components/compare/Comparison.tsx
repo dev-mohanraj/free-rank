@@ -40,17 +40,17 @@ export async function ComparisonBuilder({ initial, message, scenario }: { scenar
       <p>Pick two contenders. Check where they run and which terms apply.</p>
       {message && <p role="alert">{message}</p>}
       {entries.length < 2 ? <p>We need two published entries to compare.</p> : (
-        <form action="/compare/result" method="get" className="grid gap-4 sm:grid-cols-2">
+        <form action="/compare/result" method="get" className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
           {["a", "b"].map((key) => (
             <label key={key} className="grid min-w-0 gap-2">
               {key === "a" ? "First choice" : "Second choice"}
-              <select className="w-full min-w-0 rounded-lg border border-border-0 bg-surface-1 p-3" required name={key} defaultValue={key === "a" ? first?.slug ?? "" : ""}>
+              <select className="form-field w-full" required name={key} defaultValue={key === "a" ? first?.slug ?? "" : ""}>
                 <option value="">Choose a model or tool</option>
                 {entries.map((entry) => <option key={entry.id} value={entry.slug}>{entry.name}</option>)}
               </select>
             </label>
           ))}
-          <button className="justify-self-start rounded-lg bg-accent px-5 py-3 font-semibold text-on-accent" type="submit">Compare choices →</button>
+          <button className="button button-primary" type="submit">Compare choices →</button>
         </form>
       )}
       {links.length > 0 && (
