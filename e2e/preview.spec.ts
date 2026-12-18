@@ -9,6 +9,9 @@ test("development review separates tool plans from model candidates", async ({ p
   for (const name of ["Grok", "Claude"]) {
     await expect(entries.filter({ hasText: name }).filter({ hasText: "Free app plan" })).toHaveCount(1);
   }
+  for (const name of ["ElevenLabs", "Tavily", "Firecrawl", "Descript", "Grammarly"]) {
+    await expect(page.getByRole("heading", { name, exact: true }).first()).toBeVisible();
+  }
   await expect(entries.filter({ hasText: "Gemini API" })).toContainText("Free API tier");
   await expect(entries.filter({ hasText: "Flint 1.1" })).toContainText("recursive/flint-v1.1:free");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

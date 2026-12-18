@@ -96,3 +96,15 @@ The violet F and rank bars now identify the header, browser icon, Apple icon and
 Use the shared `.button` and `.form-field` classes for forms. Control height is 38px on desktop and 44px on coarse pointers. The compact header uses separate 34px and 40px targets. Standard HTML selects keep native keyboard and touch behavior. Browsers with customizable select support use themed desktop menus.
 
 The regression checks in `e2e/controls.spec.ts` cover theme persistence, field and button alignment, and calculator fit at 320px. Check signed-in editorial forms separately with an authorized account.
+
+### Phase 2D.2–2D.4 · Discovery, comparison and administration
+
+The directory now includes an illustrated search header and category cards with links to up to three published entries. The listing examples are alphabetical. Rankings, comparisons and model pages display sourced Free Scores with observation dates. Unranked entries stay visible. The editorial desk groups catalog, research and operational views, with a separate refresh summary for manual and scheduled activity. The summary includes manual runs in its successful-day count. Google OAuth and the verified-address allowlist remain in effect.
+
+### Phase 2E · Development verification on 18 December 2026
+
+- Added five private candidates for audio, research, development, video and writing. Verify the shared pricing observation, access conditions and commercial rights before individual publication.
+- The [development refresh](25-refresh.md) is configured. A first scheduled result, seven consecutive successful daily runs, production deployment, additional published coverage and real user adoption remain unverified.
+- Local mock production build checks returned one H1 and canonical metadata on 13 routes. All 53 internal links checked returned successful responses. Mobile Lighthouse performance was 99 on the homepage and 100 on rankings and compare. Accessibility was 100 on those three routes. These are local measurements.
+- The modern browser shared script payload measured 147,075 bytes gzip, excluding the legacy noModule polyfill. The 100 KB shared target remains open. The highest route total measured was 150,400 bytes on the calculator. Measure again before release.
+- An isolated PostgreSQL dump and restore preserved fixture counts for entities, metrics, snapshots and migrations. A restore exercise with the actual production backup remains outstanding.

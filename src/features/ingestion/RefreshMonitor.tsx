@@ -10,11 +10,22 @@ export async function RefreshMonitor() {
   const successes = rows.flatMap(row => row.status === "success" && row.finishedAt ? [row.finishedAt] : []);
   const days = successes.map(day => day.toISOString().slice(0, 10));
   const now = new Date();
+  const consecutive = streak(days, now);
+  const failures = rows.filter(row => row.status === "failed").length;
   return <section className="space-y-4">
     <h2 className="text-xl font-semibold">Refresh status</h2>
     <p>Daily target · 12:00 UTC (5:30 PM IST)</p>
     {!rows.length && <p>No refresh attempts recorded.</p>}
-    <p>Last success · {successes.length ? date.format(successes[0]) + " UTC" : "None"} · {number.format(streak(days, now))} consecutive successful days (goal 7)</p>
+    <dl className="grid gap-3 sm:grid-cols-3">
+      <div className="rounded-xl bg-surface-1 p-4"><dt className="text-sm text-text-1">Last success</dt>
+        <dd className="mt-2 font-semibold">{successes.length ? date.format(successes[0]) + " UTC" : "None"}</dd></div>
+      <div className="rounded-xl bg-surface-1 p-4"><dt className="text-sm text-text-1">Consecutive days</dt>
+        <dd className="mt-2 text-xl font-semibold text-success">{number.format(consecutive)} / 7</dd>
+        <dd className="text-xs text-text-1">Includes manual runs</dd></div>
+      <div className="rounded-xl bg-surface-1 p-4"><dt className="text-sm text-text-1">Failed attempts</dt>
+        <dd className={"mt-2 text-xl font-semibold " + (failures ? "text-warning" : "text-text-0")}>{number.format(failures)}</dd>
+        <dd className="text-xs text-text-1">Out of {number.format(rows.length)} recent attempts</dd></div>
+    </dl>
     {rows.map((row, index) => {
       const result = runSummary.safeParse(row.summary);
       const data = result.success ? result.data : null;

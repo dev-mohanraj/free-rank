@@ -16,7 +16,7 @@ export default function MethodologyPage() {
     <main className="site-container space-y-8 py-12">
       <Link href="/state" className="text-accent underline">← The State of Free AI</Link>
       <h1 className="text-5xl font-bold tracking-tight">How Free Score works</h1>
-      <p className="max-w-prose">Version 1 is in testing. We withhold public scores until the input data has been reviewed. Advertising, affiliate clicks and sponsorships never contribute to the score.</p>
+      <p className="max-w-prose">Version 1 uses verified observations. A listing without a mapped signal stays unranked. Advertising, affiliate clicks and sponsorships never contribute to the score.</p>
       <table className="w-full max-w-prose text-left">
         <caption className="pb-4 text-left font-bold">Weight of each factor</caption>
         <thead><tr><th>Factor</th><th>Standard</th><th>Low activity</th></tr></thead>

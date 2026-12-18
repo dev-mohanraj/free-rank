@@ -36,7 +36,7 @@ export async function Directory({ isIndex = false, scenario }: {
       <HeroSection isIndex={isIndex} count={entities.length} />
       <section id="categories" className="scroll-mt-40 border-t border-border-1 pt-5">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-mono text-sm uppercase tracking-widest">{isIndex ? "Browse by task" : "01 / Explore by category"}</h2>
+          <h2 className="font-mono text-sm uppercase tracking-widest">{isIndex ? "Browse by task" : "Explore by category"}</h2>
           {!isIndex && <Link className="text-sm text-accent hover:underline" href="/categories">All categories →</Link>}
         </div>
         <CategoryGrid categories={populated} />

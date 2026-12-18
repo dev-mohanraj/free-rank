@@ -70,7 +70,7 @@ export function CategoryGrid({ categories }: CategoryGridProps) {
     <div className={`grid gap-4 sm:grid-cols-2 ${categories.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
       {categories.map(({ id, slug, name, description, count, examples }) => (
         <article key={id} className="flex min-w-0 flex-col rounded-2xl border border-border-1 bg-surface-1 p-5 hover:border-accent">
-          <Link href={`/categories/${slug}`} className="group flex flex-1 flex-col">
+          <Link href={`/categories/${slug}`} className="group flex flex-col">
             <span className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs text-text-1">{countFormat.format(count)} {count === 1 ? "entry" : "entries"}</span>
               <CategoryArtwork slug={slug} />

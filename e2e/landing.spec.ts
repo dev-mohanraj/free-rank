@@ -20,7 +20,7 @@ test.describe("Landing Page", () => {
   });
 
   test("calculator link navigates correctly", async ({ page }) => {
-    await page.locator('main a[href="/calculator"]').click();
+    await page.getByRole("main").getByRole("link", { name: /Build a free stack/ }).click();
     await expect(page).toHaveURL(/.*calculator/);
   });
 

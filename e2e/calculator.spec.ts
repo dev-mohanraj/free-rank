@@ -7,7 +7,7 @@ test.describe("Free stack planner", () => {
 
   test("starts with an honest empty state", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "See what you could replace" })).toBeVisible();
-    await expect(page.getByRole("status")).toContainText("Select a subscription");
+    await expect(page.getByRole("main").getByRole("status")).toContainText("Select a subscription");
     await expect(page.getByRole("button", { name: /Review free matches/ })).toBeDisabled();
   });
 

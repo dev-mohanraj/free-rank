@@ -20,6 +20,11 @@ const views = {
   queue: "Review queue", all: "All listings", tool: "Tools", model: "Models", published: "Published", archive: "Archive",
   discovery: "Discovery", pricing: "Pricing monitor", categories: "Categories", history: "Ranking history", audit: "Audit log", settings: "Settings",
 };
+const groups = [
+  { title: "Catalog", keys: ["queue", "all", "tool", "model", "published", "archive"] },
+  { title: "Research", keys: ["discovery", "pricing", "categories"] },
+  { title: "Operations", keys: ["monitor", "history", "audit", "settings"] },
+] as const;
 const states = ["Pending", "Held", "Approved", "Published", "Archived"];
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 const number = new Intl.NumberFormat("en");
@@ -29,18 +34,18 @@ export async function AdminDashboard({ params }: { params: Params }) {
   const read = (key: string) => typeof params[key] === "string" ? params[key].trim() : "";
   const error = read("error");
   if (!adminConfig()) return (
-    <section className="content-section">
+    <section className="content-section max-w-lg rounded-2xl border border-border-1 bg-surface-1 p-6">
       <h2>Administrator sign-in is not configured</h2>
       <p className="my-3 text-text-1">Shared review is locked. Configure Google sign-in, the administrator allowlist and the database before signing in.</p>
     </section>
   );
   const actor = await currentAdmin();
   if (!actor) return (
-    <section className="content-section">
+    <section className="content-section max-w-lg rounded-2xl border border-border-1 bg-surface-1 p-6">
       <h2>Sign in to review submissions</h2>
       <p className="my-3 text-text-1">Use a verified Google account on the FreeRank team list.</p>
       {error && <p role="alert" className="mb-4 text-warning">Sign-in failed or access was denied. Check your account and try again.</p>}
-      <form action={signIn}><button className={button}>Continue with Google</button></form>
+      <form action={signIn}><button className={primary}>Continue with Google</button></form>
     </section>
   );
   const { entries, recent } = await catalogDesk(await candidates());
@@ -68,15 +73,20 @@ export async function AdminDashboard({ params }: { params: Params }) {
   const lead = view === "new" && editor ? await findLead(read("lead")) : undefined;
   const selected = entries.find(item => item.slug === read("slug"));
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_4fr]">
-      <aside className="min-w-0 rounded-xl border border-border-1 bg-surface-1 p-3 lg:sticky lg:top-24">
+    <div className="grid items-start gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <aside className="min-w-0 rounded-xl border border-border-1 bg-surface-1 p-3 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto">
         {editor && <Link className={primary + " mb-3 w-full"} href="/admin?view=new">+ New listing</Link>}
-        <nav aria-label="Editorial navigation" className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
-          {Object.entries(views).map(([key, title]) => <Link key={key} href={"/admin?view=" + key}
-            aria-current={view === key ? "page" : undefined}
-            className={"rounded-lg px-3 py-2 text-sm hover:bg-surface-2 " + (view === key ? "bg-surface-3 font-semibold text-accent" : "text-text-1")}>
-            {title}
-          </Link>)}
+        <nav aria-label="Editorial navigation" className="space-y-4">
+          {groups.map(group => <div key={group.title}>
+            <h2 className="mb-1 px-2 text-xs font-semibold uppercase tracking-widest text-text-2">{group.title}</h2>
+            <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
+              {group.keys.map(key => <Link key={key} href={"/admin?view=" + key}
+                aria-current={view === key ? "page" : undefined}
+                className={"rounded-lg px-2 py-2 text-sm hover:bg-surface-2 " + (view === key ? "bg-accent-bg font-semibold text-accent" : "text-text-1")}>
+                {views[key]}
+              </Link>)}
+            </div>
+          </div>)}
         </nav>
         <div className="mt-4 border-t border-border-1 px-2 pt-3 text-sm">
           <strong>{editor ? "Administrator" : "Read only"}</strong>
@@ -90,10 +100,12 @@ export async function AdminDashboard({ params }: { params: Params }) {
           "No changes saved. Check permissions, selection and required fields."}</p> :
           read("saved") && <p role="status" className="text-accent">Changes saved · {read("saved")}</p>}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {states.slice(0, 4).map(state => <Link key={state} className="rounded-xl border border-border-1 bg-surface-1 p-4 hover:border-accent"
+          {states.slice(0, 4).map(state => <Link key={state} className={"rounded-xl border bg-surface-1 p-4 hover:border-accent " +
+            ((view === "published" ? state === "Published" : view === "queue" && status === state) ? "border-accent" : "border-border-1")}
             href={state === "Published" ? "/admin?view=published" : "/admin?status=" + state}>
             <span className="text-sm text-text-1">{state}</span>
-            <strong className="block text-3xl">{number.format(entries.filter(item => item.state === state).length)}</strong>
+            <strong className={"mt-1 block text-3xl tabular-nums " + (state === "Published" ? "text-success" :
+              state === "Held" ? "text-warning" : state === "Approved" ? "text-accent" : "text-text-0")}>{number.format(entries.filter(item => item.state === state).length)}</strong>
           </Link>)}
         </div>
         {view === "new" || view === "edit" ? editor && (view === "new" ||
@@ -106,7 +118,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
         view === "settings" ? <section className="space-y-3">
           <h2 className="text-xl font-semibold">Access settings</h2>
           <p>Google sign-in · {editor ? "Administrator" : "Read only"}</p>
-          <p className="text-sm text-text-1">Team access is managed through the server email allowlists. Sessions expire after eight hours.</p>
+          <p className="text-sm text-text-1">Team access requires a verified Google email on the server allowlist. Sessions expire after eight hours. You can use a passkey through your Google account.</p>
           <p className="text-sm text-text-1">Publication requires individual confirmation. No automatic publishing is enabled.</p>
         </section> :
         view === "monitor" ? <RefreshMonitor /> :
@@ -126,7 +138,10 @@ export async function AdminDashboard({ params }: { params: Params }) {
           </Link>)}
         </section> : <>
           <div>
-            <h2 className="text-xl font-semibold">{views[view as keyof typeof views]}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-2xl font-bold">{views[view as keyof typeof views]}</h2>
+              {(status || q || category) && <Link className="text-sm" href={"/admin?view=" + view}>Clear filters</Link>}
+            </div>
             <p className="text-sm text-text-1">Approval stays private. Publish individually after checking the evidence.</p>
           </div>
           <form className="grid min-w-0 items-end gap-2 sm:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_auto]" action="/admin">
@@ -152,7 +167,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
           </div>
           {!rows.length && <p className="rounded-xl border border-border-1 p-5">No listings here yet.</p>}
           <ul className="space-y-3">
-            {rows.map(item => <li key={item.identity} className="rounded-xl border border-border-1 bg-surface-1 p-4">
+            {rows.map(item => <li key={item.identity} className="rounded-2xl border border-border-1 bg-surface-1 p-5">
               <div className="flex flex-wrap items-center gap-3">
                 {bulk && item.state === "Pending" && item.eligible && <input form="bulk" type="checkbox"
                   name="selection" value={revision(item)} aria-label={"Select " + item.name} />}
