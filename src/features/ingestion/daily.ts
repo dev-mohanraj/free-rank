@@ -24,7 +24,7 @@ export function pricingAlerts(current: z.infer<typeof pricingSchema>, previous: 
 }
 
 export async function collect(previous: z.infer<typeof pricingSchema> = []) {
-  const summary: Summary = { sources: {}, alerts: [], missing: [], ranked: 0 };
+  const summary: Summary = { sources: {}, alerts: [], missing: [], unranked: [], ranked: 0 };
   async function attempt<T>(name: string, load: () => Promise<T>) {
     try {
       const data = await load();
@@ -73,6 +73,7 @@ type Published = Awaited<ReturnType<typeof publishedRows>>;
 type Github = Awaited<ReturnType<typeof readRepositories>>;
 export function dailyInputs(entries: Published, review: ReviewBatch | null, github: Github | null) {
   const missing: string[] = [];
+  const unranked: Summary["unranked"] = [];
   const rows = entries.flatMap(({ id, slug, name, categoryId, providerId, docsUrl, website, repoUrl, license, kind }) => {
     const match = review?.drafts.find(model => model.slug === slug && kind === "model" &&
       model.license === license && docsUrl === "https://huggingface.co/" + model.hubId &&
@@ -84,13 +85,14 @@ export function dailyInputs(entries: Published, review: ReviewBatch | null, gith
       return { source, sourceUrl, asOf, ingestedAt, value };
     }
     if (!match && repo?.stars == null) {
-      missing.push(slug);
+      if (models.some(model => model.slug === slug) || Object.hasOwn(repos, slug)) missing.push(slug);
+      else unranked.push({ id, slug });
       return [];
     }
     return [{ id, name, categoryId, providerId, signals: {
-      downloads: match ? signal(match.card, match.card.downloads) : undefined,
-      stars: repo?.stars != null ? signal(repo, repo.stars) : undefined,
+      ...(match ? { downloads: signal(match.card, match.card.downloads) } : {}),
+      ...(repo?.stars != null ? { stars: signal(repo, repo.stars) } : {}),
     } }];
   });
-  return { missing, inputs: missing.length || !rows.length ? [] : scoreBatch.parse(rows) };
+  return { missing, unranked, inputs: missing.length || !rows.length ? [] : scoreBatch.parse(rows) };
 }

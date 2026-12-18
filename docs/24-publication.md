@@ -27,4 +27,4 @@ The audit log displays the 30 latest actions with administrator and UTC time. Ol
 3. Choose **Save draft**. The server checks the original snapshot again. If it changed, reopen Discovery to review the latest evidence. A successful save stores the private entity, discovery observation and creation event together. The original feed evidence stays attached after edits. A renamed duplicate of an imported route is rejected.
 4. Follow the normal approval and publication steps. Discovery saves no scores or rankings.
 
-Discovery reads the local file produced by `pnpm ingest --discover`. The deployed application requires access to that snapshot for new imports. Existing imported drafts retain their evidence in PostgreSQL.
+Discovery uses the latest [shared refresh evidence](25-refresh.md) in database mode, with the local file from `pnpm ingest --discover` as a fallback. Existing imported drafts retain their evidence in PostgreSQL.

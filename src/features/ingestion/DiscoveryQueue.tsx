@@ -8,7 +8,7 @@ const number = new Intl.NumberFormat("en");
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 
 export async function DiscoveryQueue({ params, admin = false, canDraft = false, entries = [] }: { entries?: DeskItem[]; admin?: boolean; canDraft?: boolean; params: Record<string, string | string[] | undefined> }) {
-  const data = await savedDiscovery();
+  const data = await savedDiscovery(admin);
   if (typeof data === "string") {
     return <p id="discovery" className="mt-10">{data === "missing" ? "No discovery snapshot yet." : "Cannot read the discovery snapshot."} Run <code>pnpm ingest --discover</code> to refresh.</p>;
   }

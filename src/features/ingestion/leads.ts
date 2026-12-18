@@ -4,8 +4,13 @@ import type { z } from "zod";
 import { discoveryEvidence } from "@/lib/publication";
 import { discoverySchema } from "./discovery";
 
-export async function savedDiscovery() {
+export async function savedDiscovery(shared = false) {
   try {
+    if (shared && process.env.DATA_MODE === "db") {
+      const { latestFeed } = await import("@/db/refresh");
+      const snapshot = await latestFeed("discovery");
+      if (snapshot != null) return discoverySchema.parse(snapshot);
+    }
     const content = await readFile(".local/ingestion/discovery.json", "utf8");
     return discoverySchema.parse(JSON.parse(content));
   } catch (error) {
@@ -42,7 +47,7 @@ export type Lead = ReturnType<typeof leads>[number];
 
 export async function findLead(id: string) {
   if (!/^[a-f0-9]{64}$/.test(id)) return;
-  const snapshot = await savedDiscovery();
+  const snapshot = await savedDiscovery(true);
   if (typeof snapshot === "string") return;
   return leads(snapshot).find(row => row.id === id);
 }

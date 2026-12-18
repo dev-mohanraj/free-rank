@@ -1,9 +1,10 @@
 import { isDemoMode } from "@/lib/env";
-import { HistoryCharts } from "./HistoryCharts";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { Repository } from "@/lib/repo";
 import type { Entity } from "@/lib/schemas";
 
+const HistoryCharts = dynamic(() => import("./HistoryCharts").then(module => module.HistoryCharts));
 const hosting = { downloadable: "Downloadable", "cloud-only": "Cloud only", inbuilt: "Built in" };
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 const number = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });

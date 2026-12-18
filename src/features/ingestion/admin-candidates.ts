@@ -18,7 +18,7 @@ const vendors: Record<string, [string, string, string, "developer" | "chat"]> = 
 };
 
 export async function candidates(): Promise<Candidate[]> {
-  const pricing = await pricingSnapshot();
+  const pricing = await pricingSnapshot(true);
   const tools = plans.items.map((plan, i) => {
     const check = pricing[i];
     const [slug, providerSlug, provider, category] = vendors[plan.name];

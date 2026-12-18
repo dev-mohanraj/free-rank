@@ -26,7 +26,7 @@ export async function finishRun(db: Pick<Db, "transaction">, id: string, data: {
       await tx.execute(sql`lock table catalog_daily in share row exclusive mode`);
       const [existing] = await tx.select().from(catalogDaily).where(eq(catalogDaily.date, day));
       if (existing) status = "skipped";
-      else await saveRankings(tx, inputs, now);
+      else await saveRankings(tx, inputs, now, data.summary.unranked);
     }
     const summary = { ...data.summary, ranked: status === "success" ? data.summary.ranked : 0 };
     const [saved] = await tx.update(refreshRuns).set({ ...data, summary, status, finishedAt: now })

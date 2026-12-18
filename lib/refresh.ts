@@ -5,6 +5,7 @@ export const runSummary = z.object({
   alerts: z.array(z.string()),
   ranked: z.number().int().nonnegative(),
   missing: z.array(z.string()),
+  unranked: z.array(z.object({ id: z.string().uuid(), slug: z.string() })),
 });
 export type Summary = z.infer<typeof runSummary>;
 

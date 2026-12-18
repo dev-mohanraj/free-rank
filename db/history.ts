@@ -1,10 +1,11 @@
 import { isDeepStrictEqual } from "node:util";
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, gte, lt, sql } from "drizzle-orm";
 import { scoreCatalog } from "@/lib/free-score";
 import type { createDatabase } from "./client";
-import { catalogDaily, entities, metricsDaily } from "./schema";
+import { runSummary, type Summary } from "@/lib/refresh";
+import { catalogDaily, entities, metricsDaily, refreshRuns } from "./schema";
 
-export async function saveRankings(db: Pick<ReturnType<typeof createDatabase>, "transaction">, input: unknown, now = new Date()) {
+export async function saveRankings(db: Pick<ReturnType<typeof createDatabase>, "transaction">, input: unknown, now = new Date(), unranked: Summary["unranked"] = []) {
   const rows = scoreCatalog(input);
   const date = new Date(now.toISOString().slice(0, 10) + "T00:00:00Z");
   const evidence = {
@@ -27,11 +28,14 @@ export async function saveRankings(db: Pick<ReturnType<typeof createDatabase>, "
   return db.transaction(async tx => {
     await tx.execute(sql`lock table catalog_daily in share row exclusive mode`);
     await tx.execute(sql`lock table entities in share row exclusive mode`);
-    const published = await tx.select({ id: entities.id, name: entities.name,
+    const published = await tx.select({ id: entities.id, slug: entities.slug, name: entities.name,
       categoryId: entities.categoryId, providerId: entities.providerId })
       .from(entities).where(eq(entities.isPublished, true));
     const current = new Map(published.map(entity => [entity.id, entity]));
-    if (current.size !== rows.length || rows.some(row => {
+    const excluded = new Set(unranked.map(entry => entry.id));
+    if (excluded.size !== unranked.length || unranked.some(entry => current.get(entry.id)?.slug !== entry.slug) ||
+      current.size !== rows.length + excluded.size || rows.some(row => {
+      if (excluded.has(row.id)) return true;
       const entity = current.get(row.id);
       return !entity || entity.providerId !== row.providerId ||
         entity.categoryId !== row.categoryId || entity.name !== row.name;
@@ -40,9 +44,17 @@ export async function saveRankings(db: Pick<ReturnType<typeof createDatabase>, "
     if (latest && latest.date > date) throw new Error("Backdated snapshot");
     const prior = latest ? await tx.select().from(metricsDaily).where(eq(metricsDaily.date, latest.date)) : [];
     const previous = new Map(prior.map(item => [item.entityId, item]));
-    if (latest && previous.size !== latest.published) throw new Error("Incomplete prior snapshot");
+    const priorMembers = new Set(previous.keys());
+    if (latest && previous.size !== latest.published) {
+      const [run] = await tx.select({ summary: refreshRuns.summary }).from(refreshRuns).where(and(
+        eq(refreshRuns.status, "success"), gte(refreshRuns.finishedAt, latest.date),
+        lt(refreshRuns.finishedAt, new Date(+latest.date + 86400000))));
+      const report = runSummary.parse(run?.summary);
+      for (const row of report.unranked) priorMembers.add(row.id);
+      if (priorMembers.size !== latest.published || report.ranked !== previous.size) throw new Error("Incomplete prior snapshot");
+    }
     if (latest?.date.getTime() === date.getTime()) {
-      if (previous.size !== metrics.length || metrics.some(metric => {
+      if (priorMembers.size !== current.size || published.some(row => !priorMembers.has(row.id)) || previous.size !== metrics.length || metrics.some(metric => {
         const saved = previous.get(metric.entityId);
         return !saved || saved.scoreVersion !== metric.scoreVersion || saved.rank !== metric.rank ||
           saved.categoryRank !== metric.categoryRank || saved.freeScore !== metric.freeScore ||
@@ -54,8 +66,8 @@ export async function saveRankings(db: Pick<ReturnType<typeof createDatabase>, "
     const middle = Math.floor(scores.length / 2);
     await tx.insert(catalogDaily).values({
       ...evidence, date, published: current.size,
-      added: published.filter(row => !previous.has(row.id)).length,
-      removed: prior.filter(row => !current.has(row.entityId)).length,
+      added: published.filter(row => !priorMembers.has(row.id)).length,
+      removed: [...priorMembers].filter(id => !current.has(id)).length,
       medianScore: (scores[middle] + scores[Math.floor((scores.length - 1) / 2)]) / 2,
     });
     for (let i = 0; i < metrics.length; i += 500) await tx.insert(metricsDaily).values(metrics.slice(i, i + 500));

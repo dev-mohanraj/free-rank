@@ -64,7 +64,7 @@ Each source row stores its URL, observation time and ingestion time. The observa
 
 ## Daily preview checkpoint
 
-The [first review](22-catalog-review.md) identified nine draft candidates and five exclusions. The local preview passed. The GitHub Actions schedule is prepared. Count successful daily runs only after the workflow is active. Neon remains empty.
+The [first review](22-catalog-review.md) identified nine draft candidates and five exclusions. The local preview passed. The GitHub Actions schedule is prepared. Count successful daily runs only after the workflow is active. Neon was empty at that checkpoint.
 
 ## Phase 2A development checkpoint
 
@@ -73,3 +73,7 @@ The [private editorial desk](23-admin.md) adds Google sign-in, administrator and
 ## Phase 2B development checkpoint
 
 [Catalog management and publication](24-publication.md) now use the shared editorial desk. Manual submissions, bulk approval, explicit single-entry publication and withdrawal were exercised on isolated PostgreSQL. Live publication remains an administrator decision.
+
+## Phase 2C development checkpoint
+
+On 18 December 2026 the [development refresh](25-refresh.md) recorded nine ranked models and four unranked tools. The existing 13 published listings remained unchanged. The first snapshot establishes a baseline. Scheduled writes and launch gates remain open.

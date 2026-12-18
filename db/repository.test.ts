@@ -9,6 +9,8 @@ import { randomUUID } from "node:crypto";
 import { appendDecision, reviewHistory } from "./editorial";
 import { user } from "./admin-schema";
 import { catalogDesk, changeCatalog, EditorialConflict } from "./publication";
+import { finishRun } from "./refresh";
+import { refreshRuns } from "./schema";
 import { saveRankings } from "./history";
 import { clicks, entities, catalogDaily, metricsDaily } from "./schema";
 
@@ -116,6 +118,19 @@ describe.runIf(enabled)("PostgreSQL fixture contract", () => {
       expect(metrics[0].inputs).toMatchObject({ signals: { downloads: { source: "test" } } });
       const [snapshot] = await tx.select().from(catalogDaily).where(eq(catalogDaily.date, date));
       expect(snapshot).toMatchObject({ added: 0, removed: 0, published: input.length });
+      const { id, slug } = seed.entities.filter(row => row.isPublished)[0];
+      const summary = { unranked: [{ id, slug }], sources: { test: "ok" as const },
+        missing: [], alerts: [], ranked: input.length - 1 };
+      async function refresh(day: string) {
+        const startedAt = new Date(day);
+        const [run] = await tx.insert(refreshRuns).values({ startedAt, status: "running" }).returning();
+        return finishRun(tx, run.id, { status: "success", summary }, input.slice(1), startedAt);
+      }
+      expect(await refresh("2026-12-12")).toBe("success");
+      expect(await refresh("2026-12-12")).toBe("skipped");
+      expect(await refresh("2026-12-13")).toBe("success");
+      const [next] = await tx.select().from(catalogDaily).where(eq(catalogDaily.date, new Date("2026-12-13")));
+      expect(next).toMatchObject({ added: 0, removed: 0, published: input.length });
       throw new Error("Rollback history test");
     })).rejects.toThrow("Rollback history test");
   });

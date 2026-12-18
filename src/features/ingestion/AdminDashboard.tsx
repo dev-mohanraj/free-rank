@@ -11,7 +11,12 @@ import { currentAdmin } from "./admin-auth";
 import { candidates } from "./admin-candidates";
 import { manage, signIn, signOut } from "./admin-actions";
 
+import { RefreshMonitor } from "./RefreshMonitor";
+import dynamic from "next/dynamic";
+
+const HistoryCharts = dynamic(() => import("@/components/details/HistoryCharts").then(module => module.HistoryCharts));
 const views = {
+  monitor: "Refresh status",
   queue: "Review queue", all: "All listings", tool: "Tools", model: "Models", published: "Published", archive: "Archive",
   discovery: "Discovery", pricing: "Pricing monitor", categories: "Categories", history: "Ranking history", audit: "Audit log", settings: "Settings",
 };
@@ -41,7 +46,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
   const { entries, recent } = await catalogDesk(await candidates());
   const editor = actor.role === "admin";
   const view = Object.hasOwn(views, read("view")) || ["edit", "new"].includes(read("view")) ? read("view") : "queue";
-  const evidence = view === "pricing" ? await pricingSnapshot() : [];
+  const evidence = view === "pricing" ? await pricingSnapshot(true) : [];
   const category = read("category");
   const q = read("q");
   const status = read("status");
@@ -104,6 +109,7 @@ export async function AdminDashboard({ params }: { params: Params }) {
           <p className="text-sm text-text-1">Team access is managed through the server email allowlists. Sessions expire after eight hours.</p>
           <p className="text-sm text-text-1">Publication requires individual confirmation. No automatic publishing is enabled.</p>
         </section> :
+        view === "monitor" ? <RefreshMonitor /> :
         view === "history" ? <RankingHistory slug={read("slug")} items={entries.filter(item => item.state === "Published")} /> :
         view === "audit" ? <section>
           <h2 className="text-xl font-semibold">Recent decisions</h2>
@@ -196,6 +202,7 @@ async function RankingHistory({ slug, items }: { slug: string; items: { slug: st
       <button className={button}>Show history</button>
     </form>}
     {!history.length && <p className="text-text-1">{item ? "No daily snapshots for this listing yet." : "Publish a listing to track its daily rank."}</p>}
+    <HistoryCharts rows={history.filter(row => row.source && row.sourceUrl)} />
     {history.filter(row => row.source && row.sourceUrl).map(row =>
       <div className="border-b border-border-1 pb-3" key={row.id}>
         <p>{date.format(row.date)} UTC · Rank #{number.format(row.rank)} · Free Score {number.format(row.freeScore)}</p>

@@ -21,7 +21,7 @@ async function refresh() {
   const db = write ? createDatabase(process.env.REFRESH_DATABASE_URL) : null;
   const startedAt = new Date();
   let id: string | undefined;
-  let summary: Summary = { sources: {}, alerts: [], missing: [], ranked: 0 };
+  let summary: Summary = { sources: {}, alerts: [], missing: [], unranked: [], ranked: 0 };
   try {
     if (db) id = await startRun(db, startedAt);
     const previous = db ? pricingSchema.safeParse(await latestFeed("pricing", db)).data : await pricingSnapshot();
@@ -29,8 +29,9 @@ async function refresh() {
     summary = feeds.summary;
     const { discovery, pricing, review, github } = feeds;
     const entries = db ? await publishedRows(db) : [];
-    const { inputs, missing } = dailyInputs(entries, review, github);
+    const { inputs, missing, unranked } = dailyInputs(entries, review, github);
     summary.missing = missing;
+    summary.unranked = unranked;
     const failed = Object.values(summary.sources).includes("failed") || missing.length > 0;
     const status = failed ? "failed" : inputs.length ? "success" : "empty";
     summary.ranked = status === "success" ? inputs.length : 0;

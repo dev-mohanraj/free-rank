@@ -57,8 +57,13 @@ export async function monitorPricing(request: typeof fetch = fetch) {
   })));
 }
 
-export async function pricingSnapshot() {
+export async function pricingSnapshot(shared = false) {
   try {
+    if (shared && process.env.DATA_MODE === "db") {
+      const { latestFeed } = await import("@/db/refresh");
+      const snapshot = await latestFeed("pricing");
+      if (snapshot != null) return pricingSchema.parse(snapshot);
+    }
     return pricingSchema.parse(JSON.parse(await readFile(".local/ingestion/pricing.json", "utf8")));
   } catch {
     return [];
