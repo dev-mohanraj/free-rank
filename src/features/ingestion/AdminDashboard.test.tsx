@@ -7,7 +7,7 @@ import { monitorData } from "@/db/refresh";
 import { catalogDesk } from "@/db/publication";
 
 vi.mock("@/lib/admin", () => ({ adminConfig: () => ({}) }));
-vi.mock("./admin-auth", () => ({ currentAdmin: vi.fn(), securityEnabled: true }));
+vi.mock("./admin-auth", () => ({ currentAdmin: vi.fn() }));
 vi.mock("./admin-candidates", () => ({ candidates: async () => [] }));
 vi.mock("./admin-actions", () => ({ signIn: vi.fn(), signOut: vi.fn(), manage: vi.fn() }));
 vi.mock("@/db/publication", () => ({ catalogDesk: vi.fn() }));
@@ -27,7 +27,7 @@ it("keeps private data out of signed-out responses", async () => {
 
 it("shows operational navigation to viewers and editing controls to administrators", async () => {
   for (const role of ["admin", "viewer"] as const) {
-    vi.mocked(currentAdmin).mockResolvedValue({ role, fresh: true, sessionId: "fixture", id: "test", email: "test@example.org" });
+    vi.mocked(currentAdmin).mockResolvedValue({ role, id: "test", email: "test@example.org" });
     const html = renderToStaticMarkup(await AdminDashboard({ params: {} }));
     expect(html).toContain("Operations");
     expect(html).toContain("Refresh status");

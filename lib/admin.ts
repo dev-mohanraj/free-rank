@@ -36,18 +36,3 @@ export const decisionSchema = z.object({
   previousId: z.coerce.number().int().nonnegative().max(2147483647),
   decision: z.enum(["Approved", "Held", "Pending"]),
 });
-
-export const freshSeconds = 300;
-
-export function recentSignIn(created: Date, now = Date.now()) {
-  const age = now - created.getTime();
-  return age >= 0 && age < freshSeconds * 1000;
-}
-
-export function requiresRecentSignIn(action: string) {
-  return ["Published", "Unpublished", "Archived", "Restored"].includes(action);
-}
-
-export const revokeSchema = z.object({
-  kind: z.enum(["key", "session"]), id: z.string().min(1).max(256), confirm: z.literal("yes"),
-});

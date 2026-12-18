@@ -108,3 +108,7 @@ The directory now includes an illustrated search header and category cards with 
 - Local mock production build checks returned one H1 and canonical metadata on 13 routes. All 53 internal links checked returned successful responses. Mobile Lighthouse performance was 99 on the homepage and 100 on rankings and compare. Accessibility was 100 on those three routes. These are local measurements.
 - The modern browser shared script payload measured 147,075 bytes gzip, excluding the legacy noModule polyfill. The 100 KB shared target remains open. The highest route total measured was 150,400 bytes on the calculator. Measure again before release.
 - An isolated PostgreSQL dump and restore preserved fixture counts for entities, metrics, snapshots and migrations. A restore exercise with the actual production backup remains outstanding.
+
+### Admin authentication
+
+Google OAuth is the only admin sign-in method. Migration 0004 was applied to Neon development before the rollback. Keep its history and schema definitions in sync. The application no longer reads or writes either table added by that migration.
