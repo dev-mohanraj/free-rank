@@ -15,7 +15,7 @@ async function savedDiscovery() {
   }
 }
 
-export async function DiscoveryQueue({ params }: { params: Record<string, string | string[] | undefined> }) {
+export async function DiscoveryQueue({ params, admin = false, canDraft = false }: { admin?: boolean; canDraft?: boolean; params: Record<string, string | string[] | undefined> }) {
   const data = await savedDiscovery();
   if (typeof data === "string") {
     return <p id="discovery" className="mt-10">{data === "missing" ? "No discovery snapshot yet." : "Cannot read the discovery snapshot."} Run <code>pnpm ingest --discover</code> to refresh.</p>;
@@ -31,7 +31,8 @@ export async function DiscoveryQueue({ params }: { params: Record<string, string
   const size = 20;
   const last = Math.max(1, Math.ceil(rows.length / size));
   const current = Math.min(last, Math.max(1, Math.floor(Number(params.page)) || 1));
-  const href = (page: number) => "/preview?" + new URLSearchParams({ q, duplicates: duplicates ? "1" : "0", page: String(page) }) + "#discovery";
+  const path = admin ? "/admin" : "/preview";
+  const href = (page: number) => path + "?" + (admin ? "view=discovery&" : "") + new URLSearchParams({ q, duplicates: duplicates ? "1" : "0", page: String(page) }) + "#discovery";
   return (
     <section id="discovery" className="mt-12 scroll-mt-24 border-t border-border-1 pt-8">
       <h2 className="text-2xl font-bold">Discovery queue</h2>
@@ -45,7 +46,8 @@ export async function DiscoveryQueue({ params }: { params: Record<string, string
           </div>
         ))}
       </div>
-      <form action="/preview#discovery" className="flex flex-wrap items-center gap-3">
+      <form action={path + "#discovery"} className="flex flex-wrap items-center gap-3">
+        {admin && <input type="hidden" name="view" value="discovery" />}
         <label className="flex items-center gap-2"><input type="checkbox" name="duplicates" value="1" defaultChecked={duplicates} />Possible duplicates only</label>
         <input className="min-w-0 flex-1 rounded-lg border border-border-1 bg-surface-1 p-3" type="search" aria-label="Search discovery queue" placeholder="Model, provider or source" name="q" defaultValue={q} />
         <button className="text-accent">Search</button>
@@ -54,6 +56,7 @@ export async function DiscoveryQueue({ params }: { params: Record<string, string
       <ul className="divide-y divide-border-1">
         {rows.slice((current - 1) * size, current * size).map(row => (
           <li key={row.source + row.detail} className="break-words py-3">
+            {canDraft && <Link className="float-right ml-2 text-accent" href={{ pathname: "/admin", query: { view: "new", name: row.name } }}>Draft →</Link>}
             <strong>{row.name}</strong> · {row.source}
             <p className="break-all font-mono text-sm text-text-1">{row.detail}</p>
             {hints.has(row.key) && <details className="mt-2 text-sm text-warning">

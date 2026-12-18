@@ -40,6 +40,8 @@ export async function EntityDetails({ entity, repo }: { entity: Entity; repo: Re
         <header className="page-intro">
           <p className="eyebrow">AI {entity.kind}</p>
           <h1 className="break-words">{entity.name}</h1>
+          <p className="break-words">{entity.description}</p>
+          {(entity.pricingUrl || entity.docsUrl) && <p className="break-all text-sm text-text-1">Source · {entity.pricingUrl || entity.docsUrl}</p>}
           <Link className="site-nav-cta mt-4" href={`/compare?q=${entity.slug}`}>Compare {entity.name}</Link>
         </header>
         <section className="content-section">

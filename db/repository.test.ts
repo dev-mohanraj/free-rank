@@ -8,6 +8,7 @@ import { getDatabase } from "./client";
 import { randomUUID } from "node:crypto";
 import { appendDecision, reviewHistory } from "./editorial";
 import { user } from "./admin-schema";
+import { catalogDesk, changeCatalog, EditorialConflict } from "./publication";
 import { saveRankings } from "./history";
 import { clicks, entities, catalogDaily, metricsDaily } from "./schema";
 
@@ -136,5 +137,41 @@ describe.runIf(enabled)("PostgreSQL fixture contract", () => {
       expect(history.recent.filter(row => row.email === email).map(row => row.event.decision)).toEqual(["Approved", "Held"]);
       throw new Error("Rollback editorial test");
     })).rejects.toThrow("Rollback editorial test");
+  });
+
+  it("keeps approval private and rolls back stale and incomplete publication changes", async () => {
+    await expect(getDatabase().transaction(async tx => {
+      const actorId = randomUUID();
+      await tx.insert(user).values({ id: actorId, email: actorId + "@example.test", name: "Test" });
+      const draft = { name: "Sample", slug: "sample-draft", category: "chat", kind: "tool",
+        provider: "Sample provider", providerSlug: "sample-provider", hosting: "cloud-only",
+        website: "https://example.org", source: "https://example.org/pricing", details: "Test description" };
+      const current = async () => {
+        const row = (await catalogDesk([], tx)).entries.find(item => item.slug === draft.slug);
+        if (!row) throw new Error("Draft missing");
+        return row;
+      };
+      const run = (action: string, selections: unknown[], data?: unknown) =>
+        changeCatalog([], { action, selections, draft: data }, actorId, tx);
+      await run("Created", [], draft);
+      const pending = await current();
+      await expect(run("Published", [pending])).rejects.toThrow(EditorialConflict);
+      await expect(run("Approved", [pending, { identity: "f".repeat(64), previousId: 0 }])).rejects.toThrow(EditorialConflict);
+      expect((await current()).state).toBe("Pending");
+      await run("Approved", [pending]);
+      const approved = await current();
+      expect(approved.state).toBe("Approved");
+      await expect(run("Published", [pending])).rejects.toThrow(EditorialConflict);
+      await run("Published", [approved]);
+      expect((await current()).state).toBe("Published");
+      await run("Unpublished", [await current()]);
+      await run("Archived", [await current()]);
+      expect((await current()).state).toBe("Archived");
+      await run("Restored", [await current()]);
+      await run("Approved", [await current()]);
+      await run("Edited", [await current()], { ...draft, details: "Revised" });
+      expect(await current()).toMatchObject({ state: "Pending", details: "Revised" });
+      throw new Error("Rollback publication test");
+    })).rejects.toThrow("Rollback publication test");
   });
 });

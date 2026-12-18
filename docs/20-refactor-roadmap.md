@@ -69,3 +69,7 @@ The [first review](22-catalog-review.md) identified nine draft candidates and fi
 ## Phase 2A development checkpoint
 
 The [private editorial desk](23-admin.md) adds Google sign-in, administrator and viewer access, shared decisions and audit history. Activation requires OAuth credentials and an authorized database migration. The public catalog stays unchanged.
+
+## Phase 2B development checkpoint
+
+[Catalog management and publication](24-publication.md) now use the shared editorial desk. Manual submissions, bulk approval, explicit single-entry publication and withdrawal were exercised on isolated PostgreSQL. Live publication remains an administrator decision.

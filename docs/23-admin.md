@@ -14,7 +14,7 @@
 
 Administrators can mark curated candidates Pending, Held or Approved. Tool approvals require a matching saved pricing check and a reviewed plan. Run `pnpm ingest --pricing` locally to generate the ignored pricing snapshot. The scheduled artifact is separate from deployed application storage. Environments without the snapshot keep tool approvals disabled. Model approvals refer to reviewed identities. A changed model record or plan excerpt starts a new review.
 
-Each change appends the decision, candidate fingerprint, name, prior revision, actor ID and UTC timestamp to PostgreSQL. The desk shows the latest 30 events and joins the actor’s current email. A unique predecessor prevents concurrent edits from overwriting a decision. Refresh to see other editors’ changes. No decision publishes, stages, or scores a candidate. The Phase 2B ingestion pipeline still needs to consume these shared decisions. The existing local selection export is separate.
+Each change appends the decision, candidate fingerprint, name, prior revision, actor ID and UTC timestamp to PostgreSQL. The desk shows the latest 30 events and joins the actor’s current email. A unique predecessor prevents concurrent edits from overwriting a decision. Refresh to see other editors’ changes. Approval alone leaves listings private. See the [Phase 2B publishing workflow](24-publication.md) for explicit publication. Local preview exports remain independent.
 
 ## Verification
 

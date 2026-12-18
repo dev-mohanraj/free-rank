@@ -13,17 +13,17 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function AdminPage({ searchParams }: {
-  searchParams: Promise<{ error?: string; saved?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { error, saved } = await searchParams;
+  const params = await searchParams;
   return (
     <main className="page-main">
-      <div className="site-container page-content">
-        <header className="page-intro">
+      <div className="site-container py-8">
+        <header className="mb-6">
           <p className="eyebrow">FreeRank · Private</p>
-          <h1>Editorial desk</h1>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Editorial desk</h1>
         </header>
-        <AdminDashboard error={error} saved={saved} />
+        <AdminDashboard params={params} />
       </div>
     </main>
   );

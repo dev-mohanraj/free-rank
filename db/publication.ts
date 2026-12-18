@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
-import { allowed, changeSchema, sections, type Candidate, type Draft, type State } from "@/lib/publication";
+import { allowed, changeSchema, draftSchema, sections, type Candidate, type Draft, type State } from "@/lib/publication";
 import { getDatabase } from "./client";
 import { reviewHistory } from "./editorial";
 import { categories, providers, entities, editorialEvents } from "./schema";
@@ -86,7 +86,11 @@ export async function changeCatalog(curated: Candidate[], input: unknown, actorI
             item.hosting !== draft.hosting || item.license !== draft.license))) throw new EditorialConflict();
         await storeEntry(tx, draft, false);
       }
-      if (action === "Published") await storeEntry(tx, item, true);
+      if (action === "Published") {
+        const valid = draftSchema.safeParse(item);
+        if (!valid.success) throw new EditorialConflict();
+        await storeEntry(tx, valid.data, true);
+      }
       if (action === "Unpublished") {
         await tx.update(entities).set({ isPublished: false, updatedAt: new Date() }).where(eq(entities.slug, item.slug));
       }

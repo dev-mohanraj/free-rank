@@ -8,11 +8,6 @@ type Props = {
   searchParams: Promise<{ scenario?: string }>;
 };
 
-export async function generateStaticParams() {
-  const entities = await getRepository().getPublishedEntities();
-  return entities.map(({ slug }) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entity = await getRepository().getEntityBySlug(slug);

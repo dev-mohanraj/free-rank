@@ -16,6 +16,7 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
   const [entities, categories, providers] = await Promise.all([
     repo.getPublishedEntities(), repo.getCategories(), repo.getProviders(),
   ]);
+  const activeProviders = new Set(entities.map(entity => entity.providerId));
   const counts = getCategoryCounts(entities, categories);
   const { rows, filters } = filterCatalog(entities, categories, providers, params, category);
   const path = category ? "/categories/" + category.slug : "/leaderboard";
@@ -71,7 +72,7 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
         <label>Provider
           <select name="provider" className={field} defaultValue={filters.provider}>
             <option value="">All providers</option>
-            {providers.map(p => <option key={p.id} value={p.slug}>{p.name}</option>)}
+            {providers.filter(p => activeProviders.has(p.id)).map(p => <option key={p.id} value={p.slug}>{p.name}</option>)}
           </select>
         </label>
         <label>Sort by name

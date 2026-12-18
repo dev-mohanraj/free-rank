@@ -2,8 +2,9 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { appendDecision } from "@/db/editorial";
-import { decisionSchema } from "@/lib/admin";
+import { revalidatePath } from "next/cache";
+import { changeCatalog, EditorialConflict } from "@/db/publication";
+import { changeSchema } from "@/lib/publication";
 import { adminAuth, currentAdmin } from "./admin-auth";
 import { candidates } from "./admin-candidates";
 
@@ -23,13 +24,26 @@ export async function signOut() {
   redirect("/admin");
 }
 
-export async function decide(form: FormData) {
+export async function manage(form: FormData) {
   const actor = await currentAdmin();
   if (actor?.role !== "admin") redirect("/admin?error=access");
-  const input = decisionSchema.safeParse(Object.fromEntries(form));
-  if (!input.success) redirect("/admin?error=invalid");
-  const item = (await candidates()).find(row => row.identity === input.data.identity);
-  if (!item || (!item.eligible && input.data.decision === "Approved")) redirect("/admin?error=invalid");
-  const saved = await appendDecision({ ...input.data, actorId: actor.id, name: item.name });
-  redirect(saved ? "/admin?saved=1#queue" : "/admin?error=conflict");
+  const action = form.get("action");
+  const selections = form.getAll("selection").map(value => {
+    const [identity, revision] = String(value).split(":");
+    return { identity, previousId: Number(revision) };
+  });
+  const parsed = changeSchema.safeParse({
+    action, selections, draft: action === "Created" || action === "Edited" ? Object.fromEntries(form) : undefined,
+  });
+  if (!parsed.success || (action === "Published" && form.get("confirm") !== "yes")) redirect("/admin?error=invalid");
+  try {
+    await changeCatalog(await candidates(), parsed.data, actor.id);
+  } catch (error) {
+    if (error instanceof EditorialConflict) redirect("/admin?error=conflict");
+    throw error;
+  }
+  if (action === "Published" || action === "Unpublished") revalidatePath("/", "layout");
+  const back = String(form.get("back") ?? "");
+  const target = /^\/admin\?[a-zA-Z0-9%&=+_.~-]+$/.test(back) ? back : "/admin?view=queue";
+  redirect(target + "&saved=" + parsed.data.action + "#queue");
 }

@@ -1,14 +1,27 @@
+import { getRepository } from "@/lib/repo/factory";
+import { pricingSnapshot } from "./pricing";
 import { adminConfig } from "@/lib/admin";
-import { reviewHistory } from "@/db/editorial";
+import Link from "next/link";
+import { catalogDesk } from "@/db/publication";
+import { sections } from "@/lib/publication";
+import { EntryEditor, EntryControls, button, primary, field, revision } from "./EntryEditor";
+import { DiscoveryQueue } from "./DiscoveryQueue";
 import { currentAdmin } from "./admin-auth";
 import { candidates } from "./admin-candidates";
-import { decide, signIn, signOut } from "./admin-actions";
+import { manage, signIn, signOut } from "./admin-actions";
 
-const button = "rounded-lg border border-border-1 bg-surface-1 px-4 py-2 text-accent hover:underline";
+const views = {
+  queue: "Review queue", all: "All listings", tool: "Tools", model: "Models", published: "Published", archive: "Archive",
+  discovery: "Discovery", pricing: "Pricing monitor", categories: "Categories", history: "Ranking history", audit: "Audit log", settings: "Settings",
+};
+const states = ["Pending", "Held", "Approved", "Published", "Archived"];
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 const number = new Intl.NumberFormat("en");
 
-export async function AdminDashboard({ error, saved }: { error?: string; saved?: string }) {
+type Params = Record<string, string | string[] | undefined>;
+export async function AdminDashboard({ params }: { params: Params }) {
+  const read = (key: string) => typeof params[key] === "string" ? params[key].trim() : "";
+  const error = read("error");
   if (!adminConfig()) return (
     <section className="content-section">
       <h2>Administrator sign-in is not configured</h2>
@@ -24,67 +37,162 @@ export async function AdminDashboard({ error, saved }: { error?: string; saved?:
       <form action={signIn}><button className={button}>Continue with Google</button></form>
     </section>
   );
-  const items = await candidates();
-  const { latest, recent } = await reviewHistory(items.map(item => item.identity));
+  const { entries, recent } = await catalogDesk(await candidates());
+  const editor = actor.role === "admin";
+  const view = Object.hasOwn(views, read("view")) || ["edit", "new"].includes(read("view")) ? read("view") : "queue";
+  const evidence = view === "pricing" ? await pricingSnapshot() : [];
+  const category = read("category");
+  const q = read("q");
+  const status = read("status");
+  const filtered = entries.filter(item => {
+    if (view === "queue" && ["Published", "Archived"].includes(item.state)) return false;
+    if (view === "published" && item.state !== "Published") return false;
+    if (view === "archive" && item.state !== "Archived") return false;
+    if (["model", "tool"].includes(view) && item.kind !== view) return false;
+    if (view === "pricing" && (item.kind !== "tool" || !item.curated)) return false;
+    if (category && item.category !== category) return false;
+    if (status && item.state !== status) return false;
+    return [item.slug, item.name, item.provider, item.category].some(value => value.toLowerCase().includes(q.toLowerCase()));
+  });
+  const last = Math.max(1, Math.ceil(filtered.length / 10));
+  const page = Math.min(last, Math.max(1, Math.floor(Number(read("page"))) || 1));
+  const href = (index: number) => "/admin?" + new URLSearchParams({ view, q, status, category, page: String(index) });
+  const rows = filtered.slice((page - 1) * 10, page * 10);
+  const bulk = editor && rows.some(item => item.state === "Pending" && item.eligible);
+  const selected = entries.find(item => item.slug === read("slug"));
   return (
-    <>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="break-all">{actor.email} · {actor.role === "admin" ? "Administrator" : "Read only"}</p>
-        <form action={signOut}><button className={button}>Sign out</button></form>
-      </div>
-      <section id="queue" className="content-section scroll-mt-24">
-        <h2>Shared review queue</h2>
-        <p className="my-3 text-text-1">Approvals record an editorial decision. Publication is separate.</p>
-        {error ? <p role="alert" className="my-3 text-warning">{error === "conflict" ?
-          "Another editor saved a decision first. Check the latest status before retrying." :
-          "Decision rejected. Check access and current evidence."}</p> :
-          saved === "1" && <p role="status" className="my-3 text-accent">Decision saved</p>}
-        <div className="my-5 grid grid-cols-3 gap-2">
-          {["Pending", "Held", "Approved"].map(status => (
-            <div className="rounded-xl border border-border-1 p-3 text-sm" key={status}>
-              {status}
-              <strong className="block text-2xl">{number.format(items.filter(item =>
-                (latest.get(item.identity)?.decision ?? "Pending") === status).length)}</strong>
-            </div>
-          ))}
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_4fr]">
+      <aside className="min-w-0 rounded-xl border border-border-1 bg-surface-1 p-3 lg:sticky lg:top-24">
+        {editor && <Link className={primary + " mb-3 block text-center"} href="/admin?view=new">+ New listing</Link>}
+        <nav aria-label="Editorial navigation" className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
+          {Object.entries(views).map(([key, title]) => <Link key={key} href={"/admin?view=" + key}
+            aria-current={view === key ? "page" : undefined}
+            className={"rounded-lg px-3 py-2 text-sm hover:bg-surface-2 " + (view === key ? "bg-surface-3 font-semibold text-accent" : "text-text-1")}>
+            {title}
+          </Link>)}
+        </nav>
+        <div className="mt-4 border-t border-border-1 px-2 pt-3 text-sm">
+          <strong>{editor ? "Administrator" : "Read only"}</strong>
+          <p className="break-all text-xs text-text-1">{actor.email}</p>
+          <form action={signOut}><button className="mt-2 text-accent">Sign out</button></form>
         </div>
-        <ul className="divide-y divide-border-1">
-          {items.map(item => {
-            const last = latest.get(item.identity);
-            const status = last?.decision ?? "Pending";
-            return <li className="grid gap-3 py-5 md:grid-cols-2" key={item.identity}>
-              <div className="min-w-0">
-                <p className="text-sm text-text-1">{item.kind} · {item.status}</p>
-                <h3 className="text-xl font-bold">{item.name}</h3>
-                <p className="break-all text-sm">{item.details}</p>
-                <p className="break-all text-sm text-text-1">{item.source}</p>
-              </div>
-              {actor.role === "admin" ?
-                <form action={decide} className="flex flex-wrap items-center gap-3 md:justify-end">
-                  <input type="hidden" name="identity" value={item.identity} />
-                  <input type="hidden" name="previousId" value={last?.id ?? 0} />
-                  <select className="rounded-lg border border-border-1 bg-surface-1 p-2" aria-label={"Review " + item.name}
-                    name="decision" defaultValue={status} key={last?.id ?? 0}>
-                    <option>Pending</option><option>Held</option>{item.eligible && <option>Approved</option>}
-                  </select>
-                  <button className={button} aria-label={"Save " + item.name}>Save</button>
-                </form> : <p>{status}</p>}
-            </li>;
-          })}
-        </ul>
-      </section>
-      <section className="content-section">
-        <h2>Recent decisions</h2>
-        {!recent.length && <p className="my-3 text-text-1">Your team hasn’t recorded any decisions yet.</p>}
-        <ol className="divide-y divide-border-1">
-          {recent.map(({ event, email }) => (
-            <li className="py-3" key={event.id}>
-              <strong>{event.name} · {event.decision}</strong>
+      </aside>
+      <div id="queue" className="min-w-0 scroll-mt-24 space-y-5">
+        {error ? <p role="alert" className="text-warning">{error === "conflict" ?
+          "Listing changed or conflicts with an existing entry. Check the current state and provider before retrying." :
+          "No changes saved. Check permissions, selection and required fields."}</p> :
+          read("saved") && <p role="status" className="text-accent">Changes saved · {read("saved")}</p>}
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {states.slice(0, 4).map(state => <Link key={state} className="rounded-xl border border-border-1 bg-surface-1 p-4 hover:border-accent"
+            href={state === "Published" ? "/admin?view=published" : "/admin?status=" + state}>
+            <span className="text-sm text-text-1">{state}</span>
+            <strong className="block text-3xl">{number.format(entries.filter(item => item.state === state).length)}</strong>
+          </Link>)}
+        </div>
+        {view === "new" || view === "edit" ? editor && (view === "new" ||
+          (selected && !["Archived", "Published"].includes(selected.state))) ?
+          <EntryEditor item={view === "edit" ? selected : undefined} name={read("name")} /> :
+          <p>Only administrators can edit unpublished, active drafts.</p> :
+        view === "discovery" ? <DiscoveryQueue params={params} admin canDraft={editor} /> :
+        view === "settings" ? <section className="space-y-3">
+          <h2 className="text-xl font-semibold">Access settings</h2>
+          <p>Google sign-in · {editor ? "Administrator" : "Read only"}</p>
+          <p className="text-sm text-text-1">Team access is managed through the server email allowlists. Sessions expire after eight hours.</p>
+          <p className="text-sm text-text-1">Publication requires individual confirmation. No automatic publishing is enabled.</p>
+        </section> :
+        view === "history" ? <RankingHistory slug={read("slug")} items={entries.filter(item => item.state === "Published")} /> :
+        view === "audit" ? <section>
+          <h2 className="text-xl font-semibold">Recent decisions</h2>
+          {!recent.length && <p>No changes recorded yet.</p>}
+          <ol className="divide-y divide-border-1">{recent.map(({ event, email }) =>
+            <li key={event.id} className="py-3"><strong>{event.name} · {event.decision}</strong>
               <p className="break-all text-sm text-text-1">{email} · {date.format(event.createdAt)} UTC</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </>
+            </li>)}</ol>
+        </section> : view === "categories" ? <section className="grid gap-3 sm:grid-cols-2">
+          {Object.entries(sections).map(([slug, label]) => <Link key={slug} href={"/admin?view=all&category=" + slug}
+            className="rounded-xl border border-border-1 p-4 hover:border-accent">
+            <strong>{label}</strong>
+            <p className="text-sm text-text-1">{number.format(entries.filter(item => item.category === slug).length)} listings</p>
+          </Link>)}
+        </section> : <>
+          <div>
+            <h2 className="text-xl font-semibold">{views[view as keyof typeof views]}</h2>
+            <p className="text-sm text-text-1">Approval stays private. Publish individually after checking the evidence.</p>
+          </div>
+          <form className="flex flex-wrap gap-2" action="/admin">
+            <input type="hidden" name="view" value={view} />
+            <input name="q" type="search" aria-label="Search listings" defaultValue={q}
+              placeholder="Search by name, provider or category" className={field + " flex-auto"} />
+            <select className={field} name="category" defaultValue={category} aria-label="Filter category">
+              <option value="">All categories</option>
+              {Object.entries(sections).map(([slug, label]) => <option key={slug} value={slug}>{label}</option>)}
+            </select>
+            <select className={field} name="status" defaultValue={status} aria-label="Filter status">
+              <option value="">All statuses</option>
+              {states.filter(state => view === "queue" ? !["Published", "Archived"].includes(state) : view === "published" ? state === "Published" : view === "archive" ? state === "Archived" : true).map(state => <option key={state}>{state}</option>)}
+            </select>
+            <button className={button}>Filter</button>
+          </form>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm text-text-1">{number.format(filtered.length)} listings</span>
+            {bulk && <form action={manage} id="bulk">
+              <input type="hidden" name="back" value={href(page)} />
+              <button className={button} name="action" value="Approved">Approve selected</button>
+            </form>}
+          </div>
+          {!rows.length && <p className="rounded-xl border border-border-1 p-5">No listings here yet.</p>}
+          <ul className="space-y-3">
+            {rows.map(item => <li key={item.identity} className="rounded-xl border border-border-1 bg-surface-1 p-4">
+              <div className="flex flex-wrap items-center gap-3">
+                {bulk && item.state === "Pending" && item.eligible && <input form="bulk" type="checkbox"
+                  name="selection" value={revision(item)} aria-label={"Select " + item.name} />}
+                <h3 className="min-w-0 break-words text-lg font-semibold">{item.name}</h3>
+                <span className={"ml-auto rounded-full bg-surface-3 px-3 py-1 text-xs font-semibold " +
+                  (item.state === "Held" ? "text-warning" : "text-accent")}>{item.state}</span>
+              </div>
+              <p className="mt-1 text-sm text-text-1">{item.kind} · {item.provider} · {sections[item.category]} ·
+                <span className={item.eligible ? "" : "text-warning"}> {item.status}</span></p>
+              <p className="mt-3 break-words text-sm">{item.details}</p>
+              <p className="mb-3 break-all font-mono text-xs text-text-1">{item.source}</p>
+              {evidence.filter(check => check.sourceUrl === item.source).map(check => (
+                <details key={check.source} className="mb-3 text-sm text-text-1">
+                  <summary>Pricing check · {date.format(new Date(check.asOf))} UTC</summary>
+                  <p className="mt-2 break-words">{check.excerpt || "No readable pricing text."}</p>
+                </details>
+              ))}
+              {editor && <EntryControls item={item} back={href(page)} />}
+            </li>)}
+          </ul>
+          {last > 1 && <nav aria-label="Review pages" className="flex gap-4 text-sm">
+            {page > 1 && <Link className="text-accent" href={href(page - 1)}>Previous</Link>}
+            {number.format(page)} / {number.format(last)}
+            {page < last && <Link className="text-accent" href={href(page + 1)}>Next</Link>}
+          </nav>}
+        </>}
+      </div>
+    </div>
   );
+}
+
+async function RankingHistory({ slug, items }: { slug: string; items: { slug: string; name: string }[] }) {
+  const repo = getRepository();
+  const item = items.find(entry => entry.slug === slug) ?? items[0];
+  const entity = item && await repo.getEntityBySlug(item.slug);
+  const history = entity?.isPublished ? await repo.getMetricsDaily(entity.id, 30) : [];
+  return <section className="space-y-4">
+    <h2 className="text-xl font-semibold">Ranking history</h2>
+    {item && <form className="flex flex-wrap gap-3" action="/admin">
+      <input type="hidden" name="view" value="history" />
+      <select className={field} name="slug" aria-label="Published listing" defaultValue={item.slug}>
+        {items.map(row => <option key={row.slug} value={row.slug}>{row.name}</option>)}
+      </select>
+      <button className={button}>Show history</button>
+    </form>}
+    {!history.length && <p className="text-text-1">{item ? "No daily snapshots for this listing yet." : "Publish a listing to track its daily rank."}</p>}
+    {history.filter(row => row.source && row.sourceUrl).map(row =>
+      <div className="border-b border-border-1 pb-3" key={row.id}>
+        <p>{date.format(row.date)} UTC · Rank #{number.format(row.rank)} · Free Score {number.format(row.freeScore)}</p>
+        <p className="break-all text-sm text-text-1">{row.source} · {row.sourceUrl}</p>
+      </div>)}
+  </section>;
 }
