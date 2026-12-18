@@ -1,3 +1,5 @@
+import { movementText } from "@/lib/rankings";
+import { isDemoMode } from "@/lib/env";
 import Link from "next/link";
 import { getRepository } from "@/lib/repo/factory";
 import { filterCatalog, getCategoryCounts, type CatalogParams } from "@/lib/catalog";
@@ -13,12 +15,15 @@ const field = "w-full rounded-lg border border-border-1 bg-surface-1 p-3 text-ba
 
 export async function CatalogResults({ params, category }: { params: CatalogParams; category?: Category }) {
   const repo = getRepository(typeof params.scenario === "string" ? params.scenario : undefined);
-  const [entities, categories, providers] = await Promise.all([
-    repo.getPublishedEntities(), repo.getCategories(), repo.getProviders(),
+  const [entities, categories, providers, standings] = await Promise.all([
+    repo.getPublishedEntities(), repo.getCategories(), repo.getProviders(), repo.getStandings(),
   ]);
   const activeProviders = new Set(entities.map(entity => entity.providerId));
   const counts = getCategoryCounts(entities, categories);
   const { rows, filters } = filterCatalog(entities, categories, providers, params, category);
+  const ranked = !isDemoMode && standings.size > 0;
+  const sortByRank = ranked && params.sort !== "asc" && params.sort !== "desc";
+  if (sortByRank) rows.sort((a,b) => (standings.get(a.entity.id)?.rank ?? Infinity) - (standings.get(b.entity.id)?.rank ?? Infinity));
   const path = category ? "/categories/" + category.slug : "/leaderboard";
   const title = category?.name ?? "AI rankings";
   const crumbs = [["Home", "/"], ...(category ? [["Categories", "/categories"]] : []), [title, path]];
@@ -43,7 +48,7 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
       <header className="space-y-4">
         <Link href="/categories" className="text-accent hover:underline">← All categories</Link>
         <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{title}</h1>
-        <p className="text-text-1">{category?.description ?? "Browse by name while we verify the data behind Free Score."}</p>
+        <p className="text-text-1">{category?.description ?? (ranked ? "Daily rankings · Target refresh 12:00 UTC · Movement compares consecutive days." : "Browse by name while we verify the data behind Free Score.")}</p>
       </header>
       <form key={JSON.stringify(filters)} action={path} method="get" role="search"
         className="grid gap-4 text-sm text-text-1 sm:grid-cols-2 lg:grid-cols-4">
@@ -75,8 +80,9 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
             {providers.filter(p => activeProviders.has(p.id)).map(p => <option key={p.id} value={p.slug}>{p.name}</option>)}
           </select>
         </label>
-        <label>Sort by name
-          <select name="sort" className={field} defaultValue={filters.sort}>
+        <label>{ranked ? "Sort by" : "Sort by name"}
+          <select name="sort" className={field} defaultValue={sortByRank ? "rank" : filters.sort}>
+            {ranked && <option value="rank">Daily rank</option>}
             <option value="asc">A to Z</option><option value="desc">Z to A</option>
           </select>
         </label>
@@ -93,7 +99,10 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
         <ul>
           {rows.map(({entity, source}) => (
             <li key={entity.id} className="grid items-center gap-3 border-b border-border-0 py-5 sm:grid-cols-3">
-              <Link href={"/models/" + entity.slug} className="text-lg font-semibold hover:underline">{entity.name}</Link>
+              <div>
+                <Link href={"/models/" + entity.slug} className="text-lg font-semibold hover:underline">{entity.name}</Link>
+                {ranked && <RankLabel row={standings.get(entity.id)} />}
+              </div>
               <p className="text-sm text-text-1">
                 {entity.kind === "model" ? "Model" : "Tool"}
                 {source && <> · {source.name} · {access[source.hostingType]}</>}
@@ -106,4 +115,16 @@ export async function CatalogResults({ params, category }: { params: CatalogPara
       </section>
     </main>
   );
+}
+
+const number = new Intl.NumberFormat("en");
+const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
+
+function RankLabel({ row }: { row?: import("@/lib/rankings").Standing }) {
+  if (!row?.source) return <p className="text-sm text-text-1">Awaiting first ranking</p>;
+  return <div className="mt-1 text-sm">
+    <strong>#{number.format(row.rank)} · Free Score {number.format(row.freeScore)}</strong>{" "}
+    <span className={typeof row.movement === "number" && row.movement < 0 ? "text-warning" : "text-accent"}>{movementText(row.movement)}</span>
+    <p className="text-xs text-text-1">{row.source} · {date.format(row.date)} UTC</p>
+  </div>;
 }

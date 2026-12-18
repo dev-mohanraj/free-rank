@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { read } from "./service";
 
-const modelsUrl = "https://models.dev/api.json";
-const libraryUrl = "https://ollama.com/library";
+export const modelsUrl = "https://models.dev/api.json";
+export const libraryUrl = "https://ollama.com/library";
 const label = z.string().trim().min(1);
 const directory = z.record(label, z.object({
   id: label, name: label,
@@ -35,6 +35,11 @@ export async function discover(fetchSource = read) {
     fetchSource("Models.dev", modelsUrl),
     fetchSource("Ollama", libraryUrl, undefined, "html"),
   ]);
+  return mergeDiscovery(models, library);
+}
+
+type Feed = Awaited<ReturnType<typeof read>>;
+export function mergeDiscovery(models: Feed, library: Feed) {
   const providers = Object.entries(directory.parse(models.payload));
   if (!providers.length) throw new Error("Empty Models.dev directory");
   const routes = providers.flatMap(([providerId, provider]) => {

@@ -1,4 +1,5 @@
 import { isDemoMode } from "@/lib/env";
+import { HistoryCharts } from "./HistoryCharts";
 import Link from "next/link";
 import type { Repository } from "@/lib/repo";
 import type { Entity } from "@/lib/schemas";
@@ -59,6 +60,7 @@ export async function EntityDetails({ entity, repo }: { entity: Entity; repo: Re
           <h2>Ranking history</h2>
           {snapshots.length ? <>
             <p className="my-3 text-sm text-text-1">Daily snapshots · Target refresh 12:00 UTC · <Link className="text-accent underline" href="/methodology">How Free Score works</Link></p>
+            <HistoryCharts rows={snapshots} />
             <ol className="divide-y divide-border-0">
               {snapshots.map(row => (
                 <li key={row.id} className="py-3">

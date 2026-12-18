@@ -272,3 +272,16 @@ export type Click = typeof clicks.$inferSelect;
 export type CatalogDaily = typeof catalogDaily.$inferSelect;
 
 export * from "./admin-schema";
+
+export const refreshRuns = pgTable("refresh_runs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
+  finishedAt: timestamp("finished_at", { withTimezone: true }),
+  status: text("status").notNull(),
+  summary: jsonb("summary"),
+  pricing: jsonb("pricing"),
+  discovery: jsonb("discovery"),
+}, t => [
+  index("refresh_runs_started").on(t.startedAt),
+  check("refresh_status", sql`${t.status} in ('running','failed','empty','success','skipped')`),
+]);

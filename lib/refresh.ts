@@ -1,0 +1,18 @@
+import { z } from "zod";
+
+export const runSummary = z.object({
+  sources: z.record(z.enum(["ok", "failed", "warning", "skipped"])),
+  alerts: z.array(z.string()),
+  ranked: z.number().int().nonnegative(),
+  missing: z.array(z.string()),
+});
+export type Summary = z.infer<typeof runSummary>;
+
+export function streak(days: string[], now = new Date()) {
+  const successes = new Set(days);
+  const key = (offset: number) => new Date(now.getTime() - offset * 86400000).toISOString().slice(0, 10);
+  const first = successes.has(key(0)) ? 0 : 1;
+  let length = 0;
+  while (successes.has(key(length + first))) length++;
+  return length;
+}

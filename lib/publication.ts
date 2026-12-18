@@ -3,6 +3,7 @@ import { z } from "zod";
 export const sections = {
   text: "Text generation", chat: "AI assistants", developer: "Developer Tools",
   image: "Image Generation", video: "Video Generation", audio: "Audio", agents: "AI Agents",
+  search: "Search and research", writing: "Writing", productivity: "Productivity",
 };
 const slug = z.string().max(128).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const source = z.string().trim().url().max(2048).refine(value => {
@@ -12,7 +13,7 @@ const source = z.string().trim().url().max(2048).refine(value => {
 });
 export const draftSchema = z.object({
   slug, kind: z.enum(["model", "tool"]), name: z.string().trim().min(1).max(256),
-  category: z.enum(["text", "chat", "developer", "image", "video", "audio", "agents"]),
+  category: z.enum(["text", "chat", "developer", "image", "video", "audio", "agents", "search", "writing", "productivity"]),
   provider: z.string().trim().min(1).max(128),
   providerSlug: slug.max(64), hosting: z.enum(["cloud-only", "downloadable", "inbuilt"]),
   details: z.string().trim().min(1).max(2000), source,

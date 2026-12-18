@@ -1,4 +1,5 @@
 import { and, arrayContains, asc, desc, eq, gte, ilike, lte, or, sql } from "drizzle-orm";
+import { movement, type Standing } from "@/lib/rankings";
 import { z } from "zod";
 import type { EntityFilters, Repository } from "@/lib/repo";
 import {
@@ -104,6 +105,27 @@ export const dbRepository: Repository = {
   },
   getPublishedEntities: () => listEntities({ publishedOnly: true }),
   searchEntities: query => listEntities({ publishedOnly: true }, query),
+  async getStandings() {
+    const standings = new Map<string, Standing>();
+    const [latest] = await getDatabase().select({ date: catalogDaily.date }).from(catalogDaily)
+      .orderBy(desc(catalogDaily.date)).limit(1);
+    if (!latest) return standings;
+    const rows = await getDatabase().select({
+      metric: metricsDaily,
+      first: sql<boolean>`not exists (select 1 from metrics_daily old where old.entity_id = ${metricsDaily.entityId} and old.date < ${metricsDaily.date})`,
+    }).from(metricsDaily).innerJoin(entities, eq(entities.id, metricsDaily.entityId))
+      .where(and(eq(entities.isPublished, true), lte(metricsDaily.date, latest.date),
+        gte(metricsDaily.date, new Date(+latest.date - day)))).orderBy(asc(metricsDaily.date));
+    const previous = new Map<string, ReturnType<typeof metricsDailySchema.parse>>();
+    for (const { metric, first } of rows) {
+      if (!metric.source || !metric.sourceUrl) continue;
+      const row = metricsDailySchema.parse(optionalFields(metric));
+      if (+row.date !== +latest.date) previous.set(row.entityId, row);
+      else standings.set(row.entityId, { rank: row.rank, freeScore: row.freeScore, date: row.date,
+        scoreVersion: row.scoreVersion, source: row.source, movement: movement(row, previous.get(row.entityId), first) });
+    }
+    return standings;
+  },
   getMetricsDaily: (id, days = 90) => metricsFor(id, days),
   async getLatestMetrics(id) {
     return (await metricsFor(id, 1))[0] ?? null;

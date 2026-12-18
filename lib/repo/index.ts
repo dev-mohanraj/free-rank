@@ -29,6 +29,7 @@ export interface Repository {
   searchEntities(query: string): Promise<Entity[]>;
 
   // Metrics & Snapshots
+  getStandings(): Promise<Map<string, import("../rankings").Standing>>;
   getMetricsDaily(entityId: string, days?: number): Promise<MetricsDaily[]>;
   getLatestMetrics(entityId: string): Promise<MetricsDaily | null>;
   getLeaderboard(categorySlug?: string, limit?: number): Promise<Entity[]>;

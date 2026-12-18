@@ -74,6 +74,7 @@ export const mockRepository: Repository = {
       .sort((a, b) => b.freeScore - a.freeScore);
   },
 
+  async getStandings() { return new Map(); },
   async getMetricsDaily(entityId: string, days = 90) {
     // Use fixed reference date for deterministic static generation
     const referenceDate = new Date("2026-12-09");

@@ -83,21 +83,7 @@ export async function previewIngestion(input: unknown, io: Transport = transport
     lastModified: model.lastModified, linked: linked.has(model.id),
   }));
 
-  const github = [];
-  for (const repo of new Set(Object.values(mappings))) {
-    const result = await read("GitHub", "https://api.github.com/repos/" + repo, io);
-    const row = githubSchema.parse(result.payload);
-    const slugs = Object.keys(mappings).filter(slug => mappings[slug] === repo);
-    const matched = row.full_name.toLowerCase() === repo.toLowerCase();
-    const spdx = row.license?.spdx_id;
-    github.push({
-      ...result.evidence, requested: repo, resolved: row.full_name, slugs,
-      match: matched ? "exact" : "review-redirect",
-      stars: matched ? row.stargazers_count : null, pushedAt: matched ? row.pushed_at : null,
-      repositoryLicense: matched && spdx && spdx !== "NOASSERTION" ? spdx : null,
-    });
-  }
-
+  const github = await readRepositories(mappings, io);
   const review = openRouter.filter(row => row.priceStatus === "zero-listed-prices").map(row => ({
     id: row.id, modality: row.modality, hubId: row.hubId,
     identity: row.id === "openrouter/free" || row.id.startsWith("~") ? "router-or-alias" : "needs-review",
@@ -114,4 +100,24 @@ export async function previewIngestion(input: unknown, io: Transport = transport
     },
     review, openRouter, huggingFace, github,
   };
+}
+
+export async function readRepositories(input: unknown, io: Transport = transport) {
+  const mappings = repoMapSchema.parse(input);
+  const github = [];
+  for (const repo of new Set(Object.values(mappings))) {
+    const result = await read("GitHub", "https://api.github.com/repos/" + repo, io);
+    const row = githubSchema.parse(result.payload);
+    const slugs = Object.keys(mappings).filter(slug => mappings[slug] === repo);
+    const matched = row.full_name.toLowerCase() === repo.toLowerCase();
+    const spdx = row.license?.spdx_id;
+    github.push({
+      ...result.evidence, requested: repo, resolved: row.full_name, slugs,
+      match: matched ? "exact" : "review-redirect",
+      stars: matched ? row.stargazers_count : null, pushedAt: matched ? row.pushed_at : null,
+      repositoryLicense: matched && spdx && spdx !== "NOASSERTION" ? spdx : null,
+    });
+  }
+
+  return github;
 }
