@@ -24,12 +24,26 @@ export const selection = z.object({
   identity: z.string().regex(/^[a-f0-9]{64}$/),
   previousId: z.number().int().nonnegative().max(2147483647),
 });
+export const discoveryEvidence = z.object({
+  source: z.enum(["Models.dev", "Ollama"]),
+  sourceUrl: source,
+  route: z.string().min(1).max(1024),
+  provider: z.string().min(1),
+  name: z.string().min(1),
+  asOf: z.string().datetime(),
+  ingestedAt: z.string().datetime(),
+}).strict().refine(row => Date.parse(row.asOf) <= Date.parse(row.ingestedAt) &&
+  (row.source === "Models.dev" ? row.sourceUrl === "https://models.dev/api.json" && row.route.startsWith("models.dev/") :
+    row.sourceUrl === "https://ollama.com/library" && row.route.startsWith("ollama.com/library/")));
+export type DiscoveryEvidence = z.infer<typeof discoveryEvidence>;
 export const changeSchema = z.object({
   action: z.enum(["Approved", "Pending", "Held", "Published", "Unpublished", "Archived", "Restored", "Edited", "Created"]),
   selections: z.array(selection).max(20),
   draft: draftSchema.optional(),
+  evidence: discoveryEvidence.optional(),
 }).refine(value => {
   const count = value.selections.length;
+  if (value.evidence && (value.action !== "Created" || value.draft?.kind !== "model")) return false;
   if (value.action === "Created") return count === 0 && !!value.draft;
   if (value.action === "Edited") return count === 1 && !!value.draft;
   return !value.draft && (count === 1 || (value.action === "Approved" && count > 1)) &&

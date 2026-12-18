@@ -1,21 +1,13 @@
-import { readFile } from "node:fs/promises";
+import { leads, savedDiscovery } from "./leads";
+import type { DeskItem } from "@/db/publication";
 import Link from "next/link";
 import models from "@/data/reviewed-models.json";
-import { discoverySchema, duplicateHints } from "./discovery";
+import { duplicateHints } from "./discovery";
 
 const number = new Intl.NumberFormat("en");
 const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 
-async function savedDiscovery() {
-  try {
-    const content = await readFile(".local/ingestion/discovery.json", "utf8");
-    return discoverySchema.parse(JSON.parse(content));
-  } catch (error) {
-    return error instanceof Error && "code" in error && error.code === "ENOENT" ? "missing" : "invalid";
-  }
-}
-
-export async function DiscoveryQueue({ params, admin = false, canDraft = false }: { admin?: boolean; canDraft?: boolean; params: Record<string, string | string[] | undefined> }) {
+export async function DiscoveryQueue({ params, admin = false, canDraft = false, entries = [] }: { entries?: DeskItem[]; admin?: boolean; canDraft?: boolean; params: Record<string, string | string[] | undefined> }) {
   const data = await savedDiscovery();
   if (typeof data === "string") {
     return <p id="discovery" className="mt-10">{data === "missing" ? "No discovery snapshot yet." : "Cannot read the discovery snapshot."} Run <code>pnpm ingest --discover</code> to refresh.</p>;
@@ -24,10 +16,15 @@ export async function DiscoveryQueue({ params, admin = false, canDraft = false }
   const q = typeof params.q === "string" ? params.q.trim() : "";
   const hints = duplicateHints(data, models.map(model => model.route));
   const duplicates = params.duplicates === "1";
-  const rows = [
-    ...providers.routes.map(row => ({ key: row.providerId + "/" + row.id, name: row.name, detail: row.provider + " · " + row.providerId + "/" + row.id, source: providers.source })),
-    ...library.families.map(name => ({ key: "ollama.com/library/" + name, name, detail: "ollama.com/library/" + name, source: library.source })),
-  ].filter(row => !duplicates || hints.has(row.key)).filter(row => [row.name, row.detail, row.source].some(text => text.toLowerCase().includes(q.toLowerCase())));
+  const known = new Map<string, DeskItem>();
+  for (const entry of entries) {
+    if (entry.discovery) known.set(entry.discovery.route, entry);
+    if (entry.website.startsWith("https://openrouter.ai/")) {
+      known.set("models.dev/openrouter/" + entry.website.slice("https://openrouter.ai/".length), entry);
+    }
+    if (entry.website.startsWith("https://ollama.com/library/")) known.set(entry.website.slice(8), entry);
+  }
+  const rows = leads(data).filter(row => !duplicates || hints.has(row.key)).filter(row => [row.name, row.detail, row.source].some(text => text.toLowerCase().includes(q.toLowerCase())));
   const size = 20;
   const last = Math.max(1, Math.ceil(rows.length / size));
   const current = Math.min(last, Math.max(1, Math.floor(Number(params.page)) || 1));
@@ -54,9 +51,14 @@ export async function DiscoveryQueue({ params, admin = false, canDraft = false }
       </form>
       <p className="my-4">{rows.length ? number.format(rows.length) + " matches" : "No matches. Try a different name."}</p>
       <ul className="divide-y divide-border-1">
-        {rows.slice((current - 1) * size, current * size).map(row => (
+        {rows.slice((current - 1) * size, current * size).map(row => {
+          const existing = known.get(row.evidence.route);
+          return (
           <li key={row.source + row.detail} className="break-words py-3">
-            {canDraft && <Link className="float-right ml-2 text-accent" href={{ pathname: "/admin", query: { view: "new", name: row.name } }}>Draft →</Link>}
+            {existing ? <Link className="float-right ml-2 text-accent" href={{ pathname: "/admin", query: { view: "all", q: existing.slug } }}>
+              {existing.state} · View →
+            </Link> : canDraft && <Link className="float-right ml-2 text-accent" prefetch={false}
+              href={{ pathname: "/admin", query: { view: "new", lead: row.id } }}>Draft →</Link>}
             <strong>{row.name}</strong> · {row.source}
             <p className="break-all font-mono text-sm text-text-1">{row.detail}</p>
             {hints.has(row.key) && <details className="mt-2 text-sm text-warning">
@@ -64,7 +66,7 @@ export async function DiscoveryQueue({ params, admin = false, canDraft = false }
               {hints.get(row.key)?.map(match => <p className="break-all" key={match}>{match}</p>)}
             </details>}
           </li>
-        ))}
+        );})}
       </ul>
       {last > 1 && <nav aria-label="Discovery pages" className="mt-4 flex gap-4">
         {current > 1 && <Link className="text-accent" href={href(current - 1)}>Previous</Link>}
